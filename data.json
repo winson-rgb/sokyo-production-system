@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T10:32:12.335Z",
+  "updatedAt": "2026-12-23T10:34:26.354Z",
   "items": [
     {
       "id": "i1001mxzyibh4",
@@ -720,7 +720,7 @@
       "title": "試播集 千年古都的舞台",
       "type": "主持人節目",
       "axis": "主持人節目",
-      "status": "待審核",
+      "status": "已核准",
       "versions": {
         "ja": 1,
         "zh": 0,
@@ -740,7 +740,8 @@
         "ja": "https://drive.google.com/file/d/11kKtXAEOAor5n3T3dsfKK8UjKGDUdPnR/preview",
         "clean": "https://drive.google.com/file/d/1IOQ-uHri0WXizPXnWvLFF3V6usKnaMV6/preview"
       },
-      "pilotReviewMigrated": 1
+      "pilotReviewMigrated": 1,
+      "updated": "2026-12-23"
     },
     {
       "id": "i1025mxzyibh4",
