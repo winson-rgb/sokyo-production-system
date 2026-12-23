@@ -241,7 +241,7 @@ add('第二章 入選與練習','三部曲','三部曲','已核准',allV(),'','8
 add('第三章 在京都，奏響世界','三部曲','三部曲','已核准',allV(),'','106.1秒，電子證特寫','2026-12-23T02:42:00+08:00');
 ['A1 主任衝進排練室','B1 為什麼是京都','C1 如何申請30秒','A2 入選了','B2 ROHM舞台','C2 電子證是什麼','A3 登台前10秒','E1 倒數（發布日重算）','A4 第一個音符','B3 京都四季','C3 審查如何進行','D1 世界年輕音樂家','A5 練習的日子','C4 大師班是什麼','B4 大合奏','E2 邀請你的樂團'].forEach((t,i)=>add(t,'Reels',i<8?'Reels第一批':'Reels第二批','已核准',allV(),'','已核准交Hermes',i<8?'2026-12-23T11:51:00+08:00':'2026-12-23T12:30:00+08:00'));
 [['評審席的耳朵','引路人','2026-12-23T15:52:00+08:00'],['京都，一座會唱歌的城市','京都','2026-12-23T15:53:00+08:00'],['媽媽的行李箱','守護者','2026-12-23T15:54:00+08:00'],['指揮棒落下之前','引路人','2026-12-23T15:55:00+08:00']].forEach(x=>add(x[0],'新原片',x[1],'待審核',{ja:1,zh:1,en:1,ko:1,th:1,tw:1,clean:1,cover:1},'','STEP1日文版待確認',x[2]));
-add('把你們再找回來','新原片','重聚與傳承','待審核',{ja:1,zh:1,en:1,ko:1,th:1,tw:1,clean:1,cover:1},'','STEP1日文+STEP2五語字幕+STEP3台灣口語版（年長老師聲/成熟成人聲/小女孩童聲）+封面完成，87.3秒待審核','2026-12-23T18:59:00+08:00');
+add('把你們再找回來','新原片','重聚與傳承','已核准',{ja:1,zh:1,en:1,ko:1,th:1,tw:1,clean:1,cover:1},'','已核准（2026-12-23台灣口語版核准）：STEP1日文版＋STEP2五語字幕＋STEP3台灣口語版（年長老師聲/成熟成人聲/小女孩童聲）＋封面齊全，87.3秒，已交Hermes排程發布（勿直接發布IG）','2026-12-23T18:59:00+08:00');
 add('試播集 千年古都的舞台','主持人節目','主持人節目','已核准',{ja:1,zh:1,en:1,ko:1,th:1,tw:1,clean:1,cover:1},'','已核准（2026-12-23台灣口語旁白版核准）：STEP1日文版＋STEP2五語字幕＋STEP3台灣口語旁白五語字幕＋封面齊全，已交Hermes排程發布；主持人待人物參考（完整版）','2026-12-23T16:50:00+08:00');
 [['軸線一 夢想者（5部）','夢想者'],['軸線二 引路人（4部）','引路人'],['軸線三 守護者（4部）','守護者'],['軸線四 京都（5部）','京都'],['軸線五 相遇（4部）','相遇'],['軸線六 倒數與現場（7部）','倒數與現場'],['軸線七 重聚與傳承（11部）','重聚與傳承'],['走出校門的那一天','跨軸線'],['校長室的窗','跨軸線'],['台下的我','跨軸線']].forEach(x=>add(x[0],'劇本規劃',x[1],'劇本中',{ja:0,zh:0,en:0,ko:0,th:0,tw:0,clean:0,cover:0},'','43部規劃原片','2026-12-23T14:50:00+08:00'));
 return it;}
@@ -288,6 +288,7 @@ if(!i){i={id:nid(),title:'把你們再找回來',axis:'重聚與傳承',date:'',
 const ja='https://drive.google.com/file/d/1wtMISlj4ATStUeUbPrRwKg79smRtxWOJ/preview';
 const before=JSON.stringify([i.type,i.status,i.previewUrl,i.versions,i.versionsUrl,i.note]);
 i.type='新原片';i.axis=i.axis||'重聚與傳承';if(!i.reunionSeedMigratedV2){i.reunionSeedMigratedV2=1;changed=true;if(i.status!=='已核准'&&i.status!=='已發布')i.status='待審核';const seed=VERSION_SEED['把你們再找回來']||{ja};i.previewUrl=seed.ja||ja;i.versionsUrl={...(i.versionsUrl||{}),...seed};i.versions={...(i.versions||{})};VERS.forEach(v=>{if(seed[v[0]])i.versions[v[0]]=1});i.note='STEP1日文+STEP2五語字幕+STEP3台灣版+封面完成，87.3秒待審核';i.updated='2026-12-23'}
+if(!i.reunionApprovedMigratedV3){i.reunionApprovedMigratedV3=1;changed=true;if(i.status!=='已發布')i.status='已核准';const seed=VERSION_SEED['把你們再找回來']||{ja};i.previewUrl=seed.ja||ja;i.versionsUrl={...(i.versionsUrl||{}),...seed};i.versions={...(i.versions||{})};VERS.forEach(v=>{if(seed[v[0]])i.versions[v[0]]=1});i.note='已核准（2026-12-23台灣口語版核准）：STEP1日文版＋STEP2五語字幕＋STEP3台灣口語版（年長老師聲/成熟成人聲/小女孩童聲）＋封面齊全，87.3秒，已交Hermes排程發布（勿直接發布IG）';i.updated='2026-12-23'}
 if(JSON.stringify([i.type,i.status,i.previewUrl,i.versions,i.versionsUrl,i.note])!==before)changed=true;
 return changed}
 const _migPilot=migratePilotReview(items),_migContent=migrateContentTypes(items);if(_migPilot||_migContent){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
