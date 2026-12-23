@@ -88,6 +88,13 @@ footer{max-width:1180px;margin:auto;padding:0 16px 40px;color:var(--muted);font-
 .preview .cap{background:rgba(0,0,0,.45);border-radius:8px;padding:6px 10px;align-self:center;max-width:92%}
 .st-待生成{color:var(--muted)}.st-生成中{color:var(--warn);font-weight:700}.st-已生成{color:var(--ok);font-weight:700}.st-待審核{color:var(--gold2);font-weight:700}
 textarea{width:100%;min-height:56px}
+.filterbar{border:1px solid var(--line);border-radius:14px;background:rgba(13,33,56,.72);padding:10px 12px;margin:14px 0}
+.frow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.flab{width:74px;flex:none;color:var(--gold2);font-size:13px;font-weight:700}
+.chip.small{padding:4px 11px;font-size:13px}
+.chip .cnt{opacity:.75;font-size:12px}
+tr.grouphead td{background:#122a47;color:var(--gold2);font-weight:800;cursor:pointer;letter-spacing:.04em}
+tr.grouphead:hover td{filter:brightness(1.3)}
 </style></head><body>
 <header><h1>奏響製作管理系統<small>SŌKYŌ ARTS &amp; MUSIC FESTIVAL KYOTO 2027</small></h1>
 <div class="sub">影視公司級製作管理：劇本開發 → 剪輯製作 → 版本管理 → 逐支審核 → 發布交接。資料透過 GitHub 雲端同步（data.json），電腦與手機共用同一份。</div>
@@ -173,21 +180,61 @@ const today=()=>new Date().toISOString().slice(0,10);
 function problemOf(i){if(i.problem)return i.problem;if(i.status==='退回修改')return '有問題';if(i.status==='待審核'||i.status==='製作中')return '待確認';return '沒問題'}
 function reviewOf(i){return i.status==='已核准'||i.status==='已發布'?'核准通過':i.status==='待審核'?'待審核':i.status==='退回修改'?'退回修改':'未送審'}
 function ownerOf(i){return i.owner||(i.status==='已核准'?'Hermes':'布丁')}
+
+/* ===== 細緻分類：快速篩選 chips + 可折疊分組 ===== */
+const TYPE_OPTS=['三部曲','Reels','新原片','主持人','劇本規劃'];
+const AXIS_OPTS=['夢想者','引路人','守護者','京都','相遇','倒數現場','重聚傳承','跨軸線'];
+const STAGE_OPTS=['劇本規劃','剪輯中','生成中','待審核','已核准','已發布','退回修改'];
+const REVIEW_OPTS=['待審核','核准通過','退回修改','未送審'];
+const PROBLEM_OPTS=['有問題','待確認','沒問題'];
+const DIMS=[['type','類型',TYPE_OPTS],['axis','軸線',AXIS_OPTS],['stage','製作階段',STAGE_OPTS],['review','審核狀態',REVIEW_OPTS],['problem','問題標記',PROBLEM_OPTS],['month','月份',null]];
+const GROUP_OPTS=[['none','不分組'],['type','依類型分組'],['axis','依軸線分組'],['stage','依製作階段分組'],['month','依月份分組']];
+const FSTATE={},FCOLLAPSED={};
+function fstate(pg){if(!FSTATE[pg])FSTATE[pg]={type:'全部',axis:'全部',stage:'全部',review:'全部',problem:'全部',month:'全部',q:'',group:pg==='剪輯室'?'type':'none'};return FSTATE[pg]}
+function typeNorm(i){return i.type==='主持人節目'?'主持人':i.type}
+function axisNorm(i){const a=String(i.axis||'');
+if(AXIS_OPTS.includes(a))return a;
+if(a==='倒數與現場')return '倒數現場';if(a==='重聚與傳承')return '重聚傳承';
+if(i.type==='Reels'){const m=String(i.title).match(/^([A-E])\d/);return {A:'夢想者',B:'京都',C:'引路人',D:'相遇',E:'倒數現場'}[m?m[1]:'']||'跨軸線'}
+if(i.type==='主持人節目')return '京都';
+return '跨軸線'}
+function monthOf(i){const v=i.date||String(i.createdAt||createdSeedFor(i)).slice(0,7);const m=String(v).match(/^(\d{4})[-/](\d{2})/);return m?m[1]+'/'+m[2]:'未排程'}
+function dimVal(i,dim){return dim==='type'?typeNorm(i):dim==='axis'?axisNorm(i):dim==='stage'?productionStage(i):dim==='review'?reviewOf(i):dim==='problem'?problemOf(i):dim==='month'?monthOf(i):''}
+function applyF(pg,list){const f=fstate(pg),q=f.q.trim().toLowerCase();
+return list.filter(i=>DIMS.every(d=>f[d[0]]==='全部'||dimVal(i,d[0])===f[d[0]])&&(!q||(i.title+i.type+axisNorm(i)+i.axis+i.status+productionStage(i)+(i.note||'')).toLowerCase().includes(q)))}
+function filterBar(pg,base,shown){const f=fstate(pg);
+const rows=DIMS.map(d=>{const opts=d[2]||[...new Set(base.map(i=>dimVal(i,d[0])))].sort();
+return `<div class="frow"><span class="flab">${d[1]}</span>${['全部',...opts].map(o=>{const n=o==='全部'?base.length:base.filter(i=>dimVal(i,d[0])===o).length;
+return `<button class="chip small ${o==='有問題'?'bad':o==='沒問題'?'ok':''} ${f[d[0]]===o?'on':''}" onclick="setFilter('${pg}','${d[0]}','${o}')">${o} <span class="cnt">${n}</span></button>`}).join('')}</div>`}).join('');
+const active=DIMS.filter(d=>f[d[0]]!=='全部').length+(f.q?1:0);
+return `<div class="filterbar">${rows}<div class="frow"><span class="flab">搜尋</span>
+<input id="fq-${pg}" placeholder="搜尋名稱／軸線／備註…" value="${esc(f.q)}" oninput="setFilterQ('${pg}',this.value)" style="min-width:210px;flex:1">
+<select onchange="setFilterGroup('${pg}',this.value)" title="分組方式">${GROUP_OPTS.map(o=>`<option value="${o[0]}" ${f.group===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select>
+<button class="ghost mini" onclick="clearFilters('${pg}')">✕ 清除篩選${active?'（'+active+'）':''}</button>
+<span class="note">顯示 ${shown} / ${base.length} 項</span></div></div>`}
+window.setFilter=(pg,dim,v)=>{fstate(pg)[dim]=v;render()};
+window.setFilterGroup=(pg,v)=>{fstate(pg).group=v;render()};
+window.clearFilters=pg=>{const g=fstate(pg).group;FSTATE[pg]={type:'全部',axis:'全部',stage:'全部',review:'全部',problem:'全部',month:'全部',q:'',group:g};render()};
+window.setFilterQ=(pg,v)=>{fstate(pg).q=v;render();const el=document.getElementById('fq-'+pg);if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length)}};
+window.toggleGroup=key=>{FCOLLAPSED[key]=!FCOLLAPSED[key];render()};
+function groupedRows(pg,list,rowFn,colspan,getItem){const f=fstate(pg);getItem=getItem||(x=>x);
+if(!list.length)return `<tr><td colspan="${colspan}" class="note">沒有符合篩選的項目，點「清除篩選」看全部。</td></tr>`;
+if(f.group==='none')return list.map(rowFn).join('');
+const dim=f.group,order=(DIMS.find(d=>d[0]===dim)||[])[2]||[];
+const keys=[...new Set(list.map(x=>dimVal(getItem(x),dim)))].sort((a,b)=>(order.indexOf(a)<0?99:order.indexOf(a))-(order.indexOf(b)<0?99:order.indexOf(b))||String(a).localeCompare(String(b)));
+return keys.map(k=>{const rows=list.filter(x=>dimVal(getItem(x),dim)===k);const key=pg+'|'+dim+'|'+k;const closed=FCOLLAPSED[key];
+return `<tr class="grouphead" onclick="toggleGroup('${key}')"><td colspan="${colspan}">${closed?'▸':'▾'} ${esc(k)}（${rows.length} 項）</td></tr>`+(closed?'':rows.map(rowFn).join(''))}).join('')}
+
 function verProg(i){const v=i.versions||{};const five=['ja','zh','en','ko','th'].filter(k=>v[k]).length;
 const m=x=>x?'<b>✓</b>':'<span class="miss">✗</span>';
 return `<div class="prog">日文版 ${m(v.ja)}｜五語字幕 <b>${five}/5</b><br>台灣版 ${m(v.tw)}｜母版 ${m(v.clean)}</div>`}
 function scriptRows(){const codeMap={};items.forEach((i,n)=>codeMap[i.id]='S'+String(n+1).padStart(3,'0'));
-let list=items.map(i=>({i,code:codeMap[i.id],prob:problemOf(i)}));
-if(scriptFilter==='有問題'||scriptFilter==='沒問題'||scriptFilter==='待確認')list=list.filter(x=>x.prob===scriptFilter);
-else if(scriptFilter==='待審核')list=list.filter(x=>x.i.status==='待審核');
-const q=scriptQuery.trim().toLowerCase();
-if(q)list=list.filter(x=>(x.code+x.i.title+x.i.axis+x.i.type+x.i.status+(x.i.note||'')).toLowerCase().includes(q));
+let list=applyF('劇本庫',items).map(i=>({i,code:codeMap[i.id],prob:problemOf(i)}));
 const key={code:x=>x.code,title:x=>x.i.title,axis:x=>x.i.axis,status:x=>x.i.status,prob:x=>({'有問題':0,'待確認':1,'沒問題':2})[x.prob],created:x=>x.i.createdAt||'',updated:x=>x.i.updated||x.i.date||''}[scriptSort]||(x=>x.code);
 list.sort((a,b)=>String(key(a)).localeCompare(String(key(b)),'zh-Hant')*scriptDir);
 return list}
 function scriptTableBody(){const list=scriptRows();
-if(!list.length)return '<tr><td colspan="11" class="note">沒有符合條件的劇本。</td></tr>';
-return list.map(({i,code,prob})=>{const cls=prob==='有問題'?'prob':prob==='沒問題'?'okrow':'pend';
+return groupedRows('劇本庫',list,({i,code,prob})=>{const cls=prob==='有問題'?'prob':prob==='沒問題'?'okrow':'pend';
 const pb=prob==='有問題'?'bad':prob==='沒問題'?'ok':'warn';
 return `<tr class="${cls}"><td>${code}</td><td class="name">${esc(i.title)}<div class="meta">${esc(i.type)}${i.note?'｜'+esc(i.note):''}</div></td>
 <td>${esc(i.axis)}</td><td><select onchange="setStatus('${i.id}',this.value)">${STATUSES.map(x=>`<option ${i.status===x?'selected':''}>${x}</option>`).join('')}</select></td>
@@ -195,7 +242,7 @@ return `<tr class="${cls}"><td>${code}</td><td class="name">${esc(i.title)}<div 
 <td><span class="badge ${pb}">${prob}</span><br><select onchange="setProblem('${i.id}',this.value)">${['有問題','沒問題','待確認'].map(x=>`<option ${prob===x?'selected':''}>${x}</option>`).join('')}</select></td>
 <td><select onchange="setOwner('${i.id}',this.value)">${['布丁','Hermes','Balenter','主委會'].map(x=>`<option ${ownerOf(i)===x?'selected':''}>${x}</option>`).join('')}</select></td>
 <td>${fmtCreated(i)}</td><td>${esc(i.updated||i.date||'—')}</td>
-<td><button class="act mini" onclick="previewItem('${i.id}')">▶ 預覽</button> <button class="ghost mini" onclick="viewItem('${i.id}')">查看</button> <button class="ghost mini" onclick="editItem('${i.id}')">編輯</button> <button class="ghost mini" onclick="setStatus('${i.id}','待審核')">送審</button> <button class="act mini" onclick="setStatus('${i.id}','已核准')">核准</button> <button class="danger mini" onclick="delItem('${i.id}')">刪除</button></td></tr>`}).join('')}
+<td><button class="act mini" onclick="previewItem('${i.id}')">▶ 預覽</button> <button class="ghost mini" onclick="viewItem('${i.id}')">查看</button> <button class="ghost mini" onclick="editItem('${i.id}')">編輯</button> <button class="ghost mini" onclick="setStatus('${i.id}','待審核')">送審</button> <button class="act mini" onclick="setStatus('${i.id}','已核准')">核准</button> <button class="danger mini" onclick="delItem('${i.id}')">刪除</button></td></tr>`},11,x=>x.i)}
 function scriptCounts(){const c={'全部':items.length,'有問題':0,'沒問題':0,'待確認':0,'待審核':0};
 items.forEach(i=>{c[problemOf(i)]++;if(i.status==='待審核')c['待審核']++});return c}
 window.setProblem=(id,v)=>{const i=items.find(x=>x.id===id);i.problem=v;i.updated=today();save();render()};
@@ -294,40 +341,31 @@ ${pend.map(i=>`<tr><td><div class="thumb2" onclick="previewItem('${i.id}')">▶<
 <h2>核心主張</h2><div class="card"><p class="note">千年古都的舞台，不輕易為誰亮燈。站上京都會館，是被歷史接納的證明。我們準備的不是一場比賽，是一場款待。</p></div>`}
 else if(tab==='劇本庫'){const c=scriptCounts();
 const th=(k,label)=>`<th onclick="sortScripts('${k}')">${label}${scriptSort===k?(scriptDir>0?' ▲':' ▼'):''}</th>`;
-app.innerHTML=itemForm()+`<div class="toolbar">
-${['全部','有問題','沒問題','待確認','待審核'].map(f=>`<button class="chip ${f==='有問題'?'bad':f==='沒問題'?'ok':''} ${scriptFilter===f?'on':''}" onclick="setScriptFilter('${f}')">${f} (${c[f]})</button>`).join('')}
-<span class="sp"></span>
-<input placeholder="搜尋編號／名稱／軸線／備註…" value="${esc(scriptQuery)}" oninput="scriptSearch(this.value)" style="min-width:220px">
+app.innerHTML=itemForm()+filterBar('劇本庫',items,scriptRows().length)+`<div class="toolbar"><span class="note">排序</span>
 <select onchange="scriptSort=this.value;render()">${[['code','依編號'],['title','依名稱'],['axis','依軸線'],['status','依狀態'],['prob','問題優先'],['created','依創作時間'],['updated','依更新日期']].map(o=>`<option value="${o[0]}" ${scriptSort===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select>
-<span class="note" id="scriptCount">顯示 ${scriptRows().length} / ${items.length} 列</span></div>
+<span class="note">點分類標籤一鍵篩選，可多重組合；分組標題點按可折疊。</span></div>
 <div class="tblwrap"><table class="script"><thead><tr>${th('code','編號')}${th('title','劇本名稱')}${th('axis','軸線')}${th('status','狀態')}<th>版本進度</th><th>審核結果</th>${th('prob','問題標記')}<th>負責</th>${th('created','創作時間')}${th('updated','更新日期')}<th>操作</th></tr></thead>
 <tbody id="scriptRows">${scriptTableBody()}</tbody></table></div>
 <p class="note">紅列＝有問題、綠列＝沒問題、黃列＝待確認；點欄位標題可排序，問題標記與負責可直接在列上更改。</p>`}
-else if(tab==='影片庫'){let list=items.filter(i=>i.type!=='劇本規劃');
-if(vidFilter!=='全部')list=list.filter(i=>vidFilter==='有問題'||vidFilter==='沒問題'||vidFilter==='待確認'?problemOf(i)===vidFilter:i.type===vidFilter||i.status===vidFilter);
-const q=vidQuery.trim().toLowerCase();if(q)list=list.filter(i=>(i.title+i.type+i.axis+i.status+(i.note||'')).toLowerCase().includes(q));
+else if(tab==='影片庫'){const vidBase=items.filter(i=>i.type!=='劇本規劃');let list=applyF('影片庫',vidBase);
 list.sort((a,b)=>String(vidSort==='created'?a.createdAt||'':vidSort==='title'?a.title:vidSort==='status'?a.status:a.updated||'').localeCompare(String(vidSort==='created'?b.createdAt||'':vidSort==='title'?b.title:vidSort==='status'?b.status:b.updated||''),'zh-Hant')*vidDir);
-app.innerHTML=`<div class="toolbar">${['全部','三部曲','Reels','新原片','主持人節目','待審核','已核准','有問題','沒問題'].map(f=>`<button class="chip ${vidFilter===f?'on':''}" onclick="setVidFilter('${f}')">${f}</button>`).join('')}
-<span class="sp"></span><input id="vidQ" placeholder="搜尋影片…" value="${esc(vidQuery)}" oninput="vidSearch(this.value)" style="min-width:200px"><span class="note">顯示 ${list.length} 支</span></div>
+app.innerHTML=filterBar('影片庫',vidBase,list.length)+`
 <p class="note">點縮圖或「▶ 預覽」開啟播放器；有預覽網址直接播放，否則顯示封面與 Drive 連結。版本格點按切換完成狀態。</p>
 <div class="tblwrap"><table class="script"><thead><tr><th>預覽</th><th>影片名稱</th><th>類型/軸線</th><th>狀態</th><th>問題</th><th>版本矩陣（點按切換）</th><th>負責</th><th onclick="sortVids('created')" style="cursor:pointer">創作時間${vidSort==='created'?(vidDir>0?' ▲':' ▼'):''}</th><th>更新</th><th>操作</th></tr></thead><tbody>
-${list.map(i=>{const prob=problemOf(i);return `<tr class="${prob==='有問題'?'prob':prob==='沒問題'?'okrow':'pend'}"><td><div class="thumb2" onclick="previewItem('${i.id}')" title="預覽播放">▶</div></td><td class="name">${esc(i.title)}<div class="meta">${esc(i.note||'')}</div></td><td>${esc(i.type)}<br>${esc(i.axis)}</td><td>${badge(i.status)}</td><td><span class="badge ${prob==='有問題'?'bad':prob==='沒問題'?'ok':'warn'}">${prob}</span></td><td style="white-space:normal;min-width:300px">${VERS.map(v=>`<span class="ver ${i.versions[v[0]]?'on':''}" onclick="toggleVer('${i.id}','${v[0]}')">${v[1]}</span>`).join('')}</td><td>${esc(ownerOf(i))}</td><td>${fmtCreated(i)}</td><td>${esc(i.updated||i.date||'—')}</td><td>${ops(i,`<a class="btnlink ghost mini" href="${esc(driveFor(i))}" target="_blank" rel="noopener">Drive</a>`)}</td></tr>`}).join('')||'<tr><td colspan="10" class="note">沒有符合條件的影片。</td></tr>'}
+${groupedRows('影片庫',list,i=>{const prob=problemOf(i);return `<tr class="${prob==='有問題'?'prob':prob==='沒問題'?'okrow':'pend'}"><td><div class="thumb2" onclick="previewItem('${i.id}')" title="預覽播放">▶</div></td><td class="name">${esc(i.title)}<div class="meta">${esc(i.note||'')}</div></td><td>${esc(i.type)}<br>${esc(i.axis)}</td><td>${badge(i.status)}</td><td><span class="badge ${prob==='有問題'?'bad':prob==='沒問題'?'ok':'warn'}">${prob}</span></td><td style="white-space:normal;min-width:300px">${VERS.map(v=>`<span class="ver ${i.versions[v[0]]?'on':''}" onclick="toggleVer('${i.id}','${v[0]}')">${v[1]}</span>`).join('')}</td><td>${esc(ownerOf(i))}</td><td>${fmtCreated(i)}</td><td>${esc(i.updated||i.date||'—')}</td><td>${ops(i,`<a class="btnlink ghost mini" href="${esc(driveFor(i))}" target="_blank" rel="noopener">Drive</a>`)}</td></tr>`},10)}
 </tbody></table></div>`}
 else if(tab==='剪輯室'){const s=shots.find(x=>x.id===selShot)||shots[0];const total=shots.reduce((a,x)=>a+ +x.dur,0);
-const editTypes=['全部',...new Set(items.map(i=>i.type))];const editStages=['全部','劇本規劃','剪輯中','生成中','待審核','已核准','已發布','退回修改'];
-const editList=items.filter(i=>(editTypeFilter==='全部'||i.type===editTypeFilter)&&(editStageFilter==='全部'||productionStage(i)===editStageFilter));
-const typeCounts=editTypes.slice(1).map(t=>t+' '+items.filter(i=>i.type===t).length).join('｜');
+const editList=applyF('剪輯室',items);
+const typeCounts=TYPE_OPTS.map(t=>t+' '+items.filter(i=>typeNorm(i)===t).length).join('｜');
 const proj=currentProject();const done=shots.filter(x=>x.clipUrl).length;
 const subText=editPrefs.sublang==='clean'?'':(s.subs[editPrefs.sublang]||s.dialogue||s.cap||'');
 const clipHtml=s.clipUrl?clipEmbed(s.clipUrl):'';
 app.innerHTML=`<div class="flow">${[['劇本庫開卡','劇本庫'],['剪輯室製作','剪輯室'],['版本矩陣','影片庫'],['審核','審核'],['Hermes交接','交接']].map((x,i)=>`<button class="${i===1?'on':''}" onclick="go('${x[1]}')">${x[0]}</button>`).join('<span>→</span>')}</div>
 <h2>全部製作項目清單（共 ${items.length} 項）</h2>
 <p class="note">${typeCounts}。清單包含三部曲、Reels、新原片、主持人節目與劇本規劃全部項目，不只已完成影片；點「進入剪輯」切換到該專案分鏡。</p>
-<div class="toolbar"><label style="margin:0">類型</label><select onchange="setEditTypeFilter(this.value)">${editTypes.map(t=>`<option ${editTypeFilter===t?'selected':''}>${esc(t)}</option>`).join('')}</select>
-<label style="margin:0">製作階段</label><select onchange="setEditStageFilter(this.value)">${editStages.map(t=>`<option ${editStageFilter===t?'selected':''}>${esc(t)}</option>`).join('')}</select>
-<span class="note">顯示 ${editList.length} / ${items.length} 項</span></div>
+${filterBar('剪輯室',items,editList.length)}
 <div class="tblwrap"><table class="plan" style="min-width:1080px"><thead><tr><th>#</th><th>項目</th><th>類型/軸線</th><th>狀態</th><th>製作階段</th><th>鏡頭數</th><th>創作時間</th><th>操作</th></tr></thead><tbody>
-${editList.map((i,n)=>`<tr class="${i.id===currentProjectId?'now':''}"><td>${n+1}</td><td><b>${esc(i.title)}</b><div class="meta">${esc(i.note||'')}</div></td><td>${esc(i.type)}<br>${esc(i.axis)}</td><td>${badge(i.status)}</td><td>${esc(productionStage(i))}</td><td class="num">${shotCountFor(i)}</td><td>${fmtCreated(i)}</td><td style="white-space:nowrap"><button class="act mini" onclick="enterEditing('${i.id}')">進入剪輯</button> <button class="ghost mini" onclick="previewItem('${i.id}')">▶ 預覽</button></td></tr>`).join('')||'<tr><td colspan="8" class="note">沒有符合篩選的項目。</td></tr>'}
+${groupedRows('剪輯室',editList,(i)=>`<tr class="${i.id===currentProjectId?'now':''}"><td>${items.indexOf(i)+1}</td><td><b>${esc(i.title)}</b><div class="meta">${esc(i.note||'')}</div></td><td>${esc(typeNorm(i))}<br>${esc(axisNorm(i))}</td><td>${badge(i.status)}</td><td>${esc(productionStage(i))}</td><td class="num">${shotCountFor(i)}</td><td>${fmtCreated(i)}</td><td style="white-space:nowrap"><button class="act mini" onclick="enterEditing('${i.id}')">進入剪輯</button> <button class="ghost mini" onclick="previewItem('${i.id}')">▶ 預覽</button></td></tr>`,8)}
 </tbody></table></div>
 <h2 id="editWorkspace">目前剪輯專案：${esc(proj?proj.title:'')}</h2>
 <div class="toolbar"><label style="margin:0">製作專案（連動劇本庫）</label>
@@ -363,18 +401,17 @@ ${shots.map((x,idx)=>`<tr class="${x.id===s.id?'now':''}"><td><b>${esc(x.code)}<
 <td style="white-space:nowrap"><button class="act mini" onclick="selectShot('${x.id}','preview')">▶</button> <button class="ghost mini" onclick="selectShot('${x.id}','edit')">編輯</button> <button class="ghost mini" onclick="moveShot('${x.id}',-1)" title="上移">↑</button> <button class="ghost mini" onclick="moveShot('${x.id}',1)" title="下移">↓</button> <button class="ghost mini" onclick="selShot='${x.id}';splitShot()">分割</button> <button class="ghost mini" onclick="selShot='${x.id}';dupShot()">複製</button> <button class="danger mini" onclick="selShot='${x.id}';delShot()">刪除</button></td></tr>`).join('')}</tbody></table></div>
 <h2>時間軸（點片段跳到該鏡）</h2>${[['畫面','v',x=>x.code+' '+x.name],['原聲','a',x=>'♪ '+x.music],['字幕','s',x=>editPrefs.sublang==='clean'?'（無字幕）':(x.subs[editPrefs.sublang]||x.dialogue||'')]].map(tr=>`<div class="track"><div class="lab">${tr[0]}</div>${shots.map(x=>`<div class="seg ${tr[1]} ${x.id===s.id?'on':''}" style="flex:${x.dur}" title="${esc(x.code+' '+x.name)}" onclick="jumpToShot('${x.id}')">${esc(tr[2](x))}</div>`).join('')}</div>`).join('')}`}
 
-else if(tab==='審核'){const pend=items.filter(i=>i.status==='待審核');
-app.innerHTML=`<p class="note">逐支審查：先點預覽觀看，核准後才進 Hermes 交接清單；退回請編輯備註寫明修改意見。</p>
+else if(tab==='審核'){const pendBase=items.filter(i=>i.status==='待審核');const pend=applyF('審核',pendBase);
+app.innerHTML=`<p class="note">逐支審查：先點預覽觀看，核准後才進 Hermes 交接清單；退回請編輯備註寫明修改意見。</p>${filterBar('審核',pendBase,pend.length)}
 <div class="tblwrap"><table class="script"><thead><tr><th>預覽</th><th>項目</th><th>類型/軸線</th><th>版本進度</th><th>問題</th><th>負責</th><th>創作時間</th><th>操作</th></tr></thead><tbody>
-${pend.map(i=>`<tr class="pend"><td><div class="thumb2" onclick="previewItem('${i.id}')">▶</div></td><td class="name">${esc(i.title)}<div class="meta">${esc(i.note||'')}</div></td><td>${esc(i.type)}｜${esc(i.axis)}</td><td>${verProg(i)}</td><td>${problemOf(i)}</td><td>${esc(ownerOf(i))}</td><td>${fmtCreated(i)}</td><td>${ops(i,`<button class="act mini" onclick="setStatus('${i.id}','已核准')">核准</button> <button class="danger mini" onclick="setStatus('${i.id}','退回修改')">退回</button>`)}</td></tr>`).join('')||'<tr><td colspan="8" class="note">沒有待審核項目。</td></tr>'}
+${groupedRows('審核',pend,i=>`<tr class="pend"><td><div class="thumb2" onclick="previewItem('${i.id}')">▶</div></td><td class="name">${esc(i.title)}<div class="meta">${esc(i.note||'')}</div></td><td>${esc(i.type)}｜${esc(i.axis)}</td><td>${verProg(i)}</td><td>${problemOf(i)}</td><td>${esc(ownerOf(i))}</td><td>${fmtCreated(i)}</td><td>${ops(i,`<button class="act mini" onclick="setStatus('${i.id}','已核准')">核准</button> <button class="danger mini" onclick="setStatus('${i.id}','退回修改')">退回</button>`)}</td></tr>`,8)}
 </tbody></table></div>`}
 else if(tab==='排程'){const curM=new Date().toISOString().slice(0,7).replace('-','/');
-const mrows=MONTHS.filter(m=>(schedMonth==='全部'||m[0]===schedMonth)&&(schedType==='全部'||(schedType==='原片'&&m[2])||(schedType==='主持人節目'&&m[3])||(schedType==='Reels'&&m[4])));
-const todos=weekTodos().filter(i=>schedType==='全部'||schedType==='待辦項目'||i.type===schedType||(schedType==='原片'&&i.type==='新原片'));
+const sf=fstate('排程');schedMonth=sf.month;schedType=sf.type;
+const mrows=MONTHS.filter(m=>(sf.month==='全部'||m[0]===sf.month)&&(sf.type==='全部'||(sf.type==='新原片'&&m[2])||(sf.type==='主持人'&&m[3])||(sf.type==='Reels'&&m[4])||sf.type==='三部曲'||sf.type==='劇本規劃'));
+const todoBase=weekTodos();const todos=applyF('排程',todoBase);
 app.innerHTML=`<p class="note">時間規劃看法：先看週期總覽（現在在哪一期）→ 月度規劃表（每月做什麼）→ 週節奏表（每週哪天發）→ 本週待辦（現在要處理什麼）。</p>
-<div class="toolbar"><label style="margin:0">月份</label><select onchange="setSchedMonth(this.value)">${['全部',...MONTHS.map(m=>m[0])].map(m=>`<option ${schedMonth===m?'selected':''}>${m}</option>`).join('')}</select>
-<label style="margin:0">類型</label><select onchange="setSchedType(this.value)">${['全部','原片','主持人節目','Reels','待辦項目'].map(t=>`<option ${schedType===t?'selected':''}>${t}</option>`).join('')}</select>
-<span class="note">距開幕 ${days()} 天｜本週待辦 ${todos.length} 項</span></div>
+${filterBar('排程',todoBase,todos.length)}
 <h2>一、週期總覽（2026/12–2027/08）</h2>
 <div class="tblwrap"><table class="plan"><thead><tr><th>期間</th><th>階段</th><th>Reels頻率</th><th>主持人節目</th><th>重點</th></tr></thead><tbody>
 ${PHASES.map(p=>`<tr><td><b>${p[0]}</b></td><td>${p[1]}</td><td>${p[2]}</td><td>${p[3]}</td><td>${p[4]}</td></tr>`).join('')}</tbody></table></div>
@@ -387,7 +424,7 @@ ${WEEK.map(w=>`<tr><td><b>${w[0]}</b></td><td class="num">${w[1]}</td><td>${w[2]
 <p class="note">倒數內容依實際發布日重算天數；日期一律寫 2027年8月，不用「明年」。</p>
 <h2>四、本週待辦與發布清單</h2>
 <div class="tblwrap"><table class="plan"><thead><tr><th>項目</th><th>類型</th><th>狀態</th><th>發布日期</th><th>負責</th><th>創作時間</th><th>操作</th></tr></thead><tbody>
-${todos.map(i=>`<tr><td><b>${esc(i.title)}</b><div class="meta">${esc(i.axis)}${i.note?'｜'+esc(i.note):''}</div></td><td>${esc(i.type)}</td><td>${badge(i.status)}</td><td>${esc(i.date||'未排程')}</td><td>${esc(ownerOf(i))}</td><td>${fmtCreated(i)}</td><td><button class="act mini" onclick="previewItem('${i.id}')">▶ 預覽</button> <button class="ghost mini" onclick="editItem('${i.id}');go('劇本庫')">編輯排程</button> ${i.status==='待審核'?`<button class="act mini" onclick="setStatus('${i.id}','已核准')">核准</button>`:''} ${i.status==='已核准'?`<button class="ghost mini" onclick="setStatus('${i.id}','已發布')">標記已發布</button>`:''}</td></tr>`).join('')||'<tr><td colspan="7" class="note">本週沒有待辦。</td></tr>'}</tbody></table></div>`}
+${groupedRows('排程',todos,i=>`<tr><td><b>${esc(i.title)}</b><div class="meta">${esc(i.axis)}${i.note?'｜'+esc(i.note):''}</div></td><td>${esc(i.type)}</td><td>${badge(i.status)}</td><td>${esc(i.date||'未排程')}</td><td>${esc(ownerOf(i))}</td><td>${fmtCreated(i)}</td><td><button class="act mini" onclick="previewItem('${i.id}')">▶ 預覽</button> <button class="ghost mini" onclick="editItem('${i.id}');go('劇本庫')">編輯排程</button> ${i.status==='待審核'?`<button class="act mini" onclick="setStatus('${i.id}','已核准')">核准</button>`:''} ${i.status==='已核准'?`<button class="ghost mini" onclick="setStatus('${i.id}','已發布')">標記已發布</button>`:''}</td></tr>`,7)}</tbody></table></div>`}
 else if(tab==='公司'){app.innerHTML=`<div class="tblwrap"><table class="plan"><thead><tr><th>部門/角色</th><th>職責</th></tr></thead><tbody>${[['出品人／總監','Balenter：最終審核、方向決策'],['製作統籌','布丁：企劃、劇本、製作、字幕、數據'],['發行排程','Hermes Agent：Drive取件、排程發布、留言數據'],['企劃編劇部','7軸線劇本、主持人節目腳本'],['製作部','原片、Reels、試播集拍攝生成'],['後製部','配音選角、五語字幕、音樂、片尾'],['節目部','京都散步、專家講堂、款待的人們'],['行銷發行部','IG/YouTube/TikTok、廣告、合作'],['款待接待部','落地到送機、禮物、文化體驗'],['數據分析部','KPI、申請漏斗、內容成效']].map(x=>`<tr><td><b>${x[0]}</b></td><td>${x[1]}</td></tr>`).join('')}</tbody></table></div>
 <h2>資產庫</h2><div class="card"><p class="note">官方金色Logo動畫、ROHM音樂廳全景動畫、電子證設計、固定人物參考（林老師/小晴/宇辰/主任）、主持人人物（待提供）、片尾音樂床、官網與品牌規範。</p></div>`}
 else if(tab==='規範'){app.innerHTML=`<div class="tblwrap"><table class="plan"><thead><tr><th>規範</th><th>內容</th></tr></thead><tbody>${[['版本順序','STEP1日文版確認 → STEP2日文旁白各語字幕 → STEP3台灣國語版各語字幕'],['單一旁白','禁止日中疊音；台灣版完全移除日文旁白'],['聲音選角','性別年齡對齊人物：媽媽女聲、指揮男聲、學生年輕聲'],['音樂連續','全程不斷，進Logo延續，最後2–3秒淡出，靜音檢測'],['情感特寫','眼睛＞手＞物件，停留1.5–3秒，音樂留白'],['場域真實性','ROHM/平安神宮/岡崎地理建築須校正，不憑空生成'],['榮耀敘事','千年古都、京都會館、站上舞台即榮耀'],['款待定調','落地到送機全旅程款待，紀念禮物精美實用'],['審核交接','逐支審核，核准才交Hermes，不直接發布']].map(x=>`<tr><td><b>${x[0]}</b></td><td>${x[1]}</td></tr>`).join('')}</tbody></table></div>`}
