@@ -173,6 +173,40 @@ button.ver.active{background:linear-gradient(180deg,var(--gold2),var(--gold));co
 .planStat .l{font-size:11.5px;color:var(--muted);letter-spacing:.08em}
 .planBar{height:9px;background:#071527;border:1px solid var(--line2);border-radius:99px;overflow:hidden;margin-top:10px}
 .planBar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+/* ===== Long-list UX: sticky tabs, collapsible sections, compact rows ===== */
+.typeTabs{position:sticky;top:63px;z-index:25;background:rgba(5,11,20,.92);backdrop-filter:blur(12px);padding:8px;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.typeTab{padding:8px 11px;border-radius:11px}
+.typeTab .tt{font-size:14px;align-items:center}
+.typeTab .tn{font-size:17px}
+.typeTab .td{font-size:11px;line-height:1.4;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.listTools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 4px}
+.listTools .note{margin-right:auto}
+.typeSection{margin:14px 0 18px}
+.typeHead{align-items:center;padding:8px 2px;cursor:pointer;border-radius:8px}
+.typeHead:hover{background:rgba(255,255,255,.025)}
+.typeHead h2{font-size:20px}
+.typeHead h3{font-size:15px}
+.secToggle{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);background:rgba(201,164,92,.12);color:var(--gold2);font-size:15px;font-weight:900;cursor:pointer;line-height:1}
+.secToggle:hover{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#0a1626}
+.secCounts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.secCount{border:1px solid var(--line2);border-radius:99px;padding:3px 10px;font-size:12px;color:var(--muted);white-space:nowrap;background:rgba(255,255,255,.03)}
+.secCount b{color:var(--gold2)}
+.secCount.warn{border-color:var(--warn);color:var(--warn)}
+.secCount.ok{border-color:var(--ok);color:var(--ok)}
+.typeSection.collapsed .secBody,.subSection.collapsed .secBody{display:none}
+.typeSection.collapsed .typeHead,.subSection.collapsed .typeHead{border-bottom-style:dashed;opacity:.92}
+.subSection{margin:6px 0 10px}
+table.script{font-size:13px}
+table.script th,table.script td{padding:6px 8px}
+table.script .meta{font-size:11.5px;line-height:1.45}
+table.script .mini{padding:4px 8px!important;font-size:12px}
+table.script .badge{padding:2px 9px;font-size:11.5px}
+table.script .prog{font-size:11.5px;line-height:1.5}
+.tblwrap{max-height:68vh}
+#backTop{position:fixed;right:22px;bottom:24px;z-index:60;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:linear-gradient(180deg,var(--gold2),var(--gold));color:#0a1626;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.45);opacity:0;pointer-events:none;transform:translateY(12px);transition:.2s}
+#backTop.show{opacity:1;pointer-events:auto;transform:none}
+#backTop:hover{filter:brightness(1.08)}
+@media(max-width:900px){.typeTabs{top:8px}.typeTab .td{display:none}.secCounts{justify-content:flex-start}#backTop{right:14px;bottom:16px}}
 
 @media(max-width:1100px){.typeTabs{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:620px){.typeTabs{grid-template-columns:repeat(2,1fr)}}
@@ -242,6 +276,7 @@ main{padding:17px 14px 48px}footer{padding:0 14px 30px}
 <div class="sidefoot">2027.08.08–10<br>ROHM Theatre Kyoto<br><a href="https://kyotoartsfestival.com/zh-hant" target="_blank" rel="noopener">kyotoartsfestival.com</a></div>
 </aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button id="backTop" type="button" aria-label="回到頂部" title="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <div class="mainwrap">
 <div class="topbar"><div class="ptitle" id="pageTitle">總覽</div>
 <div class="search"><input id="globalQ" placeholder="搜尋劇本、影片、軸線…" oninput="globalSearch(this.value)"></div>
@@ -597,19 +632,33 @@ ${sec('製作流程 STEP',`<p>${esc(p.flow)}</p>`,1)}
 <div class="row"><button class="act" onclick="closeModal();planGo('${key}')">查看此分類列表</button><button class="ghost" onclick="closeModal()">關閉規劃卡</button></div></div>`)};
 window.planGo=key=>{const f=fstate('劇本庫');f.q='';if(key==='kyoto'||key==='sokyo'){f.type='主持人影集節目';f.axis=key==='kyoto'?'京都的款待':'奏響京都'}else{f.type=Object.keys(PLAN_OF_TYPE).find(t=>PLAN_OF_TYPE[t]===key)||'全部';f.axis='全部'}tab='劇本庫';render()};
 
+/* ===== Long-list UX state: collapsible sections (remembered) ===== */
+const SEC_KEY='sokyoScriptSectionsV1';
+let secState={host:1,sokyo:1,kyoto:0,trilogy:0,source:0,reels:0,planning:0};
+try{Object.assign(secState,JSON.parse(localStorage.getItem(SEC_KEY))||{})}catch(e){}
+function saveSecState(){try{localStorage.setItem(SEC_KEY,JSON.stringify(secState))}catch(e){}}
+function secOpen(key,force){return force?true:!!secState[key]}
+window.toggleSec=key=>{secState[key]=secState[key]?0:1;saveSecState();const tb=document.getElementById('scriptSections');if(tb)tb.innerHTML=scriptSections();else render()};
+window.setAllSecs=open=>{Object.keys(secState).forEach(k=>secState[k]=open?1:0);saveSecState();const tb=document.getElementById('scriptSections');if(tb)tb.innerHTML=scriptSections();else render();showToast(open?'已全部展開':'已全部收合，只顯示分類與數量','ok')};
+window.secHeadClick=(ev,key)=>{if(ev.target.closest('button,a,input,select,textarea'))return;toggleSec(key)};
+function secToggleBtn(key,open,label){return `<button type="button" class="secToggle" data-sec-toggle="${key}" onclick="toggleSec('${key}')" aria-expanded="${open}" aria-label="${open?'收合':'展開'}${label}" title="${open?'收合':'展開'}">${open?'▾':'▸'}</button>`}
+function secCountsHtml(rows,total){const all=rows;const n=st=>all.filter(x=>st.includes(x.i.status)).length;
+return `<div class="secCounts"><span class="secCount">顯示 <b>${rows.length}</b> / ${total}</span><span class="secCount ok">已核准 <b>${n(['已核准','已發布'])}</b></span>${n(['待審核'])?`<span class="secCount warn">待審核 <b>${n(['待審核'])}</b></span>`:''}<span class="secCount">製作中 <b>${n(['製作中'])}</b></span><span class="secCount">劇本／規劃 <b>${n(['劇本中','構想'])}</b></span></div>`}
+window.addEventListener('scroll',()=>{const b=document.getElementById('backTop');if(b)b.classList.toggle('show',window.scrollY>600)},{passive:true});
 function scriptSections(){const list=scriptRows();const f=fstate('劇本庫');
 const th=(k,label)=>`<th onclick="sortScripts('${k}')">${label}${scriptSort===k?(scriptDir>0?' ▲':' ▼'):''}</th>`;
 const types=CONTENT_TYPES.filter(t=>f.type==='全部'||f.type===t.key);
-const html=types.map(t=>{const rows=list.filter(x=>typeNorm(x.i)===t.key);
+const force=!!(f.q||f.type!=='全部');
+const html=types.map(t=>{const rows=list.filter(x=>typeNorm(x.i)===t.key);const secKey=PLAN_OF_TYPE[t.key];const open=secOpen(secKey,force);
 const total=items.filter(i=>typeNorm(i)===t.key).length;
 const pend=items.filter(i=>typeNorm(i)===t.key&&i.status==='待審核').length;
 const tableHtml=r=>`<div class="tblwrap" style="border-top:0;border-radius:0 0 14px 14px"><table class="script"><thead><tr>${th('code','編號')}${th('title',t.name)}${th('axis',t.axis)}${th('status','狀態')}${th('duration','片長')}<th>${t.prog}</th><th>審核結果</th>${th('prob','問題標記')}<th>負責</th>${th('created','創作時間')}${th('updated','更新日期')}<th>操作</th></tr></thead><tbody>${r.length?r.map(scriptRowHtml).join(''):`<tr><td colspan="12" class="note">此子系列目前沒有符合篩選的項目。</td></tr>`}</tbody></table></div>`;
 let bodyHtml=tableHtml(rows);
 if(t.key==='主持人影集節目'){const epNo=x=>{const m=String(x.i.title).match(/EP(\d+)/);return m?+m[1]:999};
 const subs=[['奏響京都','sokyo','🎙️ 子系列一《奏響京都》EP0–EP27｜主持人棚內＋外景＋來賓＋報名快訊＋款待的人們；EP0試播集已核准，EP1–EP27規劃中'],['京都的款待','kyoto','🍵 子系列二《京都的款待》EP1–EP12｜慢速穿越京都巷弄、美食、文化與實用指南，最後抵達ROHM舞台；EP1已核准，EP2–EP12規劃中']];
-bodyHtml=subs.map(sub=>{const r=rows.filter(x=>axisNorm(x.i)===sub[0]).slice().sort((a,b)=>epNo(a)-epNo(b));const tot=items.filter(i=>typeNorm(i)===t.key&&axisNorm(i)===sub[0]).length;
-return `<div class="typeHead" style="margin-top:14px"><div><h3 style="margin:0">${sub[2]}${planTag(sub[1])}</h3></div><div class="meta">顯示 <b>${r.length}</b> / ${tot} 集</div></div>`+tableHtml(r)}).join('')}
-return `<section class="typeSection" data-content-type="${t.key}"><div class="typeHead"><div><h2>${t.icon} ${t.key}${planTag(PLAN_OF_TYPE[t.key])}</h2><div class="meta">${t.desc}</div></div><div class="meta">顯示 <b>${rows.length}</b> / ${total} 項${pend?`｜<b style="color:var(--warn)">待審核 ${pend}</b>`:''}</div></div>${bodyHtml}</section>`}).join('');
+bodyHtml=subs.map(sub=>{const r=rows.filter(x=>axisNorm(x.i)===sub[0]).slice().sort((a,b)=>epNo(a)-epNo(b));const tot=items.filter(i=>typeNorm(i)===t.key&&axisNorm(i)===sub[0]).length;const subForce=force||f.axis===sub[0];const subOpen=secOpen(sub[1],subForce);
+return `<div class="subSection${subOpen?'':' collapsed'}" data-subseries="${sub[1]}"><div class="typeHead" style="margin-top:10px" onclick="secHeadClick(event,'${sub[1]}')">${secToggleBtn(sub[1],subOpen,sub[0])}<div style="flex:1;min-width:220px"><h3 style="margin:0">${sub[2]}${planTag(sub[1])}</h3></div>${secCountsHtml(r,tot)}</div><div class="secBody">${tableHtml(r)}</div></div>`}).join('')}
+return `<section class="typeSection${open?'':' collapsed'}" data-content-type="${t.key}" data-sec="${secKey}"><div class="typeHead" onclick="secHeadClick(event,'${secKey}')">${secToggleBtn(secKey,open,t.key)}<div style="flex:1;min-width:240px"><h2>${t.icon} ${t.key}${planTag(secKey)}</h2><div class="meta">${t.desc}${open?'':'｜已收合，點 ▸ 或標題展開'}</div></div>${secCountsHtml(rows,total)}</div><div class="secBody">${bodyHtml}</div></section>`}).join('');
 return html||'<p class="note">沒有符合篩選的項目。</p>'}
 function scriptTableBody(){return scriptSections()}
 
@@ -732,6 +781,7 @@ app.innerHTML=itemForm()+`<h2 style="margin-bottom:4px">劇本庫｜依內容類
 <select onchange="scriptSort=this.value;render()">${[['code','依編號'],['title','依名稱'],['axis','依軸線'],['status','依狀態'],['prob','問題優先'],['created','依創作時間'],['updated','依更新日期']].map(o=>`<option value="${o[0]}" ${scriptSort===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select>
 <span class="note" id="scriptCount">顯示 ${scriptRows().length} / ${items.length} 列</span>
 <span class="note">類型分頁與下方分類標籤可組合篩選；紅列＝有問題、綠列＝沒問題、黃列＝待確認。</span></div>
+<div class="listTools"><span class="note">列表太長時：預設只展開主持人影集，其他分類收合只顯示數量；點分類標題或 ▸ 展開，狀態會記住。搜尋或選單一類型時會自動展開結果。</span><button type="button" class="ghost mini" onclick="setAllSecs(1)">全部展開</button><button type="button" class="ghost mini" onclick="setAllSecs(0)">全部收合</button><button type="button" class="ghost mini" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 回到頂部</button></div>
 <div id="scriptSections">${scriptSections()}</div>`}
 else if(tab==='影片庫'){const vidBase=items.filter(i=>i.type!=='劇本規劃');let list=applyF('影片庫',vidBase);
 list.sort((a,b)=>String(vidSort==='created'?a.createdAt||'':vidSort==='title'?a.title:vidSort==='status'?a.status:a.updated||'').localeCompare(String(vidSort==='created'?b.createdAt||'':vidSort==='title'?b.title:vidSort==='status'?b.status:b.updated||''),'zh-Hant')*vidDir);
