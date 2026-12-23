@@ -131,7 +131,14 @@ button.ver.active{background:linear-gradient(180deg,var(--gold2),var(--gold));co
 .thumb2{width:92px;height:52px;border-radius:9px;background:linear-gradient(140deg,#1d3c5e,#6b4636);display:flex;align-items:center;justify-content:center;font-size:19px;color:#ffe9bd;cursor:pointer;border:1px solid var(--line2);transition:.15s}
 .thumb2:hover{border-color:var(--gold);transform:scale(1.04)}
 /* filters */
-.filterbar{border:1px solid var(--line);border-radius:var(--radius);background:rgba(11,28,48,.75);padding:12px 14px;margin:14px 0}
+.filterbar{border:1px solid var(--line);border-radius:var(--radius);background:rgba(11,28,48,.75);padding:10px 14px;margin:14px 0}
+.filterCompact{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.filterToggle{border:1px solid var(--gold);background:rgba(201,164,92,.13);color:var(--gold2);border-radius:99px;padding:7px 16px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:800;transition:.13s}
+.filterToggle:hover{background:rgba(201,164,92,.25);color:var(--text)}
+.filterToggle .cnt{background:var(--gold);color:#0a1626;border-radius:99px;padding:0 8px;margin-left:6px;font-size:12px}
+.quickPresets{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.filterPanel{margin-top:12px;border-top:1px dashed var(--line2);padding-top:12px}
+.filterbar.collapsed .filterPanel{display:none}
 .filterHead{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
 .filterHead b{color:var(--gold2);letter-spacing:.08em}
 .filterGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:9px;margin:10px 0}
@@ -569,7 +576,9 @@ const PRESET_VIEWS=[
 {name:'本月發布／預計',patch:{month:new Date().toISOString().slice(0,7).replace('-','/'),sort:'month',dir:1}}];
 function viewOptions(pg){const custom=savedViews.filter(v=>v.page===pg);
 return `<option value="">選擇儲存檢視…</option><optgroup label="常用檢視">${PRESET_VIEWS.map((v,n)=>`<option value="preset:${n}">${esc(v.name)}</option>`).join('')}</optgroup>${custom.length?`<optgroup label="我的檢視（${esc(pg)}）">${custom.map(v=>`<option value="custom:${esc(v.id)}" ${fstate(pg).view===v.id?'selected':''}>${esc(v.name)}</option>`).join('')}</optgroup>`:''}`}
-function filterBar(pg,base,shown){const f=fstate(pg);
+const FILTER_OPEN_KEY='sokyoFilterOpenV1';let filterOpen={};try{filterOpen=JSON.parse(localStorage.getItem(FILTER_OPEN_KEY))||{}}catch(e){filterOpen={}}
+window.toggleFilterPanel=pg=>{filterOpen[pg]=!filterOpen[pg];try{localStorage.setItem(FILTER_OPEN_KEY,JSON.stringify(filterOpen))}catch(e){}render()};
+function filterBar(pg,base,shown){const f=fstate(pg);const panelOpen=!!filterOpen[pg];
 const showReels=f.type==='IG Reels'||REELS_DIMS.some(d=>f[d]!=='全部');
 const dims=DIMS.filter(d=>pg==='排程'||d[0]!=='scheduleScope').filter(d=>showReels||!REELS_DIMS.includes(d[0]));
 const fields=dims.map(d=>{let opts=d[2]?d[2].slice():[...new Set(base.map(i=>dimVal(i,d[0])))].sort((a,b)=>String(a).localeCompare(String(b),'zh-Hant'));
@@ -581,7 +590,14 @@ return `<div class="filterField${REELS_DIMS.includes(d[0])?' reelsField':''}"><l
 const activeDims=DIMS.filter(d=>f[d[0]]!=='全部'&&!(pg==='排程'&&d[0]==='scheduleScope'&&f[d[0]]==='本週待辦'));
 const active=activeDims.length+(f.q?1:0);
 const activeHtml=active?`<div class="activeFilters"><span class="note">已套用：</span>${activeDims.map(d=>`<button type="button" class="activeFilter" title="移除此條件" onclick="setFilter('${pg}','${d[0]}','全部')">${d[1]}：${esc(f[d[0]])} ✕</button>`).join('')}${f.q?`<button type="button" class="activeFilter" onclick="setFilterQ('${pg}','')">搜尋：${esc(f.q)} ✕</button>`:''}</div>`:'';
-return `<div class="filterbar" data-filter-page="${pg}">
+const quickChips=PRESET_VIEWS.slice(0,6).map((v,n)=>`<button type="button" class="chip small" onclick="applySavedView('${pg}','preset:${n}')">${esc(v.name)}</button>`).join('');
+return `<div class="filterbar${panelOpen?'':' collapsed'}" data-filter-page="${pg}">
+<div class="filterCompact"><button type="button" class="filterToggle" aria-expanded="${panelOpen}" onclick="toggleFilterPanel('${pg}')">🔎 篩選${active?`<span class="cnt">${active}</span>`:''} ${panelOpen?'▾ 收合':'▸ 展開'}</button>
+<span class="quickPresets">${quickChips}</span><span style="flex:1"></span>
+<span class="note">顯示 <b>${shown}</b> / ${base.length} 項</span>
+${active?`<button type="button" class="ghost mini" onclick="clearFilters('${pg}')">✕ 清除（${active}）</button>`:''}</div>
+${activeHtml}
+<div class="filterPanel">
 <div class="savedViews"><b style="color:var(--gold2)">儲存檢視</b><select aria-label="${pg}儲存檢視" onchange="applySavedView('${pg}',this.value)">${viewOptions(pg)}</select>
 <button type="button" class="ghost mini" onclick="saveCurrentView('${pg}')">＋ 儲存目前條件</button>
 <button type="button" class="ghost mini" onclick="deleteSavedView('${pg}')">刪除我的檢視</button>
@@ -594,7 +610,7 @@ return `<div class="filterbar" data-filter-page="${pg}">
 <button type="button" class="ghost mini" onclick="toggleFilterDir('${pg}')" title="切換排序方向">${f.dir>0?'▲ 正序':'▼ 倒序'}</button>
 <span class="flab" style="width:auto">分組</span><select onchange="setFilterGroup('${pg}',this.value)" title="分組方式">${GROUP_OPTS.map(o=>`<option value="${o[0]}" ${f.group===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select>
 <button type="button" class="ghost mini" onclick="clearFilters('${pg}')">✕ 清除篩選${active?'（'+active+'）':''}</button></div>
-${activeHtml}</div>`}
+</div></div>`}
 window.setFilter=(pg,dim,v)=>{const f=fstate(pg);f[dim]=v;f.view='';if(REELS_DIMS.includes(dim)&&v!=='全部')f.type='IG Reels';render()};
 window.toggleReelsFilter=pg=>{const f=fstate(pg);if(f.type==='IG Reels'){f.type='全部';REELS_DIMS.forEach(d=>f[d]='全部')}else f.type='IG Reels';f.view='';render()};
 window.setFilterGroup=(pg,v)=>{fstate(pg).group=v;render()};
