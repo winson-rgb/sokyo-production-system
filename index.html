@@ -66,10 +66,16 @@ table.plan{min-width:900px}table.plan th{background:#0a1d33;color:var(--gold2);w
 .cover{width:100%;height:100%;background:linear-gradient(150deg,#122a47,#5b2d4a 55%,#c47b3a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px}
 .thumb2{width:86px;height:50px;border-radius:8px;background:linear-gradient(140deg,#2c4a73,#8a5a44);display:flex;align-items:center;justify-content:center;font-size:20px;color:#ffe9bd;cursor:pointer;border:1px solid var(--line)}
 .thumb2:hover{border-color:var(--gold)}
+.syncbar{max-width:1180px;margin:10px auto 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(13,33,56,.85);display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px}
+.syncbar .dot{width:11px;height:11px;border-radius:50%;background:var(--warn);display:inline-block}
+.syncbar .dot.ok{background:var(--ok)}.syncbar .dot.bad{background:var(--bad)}.syncbar .dot.busy{background:var(--gold2);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.syncbar .warn-text{color:var(--warn)}
 footer{max-width:1180px;margin:auto;padding:0 16px 40px;color:var(--muted);font-size:13px}
 </style></head><body>
 <header><h1>奏響製作管理系統<small>SŌKYŌ ARTS &amp; MUSIC FESTIVAL KYOTO 2027</small></h1>
-<div class="sub">影視公司級製作管理：劇本開發 → 剪輯製作 → 版本管理 → 逐支審核 → 發布交接。資料保存在此瀏覽器（localStorage）。</div></header>
+<div class="sub">影視公司級製作管理：劇本開發 → 剪輯製作 → 版本管理 → 逐支審核 → 發布交接。資料透過 GitHub 雲端同步（data.json），電腦與手機共用同一份。</div>
+<div class="syncbar" id="syncbar"></div></header>
 <nav><div class="wrap" id="tabs"></div></nav>
 <main id="app"></main>
 <footer>官方網站 <a href="https://kyotoartsfestival.com/zh-hant" target="_blank" rel="noopener">kyotoartsfestival.com</a>｜2027.08.08–10 ROHM Theatre Kyoto｜雲端倉庫 <a href="https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1" target="_blank" rel="noopener">奏響國際藝術音樂祭_KYOTO2027_完整專案</a></footer>
@@ -90,7 +96,7 @@ add('試播集 千年古都的舞台','主持人節目','主持人節目','製�
 return it;}
 let items;try{items=JSON.parse(localStorage.getItem(KEY))||null}catch(e){items=null}
 if(!items||!items.length){items=seed();save()}
-function save(){localStorage.setItem(KEY,JSON.stringify(items))}
+function save(){localStorage.setItem(KEY,JSON.stringify(items));markDirty()}
 const DRIVE={trilogy:'https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1',ch1:'https://drive.google.com/drive/folders/1SupcZiuQTc8gZXPm-v5-NvEi_mgSAPla',ch2:'https://drive.google.com/drive/folders/1afh9X7OVsNPvHh4FBkjPZjAc6LdR_kD3',ch3:'https://drive.google.com/drive/folders/1DTnaIMJ-ez2AWtmpfoSQVztEv7bwvNWM',reels1:'https://drive.google.com/drive/folders/1JwJBAY-81jAi2V3q7KglhVFj9oYHYXwx',reels2:'https://drive.google.com/drive/folders/1b1sjfF6Kz3_MrdNOi0tjcCRa4zhjpnW6',source:'https://drive.google.com/drive/folders/1GdT9jmXWnLvOv7hSzZohdZ-0yjRkOshL',host:'https://drive.google.com/drive/folders/1S_1q4lfn2_Ge7d7dacQQh2UQLyyVV-ox',plan:'https://drive.google.com/drive/folders/1P4NgAdCvZ2dF4ySXsUPF0VdrSlranSzV'};
 function driveFor(i){if(i.driveUrl)return i.driveUrl;if(i.title.startsWith('第一章'))return DRIVE.ch1;if(i.title.startsWith('第二章'))return DRIVE.ch2;if(i.title.startsWith('第三章'))return DRIVE.ch3;if(i.type==='Reels')return i.axis.includes('第二')?DRIVE.reels2:DRIVE.reels1;if(i.type==='新原片')return DRIVE.source;if(i.type==='主持人節目')return DRIVE.host;if(i.type==='劇本規劃')return DRIVE.plan;return DRIVE.trilogy}
 
@@ -110,7 +116,7 @@ items.forEach(i=>{if(!i.driveUrl)i.driveUrl=driveFor(i);if(PREVIEW_SEED[i.title]
 items.forEach(i=>{if(VERSION_SEED[i.title]){i.versionsUrl={...(i.versionsUrl||{}),...VERSION_SEED[i.title]};i.versions=i.versions||{};VERS.forEach(v=>i.versions[v[0]]=i.versionsUrl[v[0]]?1:0)}});save();
 let shots;try{shots=JSON.parse(localStorage.getItem(SKEY))||null}catch(e){shots=null}
 if(!shots||!shots.length){shots=[['開場 榮耀主張',12,'千年古都の舞台は、誰にでも灯らない。','特寫：鳥居晨光'],['岡崎散步',25,'岡崎は京都の文化の心臓です。',''],['場館開箱 電子證',20,'電子証で受付し、舞台へ。','特寫：QR掃描'],['報名快訊',15,'申込受付中。',''],['款待的人們',30,'私たちが準備するのは、もてなしです。','特寫：禮物包裝'],['京都餐桌',18,'京都の味も、もてなしの一部。','特寫：抹茶泡沫'],['結尾 金色Logo',10,'京都で会いましょう。','音樂延續淡出']].map((s,i)=>({id:nid(),code:'K00'+(i+1),name:s[0],dur:s[1],cap:s[2],note:s[3],cam:'緩慢推近',trans:'柔和溶解'}));saveShots()}
-function saveShots(){localStorage.setItem(SKEY,JSON.stringify(shots))}
+function saveShots(){localStorage.setItem(SKEY,JSON.stringify(shots));markDirty()}
 let tab='總覽',selShot=shots[0].id,editId=null,scriptFilter='全部',scriptQuery='',scriptSort='code',scriptDir=1,schedMonth='全部',schedType='全部';
 const TABS=['總覽','劇本庫','影片庫','剪輯室','審核','排程','公司','規範','交接'];
 const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -313,4 +319,104 @@ window.downloadSRT=()=>{let t=0;const fmt=s=>{const h=String(Math.floor(s/3600))
 const srt=shots.map((s,i)=>{const a=t;t+=+s.dur;return `${i+1}\n${fmt(a)} --> ${fmt(t)}\n${s.cap}\n`}).join('\n');
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([srt],{type:'text/plain'}));a.download='sokyo-pilot.srt';a.click()};
 render();
+
+/* ===== 雲端同步：GitHub data.json =====
+   Token 只存在這台裝置的 localStorage，絕不寫進程式碼或 data.json。
+   每台裝置（電腦／手機）各輸入一次同一個 token 即可同步。 */
+const GH_REPO='winson-rgb/sokyo-production-system',GH_FILE='data.json',GH_BRANCH='main';
+const TOKEN_KEY='sokyoGhToken',META_KEY='sokyoSyncMeta';
+let syncState='unset',syncMsg='',syncTimer=null,syncReady=false,syncBusy=false,remoteSha=null;
+function ghToken(){try{return localStorage.getItem(TOKEN_KEY)||''}catch(e){return ''}}
+function syncMeta(){try{return JSON.parse(localStorage.getItem(META_KEY))||{}}catch(e){return {}}}
+function setSyncMeta(m){try{localStorage.setItem(META_KEY,JSON.stringify({...syncMeta(),...m}))}catch(e){}}
+function fmtTime(iso){if(!iso)return '—';const d=new Date(iso);if(isNaN(d))return iso;
+return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d)}
+function updateSyncUI(){const el=document.getElementById('syncbar');if(!el)return;
+const has=!!ghToken();const meta=syncMeta();
+const label=!has?'未設定同步':syncState==='busy'?'同步中…':syncState==='ok'?'已同步':syncState==='bad'?'同步失敗':'同步中…';
+const dot=!has?'':syncState==='ok'?'ok':syncState==='bad'?'bad':'busy';
+el.innerHTML=`<span class="dot ${dot}"></span><b>雲端同步：${label}</b>
+<span class="meta">上次同步：${fmtTime(meta.lastSync)}</span>
+${!has?'<span class="warn-text">⚠ 資料只存在這台裝置，電腦與手機不會互通。請點「同步設定」啟用雲端同步。</span>':''}
+${syncMsg?`<span class="meta">${esc(syncMsg)}</span>`:''}
+<span style="flex:1"></span>
+<button class="act mini" onclick="manualSync()" ${has?'':'disabled title="請先設定 token"'}>立即同步</button>
+<button class="ghost mini" onclick="syncSettings()">同步設定</button>`}
+function markDirty(){try{setSyncMeta({localModifiedAt:new Date().toISOString()})}catch(e){return}
+if(!ghToken()||!syncReady)return;
+clearTimeout(syncTimer);syncTimer=setTimeout(()=>pushSync(),1500)}
+function b64encodeUtf8(str){const bytes=new TextEncoder().encode(str);let bin='';
+for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));
+return btoa(bin)}
+function b64decodeUtf8(b64){const bin=atob(String(b64).replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new TextDecoder().decode(bytes)}
+function ghHeaders(){return {'Authorization':'Bearer '+ghToken(),'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}}
+function ghUrl(){return 'https://api.github.com/repos/'+GH_REPO+'/contents/'+GH_FILE}
+async function fetchRemote(){const r=await fetch(ghUrl()+'?ref='+GH_BRANCH,{headers:ghHeaders(),cache:'no-store'});
+if(r.status===404)return null;
+if(!r.ok)throw new Error('讀取失敗 HTTP '+r.status+(r.status===401||r.status===403?'（token 無效或權限不足）':''));
+const j=await r.json();remoteSha=j.sha;
+return JSON.parse(b64decodeUtf8(j.content))}
+function applyRemote(data){if(!data||!Array.isArray(data.items)||!data.items.length)return false;
+items=data.items;if(Array.isArray(data.shots)&&data.shots.length){shots=data.shots;selShot=shots[0].id}
+localStorage.setItem(KEY,JSON.stringify(items));localStorage.setItem(SKEY,JSON.stringify(shots));
+setSyncMeta({lastSync:new Date().toISOString(),remoteUpdatedAt:data.updatedAt||'',localModifiedAt:data.updatedAt||''});
+return true}
+async function pullSync(){if(!ghToken()){syncState='unset';updateSyncUI();return}
+syncState='busy';syncMsg='正在從雲端讀取最新資料…';updateSyncUI();
+try{const data=await fetchRemote();
+if(!data){syncMsg='雲端尚無 data.json，將以這台裝置的資料建立。';syncReady=true;await pushSync();return}
+const meta=syncMeta();
+const remoteNewer=!meta.remoteUpdatedAt||(data.updatedAt&&data.updatedAt>meta.remoteUpdatedAt);
+const localDirty=meta.localModifiedAt&&meta.remoteUpdatedAt&&meta.localModifiedAt>meta.remoteUpdatedAt;
+if(remoteNewer&&!localDirty){if(applyRemote(data)){render();syncMsg='已載入雲端最新資料。'}}
+else if(localDirty){syncMsg='這台有未上傳的變更，正在上傳…';syncReady=true;await pushSync();return}
+else{setSyncMeta({lastSync:new Date().toISOString()});syncMsg='已是最新資料。'}
+syncReady=true;syncState='ok';updateSyncUI()}
+catch(e){syncState='bad';syncMsg='同步失敗：'+e.message+'。為避免覆蓋雲端資料，已暫停自動上傳，請檢查 token 後按「立即同步」。';updateSyncUI()}}
+async function pushSync(retry){if(!ghToken()||syncBusy)return;syncBusy=true;
+syncState='busy';syncMsg='正在上傳到雲端…';updateSyncUI();
+try{const payload={version:1,updatedAt:new Date().toISOString(),items,shots};
+const body={message:'Sync production system data '+payload.updatedAt,content:b64encodeUtf8(JSON.stringify(payload,null,2)),branch:GH_BRANCH};
+if(remoteSha)body.sha=remoteSha;
+const r=await fetch(ghUrl(),{method:'PUT',headers:{...ghHeaders(),'Content-Type':'application/json'},body:JSON.stringify(body)});
+if((r.status===409||r.status===422)&&!retry){syncBusy=false;const data=await fetchRemote();
+const meta=syncMeta();
+if(data&&data.updatedAt&&meta.remoteUpdatedAt&&data.updatedAt>meta.remoteUpdatedAt&&applyRemote(data)){render();syncState='ok';syncMsg='雲端有較新資料，已載入（另一台裝置的變更）。';setSyncMeta({lastSync:new Date().toISOString()});updateSyncUI();return}
+return pushSync(true)}
+if(!r.ok)throw new Error('上傳失敗 HTTP '+r.status+(r.status===401||r.status===403?'（token 無效或權限不足）':''));
+const j=await r.json();remoteSha=j.content&&j.content.sha;
+setSyncMeta({lastSync:new Date().toISOString(),remoteUpdatedAt:payload.updatedAt,localModifiedAt:payload.updatedAt});
+syncState='ok';syncMsg='變更已同步到雲端，另一台裝置重新整理即可看到。'}
+catch(e){syncState='bad';syncMsg='同步失敗：'+e.message}
+finally{syncBusy=false;updateSyncUI()}}
+window.manualSync=async()=>{if(!ghToken()){syncSettings();return}
+clearTimeout(syncTimer);syncReady=false;await pullSync();
+const meta=syncMeta();
+if(syncState!=='bad'&&meta.localModifiedAt&&meta.remoteUpdatedAt&&meta.localModifiedAt>meta.remoteUpdatedAt)await pushSync()};
+window.syncSettings=()=>{const has=!!ghToken();
+modal(`<div class="row" style="justify-content:space-between;margin:0 0 10px"><h3 style="margin:0">雲端同步設定</h3><button class="ghost" onclick="closeModal()">✕ 關閉</button></div>
+<p class="note">同步方式：資料存放在 GitHub 儲存庫 <b>${GH_REPO}</b> 的 <b>${GH_FILE}</b>。電腦與手機各輸入一次 token，之後審核狀態、版本、排程等所有變更都會自動同步（變更後約 1.5 秒上傳；開啟頁面時自動讀取雲端最新資料）。</p>
+<p class="note"><b>建立 token（只需做一次）：</b></p>
+<ol class="note" style="line-height:2">
+<li>用你的 GitHub 帳號開啟 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>（Fine-grained personal access token）</li>
+<li>Token name 隨意填，例如 <b>sokyo-sync</b>；Expiration 建議選較長期限（到期需重新建立）</li>
+<li><b>Repository access</b> 選 <b>Only select repositories</b>，只選 <b>${GH_REPO}</b> 這一個儲存庫</li>
+<li><b>Permissions → Repository permissions → Contents</b> 設為 <b>Read and write</b>（其他權限都不用開）</li>
+<li>按 Generate token，複製產生的 token，貼到下方欄位儲存</li>
+<li>手機上開啟同一個系統網址，到這裡貼上同一個 token，即完成同步</li></ol>
+<p class="note">⚠ 安全提醒：token 只儲存在這台裝置的瀏覽器（localStorage），不會寫進網頁程式碼；請勿把 token 傳給任何人或貼到公開地方。權限已限定只能讀寫這一個儲存庫。</p>
+<p class="note">⚠ 第一次設定順序：請先在「資料最正確」的那台裝置設定同步（例如已完成審核的電腦），等它上傳完成後，再在另一台裝置設定，另一台就會自動載入雲端資料。</p>
+<label>GitHub Personal Access Token ${has?'（已設定，輸入新 token 可更換）':''}</label>
+<input id="ghTokenInput" type="password" autocomplete="off" placeholder="github_pat_…" style="width:100%">
+<div class="row"><button class="act" onclick="saveToken()">儲存並同步</button>
+${has?'<button class="danger" onclick="clearToken()">清除這台裝置的 token</button>':''}
+<button class="ghost" onclick="closeModal()">取消</button></div>
+<p class="note">目前狀態：${has?'已設定 token':'未設定同步（資料只存在這台裝置）'}｜上次同步：${fmtTime(syncMeta().lastSync)}</p>`)};
+window.saveToken=async()=>{const v=document.getElementById('ghTokenInput').value.trim();
+if(!v){alert('請先貼上 token');return}
+localStorage.setItem(TOKEN_KEY,v);closeModal();syncReady=false;remoteSha=null;await pullSync()};
+window.clearToken=()=>{if(confirm('清除這台裝置的 token？之後這台裝置的變更將不再同步。')){localStorage.removeItem(TOKEN_KEY);syncState='unset';syncMsg='';closeModal();updateSyncUI()}};
+updateSyncUI();pullSync();
+
 </script></body></html>
