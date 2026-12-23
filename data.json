@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-23T10:54:33.064Z",
+  "updatedAt": "2026-12-23T10:54:37.261Z",
   "items": [
     {
       "id": "i1001mxzyibh4",
@@ -75,7 +75,7 @@
         "en": 1,
         "ko": 1,
         "th": 1,
-        "tw": 0,
+        "tw": 1,
         "clean": 1,
         "cover": 0
       },
