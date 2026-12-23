@@ -118,8 +118,14 @@ tr.shotrow{cursor:pointer}tr.shotrow.now td{background:rgba(201,164,92,.15)}
 .ver{display:inline-block;min-width:54px;text-align:center;padding:4px 7px;margin:2px;border-radius:8px;border:1px solid var(--line2);color:var(--faint);cursor:pointer;font-size:12px;transition:.12s}
 .ver:hover{border-color:var(--gold)}
 .ver.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#0a1626;font-weight:800;border-color:var(--gold)}
+.ver.missing{background:rgba(4,10,20,.68);border:1px solid #2d4a6b;color:#7d94b0}
+.ver.missing:hover{border-color:#4a6d94;color:#a9bfd8}
 button.ver{background:transparent;font-family:inherit;padding:8px 13px;font-size:13px}
-button.ver.avail{color:var(--gold2);border-color:var(--gold)}
+.ver-matrix button.ver{padding:4px 7px;font-size:12px}
+button.ver.avail{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#0a1626;font-weight:800;border-color:var(--gold)}
+.ver-legend{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;border:1px solid var(--line);border-radius:12px;background:rgba(11,28,48,.75);padding:10px 14px;margin:12px 0;font-size:13.5px;color:var(--muted)}
+.ver-legend .ver{cursor:default;pointer-events:none;margin:0 4px 0 0}
+.ver-legend-title{color:var(--gold2);font-weight:800;letter-spacing:.08em}
 button.ver.active{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#0a1626;font-weight:800;box-shadow:0 0 0 2px rgba(201,164,92,.45)}
 .prog{font-size:12px;color:var(--muted);line-height:1.65}.prog b{color:var(--ok)}.prog .miss{color:var(--bad)}
 .thumb2{width:92px;height:52px;border-radius:9px;background:linear-gradient(140deg,#1d3c5e,#6b4636);display:flex;align-items:center;justify-content:center;font-size:19px;color:#ffe9bd;cursor:pointer;border:1px solid var(--line2);transition:.15s}
@@ -210,7 +216,7 @@ main{padding:17px 14px 48px}footer{padding:0 14px 30px}
 </div>
 <script>
 const KEY='sokyoSystemV1',SKEY='sokyoShotsV1';
-let toastTimer=null;window.versionClick=(id,k,label,has)=>{if(has)previewItem(id,k);else showToast(label+'尚未製作，無法播放','bad')};
+let toastTimer=null;window.versionClick=(id,k,label,has)=>{if(has)previewItem(id,k);else showToast(label+'未製作，無法播放','bad')};
 window.showToast=(msg,kind)=>{const el=document.getElementById('toast');if(!el){alert(msg);return}el.textContent=msg;el.className='toast show '+(kind||'');clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.className='toast '+(kind||'')},kind==='busy'?12000:4200)};
 const STATUSES=['構想','劇本中','製作中','待審核','已核准','已發布','退回修改'];
 const VERS=[['ja','日文版'],['zh','繁中字幕'],['en','EN'],['ko','KO'],['th','TH'],['tw','台灣版'],['clean','無字幕母版'],['cover','封面']];
@@ -359,6 +365,8 @@ const keys=[...new Set(list.map(x=>dimVal(getItem(x),dim)))].sort((a,b)=>(order.
 return keys.map(k=>{const rows=list.filter(x=>dimVal(getItem(x),dim)===k);const key=pg+'|'+dim+'|'+k;const closed=FCOLLAPSED[key];
 return `<tr class="grouphead" onclick="toggleGroup('${key}')"><td colspan="${colspan}">${closed?'▸':'▾'} ${esc(k)}（${rows.length} 項）</td></tr>`+(closed?'':rows.map(rowFn).join(''))}).join('')}
 
+function verLegend(){return `<div class="ver-legend" role="note" aria-label="版本矩陣圖例"><span class="ver-legend-title">版本矩陣圖例</span><span><span class="ver on" aria-hidden="true">日文版</span>金色＝已製作，點按預覽該版本</span><span><span class="ver missing" aria-hidden="true">台灣版</span>深色外框＝未製作</span></div>`}
+function verTags(i){const vu=i.versionsUrl||{};return VERS.map(v=>{const has=!!vu[v[0]];return `<button type="button" class="ver ${has?'on':'missing'}" onclick="versionClick('${i.id}','${v[0]}','${v[1]}',${has?1:0})" title="${has?'已製作，點按預覽'+v[1]:'未製作'}" aria-label="${has?v[1]+'已製作，點按預覽':v[1]+'未製作'}">${v[1]}</button>`}).join('')}
 function verProg(i){const v=i.versions||{};const five=['ja','zh','en','ko','th'].filter(k=>v[k]).length;
 const m=x=>x?'<b>✓</b>':'<span class="miss">✗</span>';
 return `<div class="prog">日文版 ${m(v.ja)}｜五語字幕 <b>${five}/5</b><br>台灣版 ${m(v.tw)}｜母版 ${m(v.clean)}</div>`}
@@ -395,8 +403,9 @@ const activeLabel=active?(VERS.find(v=>v[0]===active)||[])[1]:'';
 modal(`<div class="row" style="justify-content:space-between;margin:0 0 10px"><h3 style="margin:0">${esc(i.title)}${activeLabel?'｜<span style="color:var(--gold2)">'+esc(activeLabel)+'</span>':''}</h3><button class="ghost" onclick="closeModal()">✕ 關閉</button></div>
 <div class="player">${playerHtml(i,active?vu[active]:'')}</div>
 <div class="meta" style="margin-top:10px">${esc(i.type)}｜${esc(i.axis)}｜${esc(i.status)}｜審核：${reviewOf(i)}｜問題：${problemOf(i)}｜創作時間：${fmtCreated(i)}<br>${esc(i.note||'')}</div>
-<div class="meta" style="margin-top:10px">點版本切換播放：</div>
-<div style="margin-top:4px">${VERS.map(v=>{const has=!!vu[v[0]];return `<button class="ver ${has?'avail':''} ${active===v[0]?'active':''}" onclick="versionClick('${i.id}','${v[0]}','${v[1]}',${has?1:0})" title="${has?'播放'+v[1]:'未製作'}">${v[1]}${has?(active===v[0]?' ▶':' ✓'):' 未製作'}</button>`}).join('')}</div>
+${verLegend()}
+<div class="meta">點金色版本切換播放；深色外框為未製作，點按會提示：</div>
+<div style="margin-top:4px">${VERS.map(v=>{const has=!!vu[v[0]];return `<button type="button" class="ver ${has?'avail':'missing'} ${active===v[0]?'active':''}" onclick="versionClick('${i.id}','${v[0]}','${v[1]}',${has?1:0})" title="${has?'已製作，點按預覽'+v[1]:'未製作'}" aria-label="${has?v[1]+'已製作，點按預覽':v[1]+'未製作'}">${v[1]}${has?(active===v[0]?' ▶':' ✓'):' 未製作'}</button>`}).join('')}</div>
 <div class="dlbar"><span class="lab">⬇ 下載編輯</span><button class="dl" onclick="downloadItemFilm('${i.id}')">下載成片</button><button class="dl" onclick="downloadItemPackage('${i.id}')">下載製作包</button><button class="dl" onclick="downloadItemSRT('${i.id}')">下載字幕 SRT</button></div>
 <div class="row"><a class="btnlink act" href="${esc(driveFor(i))}" target="_blank" rel="noopener">開啟 Drive 資料夾</a><button class="ghost" onclick="closeModal();editItem('${i.id}');go('劇本庫')">編輯／設定預覽網址</button>${i.status==='待審核'?`<button class="act" onclick="setStatus('${i.id}','已核准');closeModal()">核准</button><button class="danger" onclick="setStatus('${i.id}','退回修改');closeModal()">退回</button>`:''}</div>`)};
 window.viewItem=id=>previewItem(id);
@@ -449,7 +458,6 @@ save();render();return false};
 window.editItem=id=>{editId=id;render();window.scrollTo(0,0)};
 window.delItem=id=>{if(confirm('確定刪除此項目？')){items=items.filter(i=>i.id!==id);save();render()}};
 window.setStatus=(id,st)=>{const i=items.find(x=>x.id===id);i.status=st;i.updated=today();save();render()};
-window.toggleVer=(id,k)=>{const i=items.find(x=>x.id===id);i.versions[k]=i.versions[k]?0:1;i.updated=today();save();render()};
 function card(i,actions){return `<div class="card"><h3>${esc(i.title)}</h3><div class="meta">${esc(i.type)}｜${esc(i.axis)}${i.date?'｜'+esc(i.date):''}<br>${esc(i.note)}</div><div class="row">${badge(i.status)}</div>${actions||''}</div>`}
 function ops(i,extra){return `<button class="act mini" onclick="previewItem('${i.id}')">▶ 預覽</button> <button class="dl mini" onclick="downloadItemFilm('${i.id}')" title="下載成片檔案">⬇ 成片</button> <button class="dl mini" onclick="downloadItemPackage('${i.id}')" title="下載製作包 JSON＋劇本簡報">⬇ 製作包</button> <button class="dl mini" onclick="downloadItemSRT('${i.id}')" title="下載字幕 SRT">⬇ SRT</button> <button class="ghost mini" onclick="viewItem('${i.id}')">查看</button> <button class="ghost mini" onclick="editItem('${i.id}');go('劇本庫')">編輯</button> ${extra||''}`}
 let vidFilter='全部',vidQuery='',vidSort='created',vidDir=1;
@@ -501,9 +509,10 @@ app.innerHTML=itemForm()+filterBar('劇本庫',items,scriptRows().length)+`<div 
 else if(tab==='影片庫'){const vidBase=items.filter(i=>i.type!=='劇本規劃');let list=applyF('影片庫',vidBase);
 list.sort((a,b)=>String(vidSort==='created'?a.createdAt||'':vidSort==='title'?a.title:vidSort==='status'?a.status:a.updated||'').localeCompare(String(vidSort==='created'?b.createdAt||'':vidSort==='title'?b.title:vidSort==='status'?b.status:b.updated||''),'zh-Hant')*vidDir);
 app.innerHTML=filterBar('影片庫',vidBase,list.length)+`
-<p class="note">點縮圖或「▶ 預覽」開啟播放器；有預覽網址直接播放，否則顯示封面與 Drive 連結。版本格點按切換完成狀態。</p>
-<div class="tblwrap"><table class="script"><thead><tr><th>預覽</th><th>影片名稱</th><th>類型/軸線</th><th>狀態</th><th>問題</th><th>版本矩陣（點按切換）</th><th>負責</th><th onclick="sortVids('created')" style="cursor:pointer">創作時間${vidSort==='created'?(vidDir>0?' ▲':' ▼'):''}</th><th>更新</th><th>操作</th></tr></thead><tbody>
-${groupedRows('影片庫',list,i=>{const prob=problemOf(i);return `<tr class="${prob==='有問題'?'prob':prob==='沒問題'?'okrow':'pend'}"><td><div class="thumb2" onclick="previewItem('${i.id}')" title="預覽播放">▶</div></td><td class="name">${esc(i.title)}<div class="meta">${esc(i.note||'')}</div></td><td>${esc(i.type)}<br>${esc(i.axis)}</td><td>${badge(i.status)}</td><td><span class="badge ${prob==='有問題'?'bad':prob==='沒問題'?'ok':'warn'}">${prob}</span></td><td style="white-space:normal;min-width:300px">${VERS.map(v=>`<span class="ver ${i.versions[v[0]]?'on':''}" onclick="toggleVer('${i.id}','${v[0]}')">${v[1]}</span>`).join('')}</td><td>${esc(ownerOf(i))}</td><td>${fmtCreated(i)}</td><td>${esc(i.updated||i.date||'—')}</td><td>${ops(i,`<a class="btnlink ghost mini" href="${esc(driveFor(i))}" target="_blank" rel="noopener">Drive</a>`)}</td></tr>`},10)}
+<p class="note">點縮圖或「▶ 預覽」開啟播放器；版本矩陣中金色標籤點按即預覽該版本，深色外框標籤為未製作。</p>
+${verLegend()}
+<div class="tblwrap"><table class="script"><thead><tr><th>預覽</th><th>影片名稱</th><th>類型/軸線</th><th>狀態</th><th>問題</th><th>版本矩陣（金色點按預覽）</th><th>負責</th><th onclick="sortVids('created')" style="cursor:pointer">創作時間${vidSort==='created'?(vidDir>0?' ▲':' ▼'):''}</th><th>更新</th><th>操作</th></tr></thead><tbody>
+${groupedRows('影片庫',list,i=>{const prob=problemOf(i);return `<tr class="${prob==='有問題'?'prob':prob==='沒問題'?'okrow':'pend'}"><td><div class="thumb2" onclick="previewItem('${i.id}')" title="預覽播放">▶</div></td><td class="name">${esc(i.title)}<div class="meta">${esc(i.note||'')}</div></td><td>${esc(i.type)}<br>${esc(i.axis)}</td><td>${badge(i.status)}</td><td><span class="badge ${prob==='有問題'?'bad':prob==='沒問題'?'ok':'warn'}">${prob}</span></td><td class="ver-matrix" style="white-space:normal;min-width:300px">${verTags(i)}</td><td>${esc(ownerOf(i))}</td><td>${fmtCreated(i)}</td><td>${esc(i.updated||i.date||'—')}</td><td>${ops(i,`<a class="btnlink ghost mini" href="${esc(driveFor(i))}" target="_blank" rel="noopener">Drive</a>`)}</td></tr>`},10)}
 </tbody></table></div>`}
 else if(tab==='剪輯室'){const s=shots.find(x=>x.id===selShot)||shots[0];const total=shots.reduce((a,x)=>a+ +x.dur,0);
 const editList=applyF('剪輯室',items);
