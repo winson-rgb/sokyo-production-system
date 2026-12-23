@@ -79,6 +79,15 @@ a.btnlink.mini{padding:4px 9px;font-size:12.5px;border-radius:7px}
 .flow button.on{border-color:var(--gold);color:var(--gold2)}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);z-index:99;background:#0d2138;color:var(--text);border:1px solid var(--gold);border-radius:12px;padding:13px 20px;font-size:15px;font-weight:700;box-shadow:0 12px 36px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}.toast.show{opacity:1;transform:translateX(-50%)}.toast.bad{border-color:var(--bad);color:#ffd9d4}.toast.ok{border-color:var(--ok)}
 footer{max-width:1180px;margin:auto;padding:0 16px 40px;color:var(--muted);font-size:13px}
+
+.progbar{height:10px;background:#081a30;border:1px solid var(--line);border-radius:999px;overflow:hidden;cursor:pointer;margin:10px 0}
+.progbar>i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0}
+.preview{position:relative;overflow:hidden}
+.preview video,.preview iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.preview .tc,.preview .cap{position:relative;z-index:2}
+.preview .cap{background:rgba(0,0,0,.45);border-radius:8px;padding:6px 10px;align-self:center;max-width:92%}
+.st-待生成{color:var(--muted)}.st-生成中{color:var(--warn);font-weight:700}.st-已生成{color:var(--ok);font-weight:700}.st-待審核{color:var(--gold2);font-weight:700}
+textarea{width:100%;min-height:56px}
 </style></head><body>
 <header><h1>奏響製作管理系統<small>SŌKYŌ ARTS &amp; MUSIC FESTIVAL KYOTO 2027</small></h1>
 <div class="sub">影視公司級製作管理：劇本開發 → 剪輯製作 → 版本管理 → 逐支審核 → 發布交接。資料透過 GitHub 雲端同步（data.json），電腦與手機共用同一份。</div>
@@ -126,9 +135,32 @@ items.forEach(i=>{if(isPlaceholderUrl(i.driveUrl)||!/^https:\/\//i.test(String(i
 items.forEach(i=>{if(VERSION_SEED[i.title]){i.versionsUrl={...(i.versionsUrl||{}),...VERSION_SEED[i.title]};i.versions=i.versions||{};VERS.forEach(v=>{if(i.versions[v[0]]===undefined)i.versions[v[0]]=i.versionsUrl[v[0]]?1:0})}});save();
 function migratePilotReview(list){let changed=false;(list||[]).forEach(i=>{if(i&&String(i.title||'').includes('試播集')&&!i.pilotReviewMigrated){i.pilotReviewMigrated=1;changed=true;if(i.status!=='已核准'&&i.status!=='已發布'){i.status='待審核';if(!String(i.note||'').includes('待審核'))i.note=(i.note?i.note+'；':'')+'修正版待審核'}}});return changed}
 if(migratePilotReview(items)){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
-let shots;try{shots=JSON.parse(localStorage.getItem(SKEY))||null}catch(e){shots=null}
-if(!shots||!shots.length){shots=[['開場 榮耀主張',12,'千年古都の舞台は、誰にでも灯らない。','特寫：鳥居晨光'],['岡崎散步',25,'岡崎は京都の文化の心臓です。',''],['場館開箱 電子證',20,'電子証で受付し、舞台へ。','特寫：QR掃描'],['報名快訊',15,'申込受付中。',''],['款待的人們',30,'私たちが準備するのは、もてなしです。','特寫：禮物包裝'],['京都餐桌',18,'京都の味も、もてなしの一部。','特寫：抹茶泡沫'],['結尾 金色Logo',10,'京都で会いましょう。','音樂延續淡出']].map((s,i)=>({id:nid(),code:'K00'+(i+1),name:s[0],dur:s[1],cap:s[2],note:s[3],cam:'緩慢推近',trans:'柔和溶解'}));saveShots()}
-function saveShots(){localStorage.setItem(SKEY,JSON.stringify(shots));markDirty()}
+
+/* ===== 剪輯室製作模組：多專案分鏡 ===== */
+const PKEY='sokyoEditProjectsV2',CPKEY='sokyoCurrentProject';
+const SHOT_STATUSES=['待生成','生成中','已生成','待審核'];
+const SUB_LANGS=[['ja','日文'],['zh','繁體中文'],['en','English'],['ko','한국어'],['th','ไทย'],['clean','無字幕母版']];
+function normShot(s,i){s=s||{};const subs=Object.assign({ja:'',zh:'',en:'',ko:'',th:''},s.subs||{});
+if(!subs.ja&&s.cap)subs.ja=s.cap;
+return{id:s.id||nid(),code:s.code||('K'+String((i||0)+1).padStart(3,'0')),name:s.name||'新鏡頭',dur:Math.max(1,+s.dur||8),
+dialogue:s.dialogue||s.cap||'',cap:s.cap||s.dialogue||'',closeup:s.closeup||s.note||'',note:s.note||s.closeup||'',
+cam:s.cam||'緩慢推近，電影感構圖',trans:s.trans||'柔和溶解',music:s.music||'連續背景音樂，台詞下輕壓',
+subs,status:SHOT_STATUSES.includes(s.status)?s.status:(s.clipUrl?'已生成':'待生成'),clipUrl:s.clipUrl||''}}
+function renumber(){shots.forEach((s,i)=>s.code='K'+String(i+1).padStart(3,'0'))}
+function templateShots(item){const t=item?item.title:'新專案';
+return [['開場 Hook',6,'最初の音から、世界の舞台へ。','特寫：眼睛／樂器'],['故事展開',12,'','特寫：手部演奏'],['情感高潮',12,'','特寫：臉部情緒停留2秒'],['京都舞台',10,'','ROHM Theatre Kyoto 真實場域'],['結尾 Logo',8,'京都で会いましょう。','金色Logo，音樂延續淡出']]
+.map((s,i)=>normShot({name:s[0]+'｜'+t,dur:s[1],dialogue:s[2],cap:s[2],closeup:s[3],subs:{ja:s[2]}},i))}
+let editProjects={};try{editProjects=JSON.parse(localStorage.getItem(PKEY))||{}}catch(e){editProjects={}}
+let legacyShots=null;try{legacyShots=JSON.parse(localStorage.getItem(SKEY))||null}catch(e){}
+let currentProjectId='';try{currentProjectId=localStorage.getItem(CPKEY)||''}catch(e){}
+if(!items.find(i=>i.id===currentProjectId)){const host=items.find(i=>i.type==='主持人節目');currentProjectId=(host||items[0]||{}).id||''}
+if(legacyShots&&legacyShots.length&&!editProjects[currentProjectId])editProjects[currentProjectId]=legacyShots;
+Object.keys(editProjects).forEach(k=>{if(Array.isArray(editProjects[k]))editProjects[k]=editProjects[k].map(normShot)});
+if(!editProjects[currentProjectId]||!editProjects[currentProjectId].length)editProjects[currentProjectId]=templateShots(items.find(i=>i.id===currentProjectId));
+let shots=editProjects[currentProjectId];renumber();
+function saveShots(){editProjects[currentProjectId]=shots;try{localStorage.setItem(PKEY,JSON.stringify(editProjects));localStorage.setItem(SKEY,JSON.stringify(shots));localStorage.setItem(CPKEY,currentProjectId)}catch(e){}markDirty()}
+function currentProject(){return items.find(i=>i.id===currentProjectId)||items[0]}
+saveShots();
 let tab='總覽',selShot=shots[0].id,editId=null,scriptFilter='全部',scriptQuery='',scriptSort='code',scriptDir=1,schedMonth='全部',schedType='全部';
 const TABS=['總覽','劇本庫','影片庫','剪輯室','審核','排程','公司','規範','交接'];
 const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -237,7 +269,8 @@ window.toggleVer=(id,k)=>{const i=items.find(x=>x.id===id);i.versions[k]=i.versi
 function card(i,actions){return `<div class="card"><h3>${esc(i.title)}</h3><div class="meta">${esc(i.type)}｜${esc(i.axis)}${i.date?'｜'+esc(i.date):''}<br>${esc(i.note)}</div><div class="row">${badge(i.status)}</div>${actions||''}</div>`}
 function ops(i,extra){return `<button class="act mini" onclick="previewItem('${i.id}')">▶ 預覽</button> <button class="ghost mini" onclick="viewItem('${i.id}')">查看</button> <button class="ghost mini" onclick="editItem('${i.id}');go('劇本庫')">編輯</button> ${extra||''}`}
 let vidFilter='全部',vidQuery='',vidSort='created',vidDir=1;
-let editPrefs={music:'A 窗邊的信・鋼琴與大提琴',sublang:'日文'};try{Object.assign(editPrefs,JSON.parse(localStorage.getItem('sokyoEditPrefs'))||{})}catch(e){}
+let editPrefs={music:'A 窗邊的信・鋼琴與大提琴',sublang:'ja'};let playing=false,playPos=0,playTimer=null;try{Object.assign(editPrefs,JSON.parse(localStorage.getItem('sokyoEditPrefs'))||{})}catch(e){}
+if(!SUB_LANGS.find(x=>x[0]===editPrefs.sublang))editPrefs.sublang='ja';
 window.setEditPref=(k,v)=>{editPrefs[k]=v;try{localStorage.setItem('sokyoEditPrefs',JSON.stringify(editPrefs))}catch(e){}render()};
 window.selectShot=(id,mode)=>{selShot=id;render();const el=document.getElementById(mode==='edit'?'shName':'shotPreview');if(el){el.scrollIntoView({behavior:'smooth',block:'center'});if(mode==='edit')el.focus()}};
 window.setVidFilter=f=>{vidFilter=f;render()};
@@ -276,23 +309,43 @@ app.innerHTML=`<div class="toolbar">${['全部','三部曲','Reels','新原片',
 ${list.map(i=>{const prob=problemOf(i);return `<tr class="${prob==='有問題'?'prob':prob==='沒問題'?'okrow':'pend'}"><td><div class="thumb2" onclick="previewItem('${i.id}')" title="預覽播放">▶</div></td><td class="name">${esc(i.title)}<div class="meta">${esc(i.note||'')}</div></td><td>${esc(i.type)}<br>${esc(i.axis)}</td><td>${badge(i.status)}</td><td><span class="badge ${prob==='有問題'?'bad':prob==='沒問題'?'ok':'warn'}">${prob}</span></td><td style="white-space:normal;min-width:300px">${VERS.map(v=>`<span class="ver ${i.versions[v[0]]?'on':''}" onclick="toggleVer('${i.id}','${v[0]}')">${v[1]}</span>`).join('')}</td><td>${esc(ownerOf(i))}</td><td>${fmtCreated(i)}</td><td>${esc(i.updated||i.date||'—')}</td><td>${ops(i,`<a class="btnlink ghost mini" href="${esc(driveFor(i))}" target="_blank" rel="noopener">Drive</a>`)}</td></tr>`}).join('')||'<tr><td colspan="10" class="note">沒有符合條件的影片。</td></tr>'}
 </tbody></table></div>`}
 else if(tab==='剪輯室'){const s=shots.find(x=>x.id===selShot)||shots[0];const total=shots.reduce((a,x)=>a+ +x.dur,0);
+const proj=currentProject();const done=shots.filter(x=>x.clipUrl).length;
+const subText=editPrefs.sublang==='clean'?'':(s.subs[editPrefs.sublang]||s.dialogue||s.cap||'');
+const clipHtml=s.clipUrl?clipEmbed(s.clipUrl):'';
 app.innerHTML=`<div class="flow">${[['劇本庫開卡','劇本庫'],['剪輯室製作','剪輯室'],['版本矩陣','影片庫'],['審核','審核'],['Hermes交接','交接']].map((x,i)=>`<button class="${i===1?'on':''}" onclick="go('${x[1]}')">${x[0]}</button>`).join('<span>→</span>')}</div>
-<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"><div>
-<div class="preview" id="shotPreview"><div class="tc"><span>${esc(s.code)}　${esc(s.name)}</span><span>1080p / 30fps</span></div><div class="cap">${editPrefs.sublang==='無字幕母版'?'':esc(s.cap)}</div><div class="tc"><span>總長 ${Math.floor(total/60)}:${String(total%60).padStart(2,'0')}｜♪ ${esc(editPrefs.music)}</span><span>${esc(s.note)}</span></div></div>
-<div class="row"><label style="margin:0">背景音樂</label><select id="music" onchange="setEditPref('music',this.value)">${['A 窗邊的信・鋼琴與大提琴','B 京都晨光・弦樂','C 款待・溫暖管弦'].map(x=>`<option ${editPrefs.music===x?'selected':''}>${x}</option>`).join('')}</select>
-<label style="margin:0">字幕語言</label><select id="sublang" onchange="setEditPref('sublang',this.value)">${['日文','繁體中文','English','한국어','ไทย','無字幕母版'].map(x=>`<option ${editPrefs.sublang===x?'selected':''}>${x}</option>`).join('')}</select></div>
-<div class="row"><button class="act" onclick="exportReview()">輸出影片送審</button><button class="ghost" onclick="downloadSRT()">下載 SRT</button><button class="ghost" onclick="addShot()">＋新增鏡頭</button></div></div>
-<div class="card"><h3>鏡頭設定 ${esc(s.code)}</h3>
+<div class="toolbar"><label style="margin:0">製作專案（連動劇本庫）</label>
+<select onchange="switchProject(this.value)" style="min-width:280px">${items.map(i=>`<option value="${i.id}" ${i.id===currentProjectId?'selected':''}>${esc(i.title)}（${esc(i.type)}｜${esc(i.status)}）</option>`).join('')}</select>
+<span class="note">${shots.length} 鏡｜總長 ${fmtTC(total)}｜已匯入片段 ${done}/${shots.length}｜待生成 ${shots.filter(x=>x.status==='待生成').length}｜生成中 ${shots.filter(x=>x.status==='生成中').length}｜待審核 ${shots.filter(x=>x.status==='待審核').length}</span></div>
+<p class="note">製作流程：編輯分鏡 → 一鍵送出製作任務（下載製作包＋複製任務簡報給布丁後台生成）→ 生成完成把片段網址貼回各鏡頭 → 順序播放檢查 → 送審。瀏覽器本身不生成影片，生成由布丁後台執行。</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))"><div>
+<div class="preview" id="shotPreview">${clipHtml}<div class="tc"><span id="playTitle">${esc(s.code)}　${esc(s.name)}${s.clipUrl?'':'（尚無片段，顯示分鏡預覽）'}</span><span>1080p / 30fps</span></div><div class="cap" id="playCap">${esc(subText)}</div><div class="tc"><span id="playTc">${fmtTC(playPos)} / ${fmtTC(total)}</span><span>${esc(s.closeup||s.note||'')}</span></div></div>
+<div class="progbar" onclick="seekPlay(event)"><i id="playBar" style="width:${total?Math.min(100,playPos/total*100):0}%"></i></div>
+<div class="row"><button class="act" onclick="togglePlay()">${playing?'⏸ 暫停':'▶ 順序播放'}</button><button class="ghost" onclick="stopPlay()">⏹ 停止</button><button class="ghost" onclick="stepShot(-1)">⏮ 上一鏡</button><button class="ghost" onclick="stepShot(1)">下一鏡 ⏭</button>
+<label style="margin:0">字幕語言</label><select onchange="setEditPref('sublang',this.value)">${SUB_LANGS.map(x=>`<option value="${x[0]}" ${editPrefs.sublang===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select>
+<label style="margin:0">整體音樂</label><select onchange="setEditPref('music',this.value)">${['A 窗邊的信・鋼琴與大提琴','B 京都晨光・弦樂','C 款待・溫暖管弦'].map(x=>`<option ${editPrefs.music===x?'selected':''}>${x}</option>`).join('')}</select></div>
+<div class="row"><button class="act" onclick="submitProduction()">🚀 一鍵送出製作任務</button><button class="ghost" onclick="downloadPackage()">下載製作包 JSON</button><button class="ghost" onclick="copyBrief()">複製任務簡報</button><button class="ghost" onclick="downloadSRT()">下載 SRT（${esc((SUB_LANGS.find(x=>x[0]===editPrefs.sublang)||[])[1]||'')}）</button><button class="act" onclick="exportReview()">送審</button></div></div>
+<div class="card"><h3>鏡頭設定 ${esc(s.code)}｜${esc(proj?proj.title:'')}</h3>
 <label>鏡頭名稱</label><input id="shName" value="${esc(s.name)}" style="width:100%">
-<label>長度（秒）</label><input id="shDur" type="number" min="1" value="${s.dur}">
-<label>字幕台詞</label><input id="shCap" value="${esc(s.cap)}" style="width:100%">
-<label>運鏡提示詞</label><input id="shCam" value="${esc(s.cam)}" style="width:100%">
-<label>轉場</label><select id="shTrans">${['柔和溶解','match-on-movement','rack focus','硬切（避免）'].map(x=>`<option ${s.trans===x?'selected':''}>${x}</option>`).join('')}</select>
-<div class="row"><button class="act" onclick="saveShot()">套用</button><button class="ghost" onclick="splitShot()">分割</button><button class="ghost" onclick="dupShot()">複製</button><button class="danger" onclick="delShot()">刪除</button></div>
-<p class="note">規範：情感特寫停留1.5–3秒；音樂連續進Logo、最後2–3秒淡出；場域真實性優先。</p></div></div>
-<h2>剪輯清單（${shots.length}鏡）</h2><div class="tblwrap"><table class="plan"><thead><tr><th>鏡號</th><th>鏡頭名稱</th><th>時長</th><th>字幕台詞</th><th>特寫/備註</th><th>運鏡</th><th>轉場</th><th>操作</th></tr></thead><tbody>
-${shots.map(x=>`<tr class="${x.id===s.id?'now':''}"><td><b>${esc(x.code)}</b></td><td>${esc(x.name)}</td><td class="num">${x.dur}秒</td><td>${esc(x.cap)}</td><td>${esc(x.note||'—')}</td><td>${esc(x.cam)}</td><td>${esc(x.trans)}</td><td><button class="act mini" onclick="selectShot('${x.id}','preview')">▶ 預覽</button> <button class="ghost mini" onclick="selectShot('${x.id}','edit')">編輯</button></td></tr>`).join('')}</tbody></table></div>
-<h2>時間軸</h2>${[['畫面','v',x=>x.code+' '+x.name],['原聲','a',()=>'♪'],['字幕','s',x=>x.cap]].map(tr=>`<div class="track"><div class="lab">${tr[0]}</div>${shots.map(x=>`<div class="seg ${tr[1]} ${x.id===s.id?'on':''}" style="flex:${x.dur}" onclick="selShot='${x.id}';render()">${esc(tr[2](x))}</div>`).join('')}</div>`).join('')}`}
+<div class="row"><span><label>長度（秒）</label><input id="shDur" type="number" min="1" value="${s.dur}" style="width:90px"></span>
+<span><label>製作狀態</label><select id="shStatus">${SHOT_STATUSES.map(x=>`<option ${s.status===x?'selected':''}>${x}</option>`).join('')}</select></span>
+<span><label>轉場</label><select id="shTrans">${['柔和溶解','match-on-movement','rack focus','硬切（避免）'].map(x=>`<option ${s.trans===x?'selected':''}>${x}</option>`).join('')}</select></span></div>
+<label>台詞／旁白</label><textarea id="shDialogue">${esc(s.dialogue)}</textarea>
+<label>情感特寫</label><input id="shCloseup" value="${esc(s.closeup)}" style="width:100%">
+<label>運鏡／畫面提示詞（camera prompt）</label><textarea id="shCam">${esc(s.cam)}</textarea>
+<label>音樂提示</label><input id="shMusic" value="${esc(s.music)}" style="width:100%">
+<label>字幕（五語）</label>
+${[['ja','日文'],['zh','繁中'],['en','EN'],['ko','한국어'],['th','ไทย']].map(l=>`<div class="row" style="margin-top:4px"><span style="width:52px" class="meta">${l[1]}</span><input id="sub_${l[0]}" value="${esc(s.subs[l[0]]||'')}" style="flex:1"></div>`).join('')}
+<label>已生成片段網址（mp4／YouTube／Drive 檔案，貼上即可預覽真實片段）</label>
+<input id="shClip" value="${esc(s.clipUrl)}" style="width:100%" placeholder="https://…">
+<div class="row"><button class="act" onclick="saveShot()">套用儲存</button><button class="ghost" onclick="submitShot()">送出此鏡製作</button><button class="ghost" onclick="addShot()">＋新增鏡頭</button><button class="ghost" onclick="splitShot()">分割</button><button class="ghost" onclick="dupShot()">複製</button><button class="danger" onclick="delShot()">刪除</button></div>
+<p class="note">規範：情感特寫停留1.5–3秒；音樂連續進Logo、最後2–3秒淡出；場域真實性優先；聲音選角性別年齡對齊；台灣版單一旁白。</p></div></div>
+<h2>分鏡清單（${shots.length}鏡）</h2><div class="tblwrap"><table class="plan" style="min-width:1280px"><thead><tr><th>鏡號</th><th>鏡頭名稱</th><th>時長</th><th>台詞</th><th>情感特寫</th><th>運鏡提示詞</th><th>轉場</th><th>音樂</th><th>製作狀態</th><th>片段</th><th>操作</th></tr></thead><tbody>
+${shots.map((x,idx)=>`<tr class="${x.id===s.id?'now':''}"><td><b>${esc(x.code)}</b></td><td><b>${esc(x.name)}</b></td><td class="num">${x.dur}秒</td><td>${esc(x.dialogue||'—')}</td><td>${esc(x.closeup||'—')}</td><td>${esc(x.cam)}</td><td>${esc(x.trans)}</td><td>${esc(x.music)}</td>
+<td><select onchange="setShotStatus('${x.id}',this.value)">${SHOT_STATUSES.map(st=>`<option ${x.status===st?'selected':''}>${st}</option>`).join('')}</select><div class="st-${x.status}">${x.status}</div></td>
+<td>${x.clipUrl?'<span class="badge ok">有片段</span>':'<span class="badge warn">未匯入</span>'}</td>
+<td style="white-space:nowrap"><button class="act mini" onclick="selectShot('${x.id}','preview')">▶</button> <button class="ghost mini" onclick="selectShot('${x.id}','edit')">編輯</button> <button class="ghost mini" onclick="moveShot('${x.id}',-1)" title="上移">↑</button> <button class="ghost mini" onclick="moveShot('${x.id}',1)" title="下移">↓</button> <button class="ghost mini" onclick="selShot='${x.id}';splitShot()">分割</button> <button class="ghost mini" onclick="selShot='${x.id}';dupShot()">複製</button> <button class="danger mini" onclick="selShot='${x.id}';delShot()">刪除</button></td></tr>`).join('')}</tbody></table></div>
+<h2>時間軸（點片段跳到該鏡）</h2>${[['畫面','v',x=>x.code+' '+x.name],['原聲','a',x=>'♪ '+x.music],['字幕','s',x=>editPrefs.sublang==='clean'?'（無字幕）':(x.subs[editPrefs.sublang]||x.dialogue||'')]].map(tr=>`<div class="track"><div class="lab">${tr[0]}</div>${shots.map(x=>`<div class="seg ${tr[1]} ${x.id===s.id?'on':''}" style="flex:${x.dur}" title="${esc(x.code+' '+x.name)}" onclick="jumpToShot('${x.id}')">${esc(tr[2](x))}</div>`).join('')}</div>`).join('')}`}
+
 else if(tab==='審核'){const pend=items.filter(i=>i.status==='待審核');
 app.innerHTML=`<p class="note">逐支審查：先點預覽觀看，核准後才進 Hermes 交接清單；退回請編輯備註寫明修改意見。</p>
 <div class="tblwrap"><table class="script"><thead><tr><th>預覽</th><th>項目</th><th>類型/軸線</th><th>版本進度</th><th>問題</th><th>負責</th><th>創作時間</th><th>操作</th></tr></thead><tbody>
@@ -327,15 +380,104 @@ app.innerHTML=`<p class="note">已核准項目自動產生 Hermes 交接清單�
 window.copyHandoff=async()=>{const t=document.getElementById('handoff').innerText;
 try{await navigator.clipboard.writeText(t);alert('已複製交接清單')}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
 let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();alert(ok?'已複製交接清單':'複製失敗，請手動選取上方文字複製')}};
-window.addShot=()=>{const s={id:nid(),code:'K'+String(shots.length+1).padStart(3,'0'),name:'新鏡頭',dur:8,cap:'',note:'',cam:'緩慢推近',trans:'柔和溶解'};shots.push(s);selShot=s.id;saveShots();render()};
-window.saveShot=()=>{const s=shots.find(x=>x.id===selShot);if(!s)return;s.name=$('#shName').value;s.dur=Math.max(1,+$('#shDur').value||1);s.cap=$('#shCap').value;s.cam=$('#shCam').value;s.trans=$('#shTrans').value;saveShots();render()};
-window.splitShot=()=>{const i=shots.findIndex(x=>x.id===selShot);const s=shots[i];const half=Math.max(1,Math.floor(s.dur/2));s.dur-=half;shots.splice(i+1,0,{...s,id:nid(),code:s.code+'B',dur:half});saveShots();render()};
-window.dupShot=()=>{const i=shots.findIndex(x=>x.id===selShot);shots.splice(i+1,0,{...shots[i],id:nid(),code:shots[i].code+'C'});saveShots();render()};
-window.delShot=()=>{if(shots.length<=1){alert('至少保留一個鏡頭');return}if(confirm('刪除此鏡頭？')){shots=shots.filter(x=>x.id!==selShot);selShot=shots[0].id;saveShots();render()}};
-window.exportReview=()=>{const p=items.find(i=>i.type==='主持人節目');if(!p){alert('找不到主持人節目項目，請先在劇本庫新增');return}p.status='待審核';p.updated=today();save();alert('已輸出「'+p.title+'」並送進審核佇列');go('審核')};
-window.downloadSRT=()=>{let t=0;const fmt=s=>{const h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),x=String(s%60).padStart(2,'0');return `${h}:${m}:${x},000`};
-const srt=shots.map((s,i)=>{const a=t;t+=+s.dur;return `${i+1}\n${fmt(a)} --> ${fmt(t)}\n${s.cap}\n`}).join('\n');
-const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([srt],{type:'text/plain'}));a.download='sokyo-pilot-'+editPrefs.sublang+'.srt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+
+function fmtTC(sec){sec=Math.max(0,Math.round(sec));return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')+'.0'}
+function shotStart(id){let t=0;for(const x of shots){if(x.id===id)return t;t+=+x.dur}return 0}
+function clipEmbed(url){url=String(url||'').trim();if(!url)return '';
+let m=url.match(/drive\.google\.com\/file\/d\/([\w-]+)/);if(m)return `<iframe src="https://drive.google.com/file/d/${m[1]}/preview" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+m=url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]+)/);if(m)return `<iframe src="https://www.youtube.com/embed/${m[1]}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+if(/\.mp4($|\?)/i.test(url))return `<video src="${esc(url)}" controls playsinline></video>`;
+return `<iframe src="${esc(url)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`}
+window.switchProject=id=>{stopPlay(true);saveShots();currentProjectId=id;
+if(!editProjects[id]||!editProjects[id].length)editProjects[id]=templateShots(items.find(i=>i.id===id));
+shots=editProjects[id].map(normShot);editProjects[id]=shots;renumber();selShot=shots[0].id;playPos=0;saveShots();render();
+showToast('已切換專案：'+(currentProject()||{}).title,'ok')};
+window.jumpToShot=id=>{selShot=id;playPos=shotStart(id);render()};
+window.stepShot=d=>{const i=shots.findIndex(x=>x.id===selShot);const n=Math.min(shots.length-1,Math.max(0,i+d));selShot=shots[n].id;playPos=shotStart(selShot);render()};
+window.seekPlay=ev=>{const r=ev.currentTarget.getBoundingClientRect();const total=shots.reduce((a,x)=>a+ +x.dur,0);
+playPos=Math.max(0,Math.min(total,(ev.clientX-r.left)/r.width*total));
+let t=0;for(const x of shots){if(playPos<t+ +x.dur){selShot=x.id;break}t+=+x.dur}render()};
+function playTick(){const total=shots.reduce((a,x)=>a+ +x.dur,0);playPos+=0.25;
+if(playPos>=total){playPos=total;stopPlay();render();showToast('順序播放結束','ok');return}
+let t=0,cur=shots[shots.length-1];for(const x of shots){if(playPos<t+ +x.dur){cur=x;break}t+=+x.dur}
+if(cur.id!==selShot){selShot=cur.id;render();return}
+const tc=document.getElementById('playTc'),bar=document.getElementById('playBar');
+if(tc)tc.textContent=fmtTC(playPos)+' / '+fmtTC(total);
+if(bar)bar.style.width=(total?playPos/total*100:0)+'%'}
+window.togglePlay=()=>{if(playing){playing=false;clearInterval(playTimer);render();return}
+const total=shots.reduce((a,x)=>a+ +x.dur,0);if(playPos>=total)playPos=0;
+playing=true;render();clearInterval(playTimer);playTimer=setInterval(playTick,250);
+const v=document.querySelector('#shotPreview video');if(v&&v.play)v.play().catch(()=>{})};
+window.stopPlay=silent=>{playing=false;clearInterval(playTimer);if(!silent){playPos=0;if(shots[0])selShot=shots[0].id;render()}};
+window.setShotStatus=(id,st)=>{const s=shots.find(x=>x.id===id);if(s){s.status=st;saveShots();render();showToast(s.code+' 狀態：'+st,'ok')}};
+window.moveShot=(id,d)=>{const i=shots.findIndex(x=>x.id===id),n=i+d;
+if(n<0||n>=shots.length){showToast('已在最'+(d<0?'上':'下')+'面','bad');return}
+[shots[i],shots[n]]=[shots[n],shots[i]];renumber();saveShots();render()};
+window.addShot=()=>{const i=shots.findIndex(x=>x.id===selShot);
+const s=normShot({name:'新鏡頭',dur:8},shots.length);shots.splice(i+1,0,s);renumber();selShot=s.id;saveShots();render();showToast('已新增 '+s.code,'ok')};
+window.saveShot=()=>{const s=shots.find(x=>x.id===selShot);if(!s)return;
+s.name=$('#shName').value;s.dur=Math.max(1,+$('#shDur').value||1);s.dialogue=$('#shDialogue').value;s.cap=s.dialogue;
+s.closeup=$('#shCloseup').value;s.note=s.closeup;s.cam=$('#shCam').value;s.trans=$('#shTrans').value;
+s.music=$('#shMusic').value;s.status=$('#shStatus').value;s.clipUrl=$('#shClip').value.trim();
+['ja','zh','en','ko','th'].forEach(l=>s.subs[l]=$('#sub_'+l).value);
+if(s.clipUrl&&s.status==='待生成')s.status='已生成';
+saveShots();render();showToast(s.code+' 已儲存','ok')};
+window.splitShot=()=>{const i=shots.findIndex(x=>x.id===selShot);if(i<0)return;const s=shots[i];
+if(s.dur<2){showToast('時長太短無法分割','bad');return}
+const half=Math.floor(s.dur/2);s.dur-=half;
+const n=normShot(JSON.parse(JSON.stringify(s)),i+1);n.id=nid();n.dur=half;n.name=s.name+'（下）';n.clipUrl='';n.status='待生成';
+shots.splice(i+1,0,n);renumber();selShot=n.id;saveShots();render();showToast('已分割為 '+s.code+' / '+n.code,'ok')};
+window.dupShot=()=>{const i=shots.findIndex(x=>x.id===selShot);if(i<0)return;
+const n=normShot(JSON.parse(JSON.stringify(shots[i])),i+1);n.id=nid();n.name=shots[i].name+'（副本）';
+shots.splice(i+1,0,n);renumber();selShot=n.id;saveShots();render();showToast('已複製為 '+n.code,'ok')};
+window.delShot=()=>{if(shots.length<=1){showToast('至少保留一個鏡頭','bad');return}
+const s=shots.find(x=>x.id===selShot);
+if(confirm('刪除 '+s.code+'「'+s.name+'」？')){shots=shots.filter(x=>x.id!==selShot);renumber();selShot=shots[0].id;playPos=0;saveShots();render();showToast('已刪除鏡頭','ok')}};
+function productionPackage(onlyId){const proj=currentProject();let t=0;
+const list=shots.filter(x=>!onlyId||x.id===onlyId).map(x=>{const start=shotStart(x.id);
+return{code:x.code,name:x.name,durationSec:+x.dur,startSec:start,endSec:start+ +x.dur,dialogue:x.dialogue,
+closeup:x.closeup,cameraPrompt:x.cam,transition:x.trans,music:x.music,subtitles:x.subs,status:x.status,clipUrl:x.clipUrl||null}});
+return{packageType:'sokyo-production-task',version:2,createdAt:new Date().toISOString(),
+project:proj?{id:proj.id,title:proj.title,type:proj.type,axis:proj.axis,status:proj.status}:null,
+spec:{resolution:'1080p',fps:30,overallMusic:editPrefs.music,subtitleLanguage:editPrefs.sublang,
+rules:['STEP1日文版先行確認','台灣版單一旁白禁止疊音','聲音選角性別年齡對齊人物','背景音樂連續進Logo最後2-3秒淡出','情感特寫停留1.5-3秒','京都場域真實性：ROHM/平安神宮/岡崎地理正確','片尾官方金色Logo＋日英文字＋kyotoartsfestival.com']},
+totalDurationSec:shots.reduce((a,x)=>a+ +x.dur,0),shots:list}}
+function briefText(onlyId){const pk=productionPackage(onlyId);
+return '【奏響製作任務】'+(pk.project?pk.project.title:'')+'（'+pk.shots.length+'鏡，總長'+pk.totalDurationSec+'秒）\n'+
+pk.shots.map(s=>s.code+' '+s.name+'｜'+s.durationSec+'秒｜台詞：'+(s.dialogue||'（無）')+'｜特寫：'+(s.closeup||'—')+'｜運鏡：'+s.cameraPrompt+'｜轉場：'+s.transition+'｜音樂：'+s.music).join('\n')+
+'\n規範：'+pk.spec.rules.join('；')+'\n請布丁後台依此生成，完成后把各鏡片段網址與成片放回系統影片庫送審。'}
+function downloadFile(name,content,type){const a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob([content],{type:type||'text/plain;charset=utf-8'}));a.download=name;a.click();
+setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+window.downloadPackage=()=>{const proj=currentProject();
+downloadFile('sokyo-production-'+(proj?proj.title.replace(/[\\/:*?"<>|\s]+/g,'_'):'project')+'.json',
+JSON.stringify(productionPackage(),null,2),'application/json');showToast('製作包 JSON 已下載','ok')};
+window.copyBrief=async onlyId=>{const t=briefText(onlyId);
+try{await navigator.clipboard.writeText(t);showToast('任務簡報已複製，貼給布丁即可開工','ok');return true}
+catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();
+showToast(ok?'任務簡報已複製，貼給布丁即可開工':'複製失敗，請用下載製作包 JSON',ok?'ok':'bad');return ok}};
+window.submitProduction=async()=>{let n=0;shots.forEach(s=>{if(s.status==='待生成'){s.status='生成中';n++}});
+saveShots();downloadPackage();await copyBrief();render();
+showToast('製作任務已送出：'+n+' 鏡標記生成中，製作包已下載、簡報已複製。請把簡報貼給布丁後台生成（瀏覽器本身不生成影片）','ok')};
+window.submitShot=async()=>{saveShotSilent();const s=shots.find(x=>x.id===selShot);if(!s)return;
+if(s.status==='待生成')s.status='生成中';saveShots();
+downloadFile('sokyo-production-'+s.code+'.json',JSON.stringify(productionPackage(s.id),null,2),'application/json');
+await copyBrief(s.id);render();showToast(s.code+' 製作任務已送出（生成中），簡報已複製給布丁','ok')};
+function saveShotSilent(){if(!document.getElementById('shName'))return;const s=shots.find(x=>x.id===selShot);if(!s)return;
+s.name=$('#shName').value;s.dur=Math.max(1,+$('#shDur').value||1);s.dialogue=$('#shDialogue').value;s.cap=s.dialogue;
+s.closeup=$('#shCloseup').value;s.note=s.closeup;s.cam=$('#shCam').value;s.trans=$('#shTrans').value;
+s.music=$('#shMusic').value;s.clipUrl=$('#shClip').value.trim();
+['ja','zh','en','ko','th'].forEach(l=>s.subs[l]=$('#sub_'+l).value)}
+window.exportReview=()=>{const proj=currentProject();if(!proj){showToast('找不到目前專案','bad');return}
+stopPlay(true);proj.status='待審核';proj.updated=today();
+proj.note=((proj.note||'').replace(/；?剪輯室送審.*$/,''))+'；剪輯室送審 '+shots.length+'鏡/'+shots.reduce((a,x)=>a+ +x.dur,0)+'秒';
+save();saveShots();showToast('「'+proj.title+'」已送進審核佇列','ok');go('審核')};
+window.downloadSRT=()=>{const lang=editPrefs.sublang==='clean'?'ja':editPrefs.sublang;let t=0;
+const fmt=s=>{s=Math.round(s);const h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),x=String(s%60).padStart(2,'0');return h+':'+m+':'+x+',000'};
+const srt=shots.map((s,i)=>{const a=t;t+=+s.dur;return (i+1)+'\n'+fmt(a)+' --> '+fmt(t)+'\n'+(s.subs[lang]||s.dialogue||'')+'\n'}).join('\n');
+downloadFile('sokyo-'+lang+'.srt',srt);showToast('SRT 已下載（'+lang+'）','ok')};
+
 render();
 
 /* ===== 雲端同步：GitHub data.json =====
@@ -378,7 +520,15 @@ return JSON.parse(b64decodeUtf8(j.content))}
 let lastRemoteMigrated=false;
 function applyRemote(data){if(!data||!Array.isArray(data.items)||!data.items.length)return false;
 lastRemoteMigrated=migratePilotReview(data.items);
-items=data.items;if(Array.isArray(data.shots)&&data.shots.length){shots=data.shots;selShot=shots[0].id}
+items=data.items;
+if(data.editProjects&&typeof data.editProjects==='object'){editProjects=data.editProjects;
+Object.keys(editProjects).forEach(k=>{if(Array.isArray(editProjects[k]))editProjects[k]=editProjects[k].map(normShot)})}
+if(data.currentProjectId&&items.find(i=>i.id===data.currentProjectId))currentProjectId=data.currentProjectId;
+if(!editProjects[currentProjectId]||!editProjects[currentProjectId].length){
+if(Array.isArray(data.shots)&&data.shots.length)editProjects[currentProjectId]=data.shots.map(normShot);
+else editProjects[currentProjectId]=templateShots(items.find(i=>i.id===currentProjectId))}
+shots=editProjects[currentProjectId];renumber();selShot=shots[0].id;playPos=0;
+try{localStorage.setItem(PKEY,JSON.stringify(editProjects));localStorage.setItem(CPKEY,currentProjectId)}catch(e){}
 localStorage.setItem(KEY,JSON.stringify(items));localStorage.setItem(SKEY,JSON.stringify(shots));
 setSyncMeta({lastSync:new Date().toISOString(),remoteUpdatedAt:data.updatedAt||'',localModifiedAt:data.updatedAt||''});
 return true}
@@ -396,7 +546,7 @@ syncReady=true;syncState='ok';updateSyncUI()}
 catch(e){syncState='bad';syncMsg='同步失敗：'+e.message+'。為避免覆蓋雲端資料，已暫停自動上傳，請檢查 token 後按「立即同步」。';updateSyncUI()}}
 async function pushSync(retry){if(!ghToken()||syncBusy)return;syncBusy=true;
 syncState='busy';syncMsg='正在上傳到雲端…';updateSyncUI();
-try{const payload={version:1,updatedAt:new Date().toISOString(),items,shots};
+try{editProjects[currentProjectId]=shots;const payload={version:2,updatedAt:new Date().toISOString(),items,shots,editProjects,currentProjectId};
 const body={message:'Sync production system data '+payload.updatedAt,content:b64encodeUtf8(JSON.stringify(payload,null,2)),branch:GH_BRANCH};
 if(remoteSha)body.sha=remoteSha;
 const r=await fetch(ghUrl(),{method:'PUT',headers:{...ghHeaders(),'Content-Type':'application/json'},body:JSON.stringify(body)});
