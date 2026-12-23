@@ -57,6 +57,7 @@ table.script tr:hover td{filter:brightness(1.25)}
 .mini{padding:4px 9px!important;font-size:12.5px;border-radius:7px}
 .prog{font-size:12px;color:var(--muted);line-height:1.6}.prog b{color:var(--ok)}.prog .miss{color:var(--bad)}
 table.script select{padding:4px 6px;font-size:12.5px}
+table.plan{min-width:900px}table.plan th{background:#0a1d33;color:var(--gold2);white-space:nowrap}table.plan tr:hover td{filter:brightness(1.2)}table.plan tr.now td{background:rgba(212,175,55,.14)}table.plan td.num{text-align:center;font-weight:700;color:var(--gold2)}
 footer{max-width:1180px;margin:auto;padding:0 16px 40px;color:var(--muted);font-size:13px}
 </style></head><body>
 <header><h1>奏響製作管理系統<small>SŌKYŌ ARTS &amp; MUSIC FESTIVAL KYOTO 2027</small></h1>
@@ -85,7 +86,7 @@ function save(){localStorage.setItem(KEY,JSON.stringify(items))}
 let shots;try{shots=JSON.parse(localStorage.getItem(SKEY))||null}catch(e){shots=null}
 if(!shots||!shots.length){shots=[['開場 榮耀主張',12,'千年古都の舞台は、誰にでも灯らない。','特寫：鳥居晨光'],['岡崎散步',25,'岡崎は京都の文化の心臓です。',''],['場館開箱 電子證',20,'電子証で受付し、舞台へ。','特寫：QR掃描'],['報名快訊',15,'申込受付中。',''],['款待的人們',30,'私たちが準備するのは、もてなしです。','特寫：禮物包裝'],['京都餐桌',18,'京都の味も、もてなしの一部。','特寫：抹茶泡沫'],['結尾 金色Logo',10,'京都で会いましょう。','音樂延續淡出']].map((s,i)=>({id:nid(),code:'K00'+(i+1),name:s[0],dur:s[1],cap:s[2],note:s[3],cam:'緩慢推近',trans:'柔和溶解'}));saveShots()}
 function saveShots(){localStorage.setItem(SKEY,JSON.stringify(shots))}
-let tab='總覽',selShot=shots[0].id,editId=null,scriptFilter='全部',scriptQuery='',scriptSort='code',scriptDir=1;
+let tab='總覽',selShot=shots[0].id,editId=null,scriptFilter='全部',scriptQuery='',scriptSort='code',scriptDir=1,schedMonth='全部',schedType='全部';
 const TABS=['總覽','劇本庫','影片庫','剪輯室','審核','排程','公司','規範','交接'];
 const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function badge(st){const c=st==='已核准'||st==='已發布'?'ok':st==='待審核'?'warn':st==='退回修改'?'bad':'';return `<span class="badge ${c}">${esc(st)}</span>`}
@@ -127,6 +128,34 @@ window.setScriptFilter=f=>{scriptFilter=f;render()};
 window.sortScripts=k=>{if(scriptSort===k)scriptDir*=-1;else{scriptSort=k;scriptDir=1}render()};
 window.scriptSearch=v=>{scriptQuery=v;const tb=document.getElementById('scriptRows');if(tb)tb.innerHTML=scriptTableBody();
 const ct=document.getElementById('scriptCount');if(ct)ct.textContent='顯示 '+scriptRows().length+' / '+items.length+' 列'};
+
+const PHASES=[
+['2026/12–2027/02','第一期 品牌建立與招募','Reels 3支/週','主持人節目 每兩週1集','榮耀敘事、京都舞台、款待定調；已核准16支Reels先行'],
+['2027/03–2027/05','第二期 申請衝刺','Reels 4支/週','主持人節目 每週1集','申請教學、審查權威、團隊故事、截止倒數'],
+['2027/06–2027/07','第三期 入選備戰','Reels 5支/週','主持人節目 每週1集＋限動日更','入選公布、排練、行前指南、電子證、倒數'],
+['2027/08/01–08/10','第四期 現場','Reels 每日2–3支','主持人節目 每日1集','抵達、開幕、比賽、大師班、大合奏、頒獎'],
+['2027/08中–09','第五期 回顧與下一屆','Reels 3支/週','特輯2集','明年見、交換禮物、成果與招募預熱']];
+const MONTHS=[
+['2026/12','品牌啟動','4部新原片（評審/京都/媽媽/指揮）','試播集 EP0','16（已核准兩批）','榮耀敘事＋款待定調'],
+['2027/01','夢想與京都','小提琴手的清晨、鳥居下的音符','EP1–EP2','約10','場館開箱、平安神宮、審查講堂'],
+['2027/02','引路人與電子證','老師的筆記本、電子證的那一聲','EP3–EP4','約10','團隊面對面、家長Q&A、鴨川祇園'],
+['2027/03','相遇世界','大提琴的低語、來自世界各地的聲音','EP5–EP6','約10','大師班預告、報名截止提醒'],
+['2027/04','專業權威','大師的一堂課、京都的職人','每週1集','約16','評審/大師專訪、選曲排練'],
+['2027/05','倒數100天','管樂少年的夏天、倒數100天','每週1集','約16','截止直播、京都餐桌、文化體驗'],
+['2027/06','入選與家庭','鋼琴前的獨白、爸爸的相機','每週1集','約20','入選公布特輯、家長實務'],
+['2027/07','出發備戰','第一次出國、幕後的人們、出發前夜','每週1集＋限動','約20','行前指南、報到流程、倒數30/14/7'],
+['2027/08','現場與回顧','抵達/開幕/比賽/頒獎/明年見','8/7–8/11每日1集','每日2–3支','現場精華、UGC、頒獎告別']];
+const WEEK=[
+['週一','19:30','Reels C線 專業權威','申請/審查/電子證/大師班問答','布丁製作→審核→Hermes'],
+['週三','19:30','Reels A線 夢想故事','固定人物情感短劇、特寫','布丁製作→審核→Hermes'],
+['週五','19:30','Reels B/D線 京都舞台/共創','京都景點餐飲、各國團隊','布丁製作→審核→Hermes'],
+['週五','20:00','主持人節目正片 8–12分鐘','京都散步/報名快訊/專家/款待的人們','Balenter審核後發布'],
+['週日','19:30','Reels D/E線 共創/倒數','團隊UGC、倒數（發布日重算）','Hermes排程']];
+window.setSchedMonth=v=>{schedMonth=v;render()};
+window.setSchedType=v=>{schedType=v;render()};
+function weekTodos(){const now=new Date(),end=new Date(now.getTime()+7*864e5);
+return items.filter(i=>{const d=i.date?new Date(i.date+'T00:00:00'):null;
+return (d&&d>=new Date(now.toDateString())&&d<=end)||i.status==='待審核'||i.status==='製作中'||(i.status==='已核准'&&!i.date)})}
 function renderTabs(){$('#tabs').innerHTML=TABS.map(t=>{const n=t==='審核'?` (${items.filter(i=>i.status==='待審核').length})`:'';return `<button class="${tab===t?'on':''}" onclick="go('${t}')">${t}${n}</button>`}).join('')}
 window.go=t=>{tab=t;render()};
 function itemForm(){const e=items.find(i=>i.id===editId)||{};return `<form class="card" onsubmit="return saveItem(event)"><h3>${editId?'編輯項目':'新增項目'}</h3><div class="cols">
@@ -186,8 +215,26 @@ app.innerHTML=`<div class="flow">${['劇本庫開卡','剪輯室製作','版本�
 <h2>時間軸</h2>${[['畫面','v',x=>x.code+' '+x.name],['原聲','a',()=>'♪'],['字幕','s',x=>x.cap]].map(tr=>`<div class="track"><div class="lab">${tr[0]}</div>${shots.map(x=>`<div class="seg ${tr[1]} ${x.id===s.id?'on':''}" style="flex:${x.dur}" onclick="selShot='${x.id}';render()">${esc(tr[2](x))}</div>`).join('')}</div>`).join('')}`}
 else if(tab==='審核'){const pend=items.filter(i=>i.status==='待審核');
 app.innerHTML=`<p class="note">逐支審查：核准後才進 Hermes 交接清單；退回請在備註寫明修改意見（編輯項目）。</p><div class="grid">${pend.map(i=>card(i,`<div class="row"><button class="act" onclick="setStatus('${i.id}','已核准')">核准</button><button class="danger" onclick="setStatus('${i.id}','退回修改')">退回修改</button><button class="ghost" onclick="editItem('${i.id}');go('劇本庫')">編輯意見</button></div>`)).join('')||'<p class="note">沒有待審核項目。</p>'}</div>`}
-else if(tab==='排程'){const dated=items.filter(i=>i.date).sort((a,b)=>a.date.localeCompare(b.date));const undated=items.filter(i=>!i.date&&(i.status==='已核准'));
-app.innerHTML=`<h2>已排程</h2><div class="grid">${dated.map(i=>card(i)).join('')||'<p class="note">尚無排程，在劇本庫編輯項目填發布日期。</p>'}</div><h2>待排程（已核准）</h2><div class="grid">${undated.map(i=>card(i)).join('')}</div><p class="note">節奏：Reels 週一/三/五/日 19:30；主持人節目週五20:00；倒數內容發布日重算天數。</p>`}
+else if(tab==='排程'){const curM=new Date().toISOString().slice(0,7).replace('-','/');
+const mrows=MONTHS.filter(m=>(schedMonth==='全部'||m[0]===schedMonth)&&(schedType==='全部'||(schedType==='原片'&&m[2])||(schedType==='主持人節目'&&m[3])||(schedType==='Reels'&&m[4])));
+const todos=weekTodos().filter(i=>schedType==='全部'||schedType==='待辦項目'||i.type===schedType||(schedType==='原片'&&i.type==='新原片'));
+app.innerHTML=`<p class="note">時間規劃看法：先看週期總覽（現在在哪一期）→ 月度規劃表（每月做什麼）→ 週節奏表（每週哪天發）→ 本週待辦（現在要處理什麼）。</p>
+<div class="toolbar"><label style="margin:0">月份</label><select onchange="setSchedMonth(this.value)">${['全部',...MONTHS.map(m=>m[0])].map(m=>`<option ${schedMonth===m?'selected':''}>${m}</option>`).join('')}</select>
+<label style="margin:0">類型</label><select onchange="setSchedType(this.value)">${['全部','原片','主持人節目','Reels','待辦項目'].map(t=>`<option ${schedType===t?'selected':''}>${t}</option>`).join('')}</select>
+<span class="note">距開幕 ${days()} 天｜本週待辦 ${todos.length} 項</span></div>
+<h2>一、週期總覽（2026/12–2027/08）</h2>
+<div class="tblwrap"><table class="plan"><thead><tr><th>期間</th><th>階段</th><th>Reels頻率</th><th>主持人節目</th><th>重點</th></tr></thead><tbody>
+${PHASES.map(p=>`<tr><td><b>${p[0]}</b></td><td>${p[1]}</td><td>${p[2]}</td><td>${p[3]}</td><td>${p[4]}</td></tr>`).join('')}</tbody></table></div>
+<h2>二、月度規劃表</h2>
+<div class="tblwrap"><table class="plan"><thead><tr><th>月份</th><th>主題</th><th>原片</th><th>主持人節目</th><th>Reels</th><th>內容重點</th></tr></thead><tbody>
+${mrows.map(m=>`<tr class="${m[0]===curM?'now':''}"><td><b>${m[0]}${m[0]===curM?'（本月）':''}</b></td><td>${m[1]}</td><td>${m[2]}</td><td>${m[3]}</td><td class="num">${m[4]}</td><td>${m[5]}</td></tr>`).join('')||'<tr><td colspan="6" class="note">沒有符合篩選的月份。</td></tr>'}</tbody></table></div>
+<h2>三、週節奏表（固定發布時間）</h2>
+<div class="tblwrap"><table class="plan"><thead><tr><th>星期</th><th>時間（台灣）</th><th>內容</th><th>單元</th><th>流程</th></tr></thead><tbody>
+${WEEK.map(w=>`<tr><td><b>${w[0]}</b></td><td class="num">${w[1]}</td><td>${w[2]}</td><td>${w[3]}</td><td>${w[4]}</td></tr>`).join('')}</tbody></table></div>
+<p class="note">倒數內容依實際發布日重算天數；日期一律寫 2027年8月，不用「明年」。</p>
+<h2>四、本週待辦與發布清單</h2>
+<div class="tblwrap"><table class="plan"><thead><tr><th>項目</th><th>類型</th><th>狀態</th><th>發布日期</th><th>負責</th><th>操作</th></tr></thead><tbody>
+${todos.map(i=>`<tr><td><b>${esc(i.title)}</b><div class="meta">${esc(i.axis)}${i.note?'｜'+esc(i.note):''}</div></td><td>${esc(i.type)}</td><td>${badge(i.status)}</td><td>${esc(i.date||'未排程')}</td><td>${esc(ownerOf(i))}</td><td><button class="ghost mini" onclick="editItem('${i.id}');go('劇本庫')">編輯排程</button> ${i.status==='待審核'?`<button class="act mini" onclick="setStatus('${i.id}','已核准')">核准</button>`:''} ${i.status==='已核准'?`<button class="ghost mini" onclick="setStatus('${i.id}','已發布')">標記已發布</button>`:''}</td></tr>`).join('')||'<tr><td colspan="6" class="note">本週沒有待辦。</td></tr>'}</tbody></table></div>`}
 else if(tab==='公司'){app.innerHTML=`<div class="grid">${[['出品人／總監','Balenter：最終審核、方向決策'],['製作統籌','布丁：企劃、劇本、製作、字幕、數據'],['發行排程','Hermes Agent：Drive取件、排程發布、留言數據'],['企劃編劇部','7軸線劇本、主持人節目腳本'],['製作部','原片、Reels、試播集拍攝生成'],['後製部','配音選角、五語字幕、音樂、片尾'],['節目部','京都散步、專家講堂、款待的人們'],['行銷發行部','IG/YouTube/TikTok、廣告、合作'],['款待接待部','落地到送機、禮物、文化體驗'],['數據分析部','KPI、申請漏斗、內容成效']].map(x=>`<div class="card"><h3>${x[0]}</h3><div class="meta">${x[1]}</div></div>`).join('')}</div>
 <h2>資產庫</h2><div class="card"><p class="note">官方金色Logo動畫、ROHM音樂廳全景動畫、電子證設計、固定人物參考（林老師/小晴/宇辰/主任）、主持人人物（待提供）、片尾音樂床、官網與品牌規範。</p></div>`}
 else if(tab==='規範'){app.innerHTML=`<div class="grid">${[['版本順序','STEP1日文版確認 → STEP2日文旁白各語字幕 → STEP3台灣國語版各語字幕'],['單一旁白','禁止日中疊音；台灣版完全移除日文旁白'],['聲音選角','性別年齡對齊人物：媽媽女聲、指揮男聲、學生年輕聲'],['音樂連續','全程不斷，進Logo延續，最後2–3秒淡出，靜音檢測'],['情感特寫','眼睛＞手＞物件，停留1.5–3秒，音樂留白'],['場域真實性','ROHM/平安神宮/岡崎地理建築須校正，不憑空生成'],['榮耀敘事','千年古都、京都會館、站上舞台即榮耀'],['款待定調','落地到送機全旅程款待，紀念禮物精美實用'],['審核交接','逐支審核，核准才交Hermes，不直接發布']].map(x=>`<div class="card"><h3>${x[0]}</h3><div class="meta">${x[1]}</div></div>`).join('')}</div>`}
