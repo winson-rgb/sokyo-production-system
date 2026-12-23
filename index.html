@@ -152,6 +152,28 @@ button.ver.active{background:linear-gradient(180deg,var(--gold2),var(--gold));co
 .typeHead{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--gold);padding:0 2px 9px;margin-bottom:0}
 .typeHead h2{margin:0;font-size:23px}
 .typeHead .meta{font-size:13px}
+/* planning info tag + card */
+.planTag{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;margin-left:10px;border:1px solid var(--gold);background:rgba(201,164,92,.12);color:var(--gold2);border-radius:99px;padding:4px 12px;font-size:12.5px;font-weight:800;letter-spacing:.06em;cursor:pointer;font-family:inherit;transition:.15s;white-space:nowrap}
+.planTag:hover{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#0a1626;transform:translateY(-1px);box-shadow:0 6px 16px rgba(201,164,92,.3)}
+.planTag:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.typeHead h2 .planTag{font-size:12.5px}
+.typeHead h3 .planTag{font-size:12px}
+.planCard h3{margin:0;font-size:22px;color:var(--gold2);letter-spacing:.06em}
+.planCard .planSub{color:var(--muted);font-size:13.5px;margin-top:4px;line-height:1.7}
+.planGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+@media(max-width:680px){.planGrid{grid-template-columns:1fr}}
+.planSec{border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);padding:13px 15px}
+.planSec.wide{grid-column:1/-1}
+.planSec h4{margin:0 0 8px;color:var(--gold2);font-size:13px;letter-spacing:.18em}
+.planSec ul{margin:0;padding-left:18px;color:var(--text);font-size:13.5px;line-height:1.85}
+.planSec p{margin:0;font-size:13.5px;line-height:1.85}
+.planStats{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.planStat{border:1px solid var(--line2);border-radius:10px;padding:8px 12px;min-width:96px;text-align:center;background:rgba(5,11,20,.45)}
+.planStat .n{font-size:22px;font-weight:900;color:var(--gold2);line-height:1.2}
+.planStat .l{font-size:11.5px;color:var(--muted);letter-spacing:.08em}
+.planBar{height:9px;background:#071527;border:1px solid var(--line2);border-radius:99px;overflow:hidden;margin-top:10px}
+.planBar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+
 @media(max-width:1100px){.typeTabs{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:620px){.typeTabs{grid-template-columns:repeat(2,1fr)}}
 /* flow */
@@ -499,6 +521,82 @@ return `<tr class="${cls}"><td>${code}</td><td class="name">${esc(i.title)}<div 
 <td><select onchange="setOwner('${i.id}',this.value)">${['布丁','Hermes','Balenter','主委會'].map(x=>`<option ${ownerOf(i)===x?'selected':''}>${x}</option>`).join('')}</select></td>
 <td>${fmtCreated(i)}</td><td>${esc(i.updated||i.date||'—')}</td>
 <td><button class="act mini" onclick="previewItem('${i.id}')">▶ 預覽</button> <button class="dl mini" onclick="downloadItemFilm('${i.id}')">⬇ 成片</button> <button class="dl mini" onclick="downloadItemPackage('${i.id}')">⬇ 製作包</button> <button class="dl mini" onclick="downloadItemSRT('${i.id}')">⬇ SRT</button> <button class="ghost mini" onclick="viewItem('${i.id}')">查看</button> <button class="ghost mini" onclick="editItem('${i.id}')">編輯</button> <button class="ghost mini" onclick="setStatus('${i.id}','待審核')">送審</button> <button class="act mini" onclick="setStatus('${i.id}','已核准')">核准</button> <button class="danger mini" onclick="delItem('${i.id}')">刪除</button></td></tr>`}
+
+/* ===== 分類規劃標籤：點標籤開規劃卡 ===== */
+const PLAN_OF_TYPE={'主持人影集節目':'host','三部曲電影':'trilogy','原片短片':'source','IG Reels':'reels','劇本規劃企劃':'planning'};
+const PLANS={
+host:{icon:'🎙️',title:'主持人影集節目｜整體規劃',sub:'兩大子系列並行：《奏響京都》28 集＋《京都的款待》12 集，共 40 集，置於劇本庫最上方。',
+pos:'像真正的電視節目：主持人帶觀眾認識京都會館周邊、景點文化、報名進度與專家講堂，並以「款待」呈現主委會為每個樂團做的準備。是連結原片、Reels 與招募轉換的節目中樞。',
+axes:['子系列一《奏響京都》EP0–EP27：棚內主持＋外景散步＋場館開箱＋報名快訊＋專家／團隊訪談＋款待的人們','子系列二《京都的款待》EP1–EP12：慢速穿越京都巷弄、美食、文化與實用指南，最後抵達 ROHM 舞台','榮耀敘事貫穿：千年古都的舞台不輕易為誰亮燈，站上京都會館是榮耀'],
+scale:'共 40 集。《奏響京都》正片 8–12 分鐘（現場特輯 5–8 分鐘，試播集濃縮版 104.8 秒）；《京都的款待》每集 75–95 秒。',
+schedule:['2026/12：EP0 試播集《千年古都的舞台》已核准；《京都的款待》EP1 已核准','2027/01–03 第一季：每兩週 1 集（EP1–EP6）','2027/04–06 第二季：每週 1 集（EP7–EP18）','2027/07 第三季：行前指南與倒數（EP19–EP22）','2027/08/07–08/11 現場特輯每日 1 集（EP23–EP27）；《京都的款待》EP12 現場收官'],
+flow:'每集先交完整詳細劇本（時間、畫面、主持詞、情感特寫）經 Balenter 確認才製作；主持人人物由 Balenter 提供並先定裝，不自行創造。版本流程：STEP 1 日文旁白版確認 → STEP 2 日文旁白＋各語言字幕上傳 Drive → STEP 3 台灣口語旁白＋各語言字幕。',
+cadence:'正片建議週五 20:00 首播；每集拆 3–5 支 Reels（15–35 秒）於週一／三／五／日 19:30 發布，交 Hermes／發送組排程，不直接發布。'},
+sokyo:{icon:'🎙️',title:'子系列一《奏響京都》｜規劃',sub:'主持人影集主線：EP0–EP27，共 28 集。',
+pos:'電視節目規格介紹場館周邊、京都景點文化、報名狀態與專家主題，讓家長、校長與樂團建立信任感。',
+axes:['京都散步／場館開箱：岡崎、平安神宮大鳥居、ROHM Theatre Kyoto','報名快訊：進度與數據只用官方／主委會提供數字，不自行編造','專家講堂／團隊面對面／家長 Q&A／音樂小教室','款待的人們：逐集訪談主委會同事與夥伴（接待、飯店、行程、禮物、後台）'],
+scale:'EP0 試播集＋EP1–EP27，共 28 集；正片 8–12 分鐘，現場特輯 5–8 分鐘。',
+schedule:['2026/12：EP0 試播集已核准（濃縮版，完整約 8 分鐘版待主持人定裝）','2027/01–03：EP1–EP6 每兩週 1 集','2027/04–06：EP7–EP18 每週 1 集','2027/07：EP19–EP22 行前與倒數','2027/08/07–08/11：EP23–EP27 現場每日特輯'],
+flow:'完整詳細劇本確認 → 製作 → 逐集審核 → STEP 1 日文版 → STEP 2 五語字幕 → STEP 3 台灣口語版 → 拆 Reels → Drive 交 Hermes。',
+cadence:'週五 20:00 正片首播；拆 3–5 支 Reels 週一／三／五／日 19:30。'},
+kyoto:{icon:'🍵',title:'子系列二《京都的款待》｜規劃',sub:'慢速穿越京都的城市系列：EP1–EP12，共 12 集。核心句「來京都，不只為了演出；也為了遇見一座城市。」',
+pos:'不只介紹音樂節，而是邀請樂團走進巷弄、發現新天地、品嚐美食、享受京都文化；每集最後回到音樂廳與官方 Logo，穿越京都、抵達舞台。',
+axes:['EP1 穿越京都抵達舞台、EP2 巷弄裡的新天地、EP3 京都的餐桌','EP4 神社與寺院的禮儀、EP5 岡崎舞台的鄰里、EP6 京都四季','EP7 職人的手、EP8 家長的京都、EP9 學生的一天','EP10 抵達京都實用指南、EP11 出發前京都見、EP12 京都我們來了'],
+scale:'共 12 集，每集 75–95 秒；慢速一鏡穿梭＋經常推近特寫（臉、手、食物蒸氣、職人工藝、樂器），情感特寫停留 1.5–3 秒，每集至少 5 處。',
+schedule:['2026/12：EP1 已核准（日文版＋五語字幕＋台灣口語版＋封面齊全）','2027/01–07：EP2–EP11 依序製作，配合招募、入選與行前節點','2027/08：EP12 現場抵達與開幕收官'],
+flow:'STEP 1 日文旁白版先審核 → STEP 2 日文旁白＋繁中／EN／KO／TH 字幕＋母版 → STEP 3 台灣口語旁白＋各語言字幕；每集必備封面，音樂連續到 Logo、最後 2–3 秒淡出；京都場域先對照真實參考（鳥居雙柱、ROHM 主廳）。',
+cadence:'每月主片節點發布並拆直式 Reels，交 Hermes／發送組依 manifest 順序排程。'},
+trilogy:{icon:'🎬',title:'三部曲電影｜整體規劃',sub:'品牌主線電影：三章完整故事，台灣國語旁白。',
+pos:'以固定角色（林老師、小晴、宇辰、小晴媽媽、主任）講述台灣青年樂團從發現音樂祭、入選練習到站上京都會館的完整旅程，是整個影視公司的品牌主線。',
+axes:['第一章 主任宣布京都音樂祭：邀請、驚喜與榮耀定調','第二章 入選與練習：選曲、加練與夢想成形','第三章 在京都，奏響世界：抵達、電子證報到、演出、大合奏與頒獎'],
+scale:'共 3 章，片長約 62／88／106 秒；五語字幕（繁中／EN／JA／KO／TH）＋無字幕母版＋封面齊全。',
+schedule:['2026/12：三章完成並上傳 Drive，已核准入庫','2027/01–07：作為招募與品牌主片在關鍵節點重播／拆 Reels','2027/08：現場開幕與回顧素材；是否剪成一部完整版待 Balenter 決定'],
+flow:'台灣國語自然旁白／對白、電影感畫面、情感特寫、流暢轉場；背景音樂連續到片尾 Logo；結尾 ROHM 全景動畫→官方金色 Logo。',
+cadence:'品牌節點發布（非每週連載），發布順序排在 Reels 與新原片之後作主片收束，交發送組排程。'},
+source:{icon:'🎞️',title:'原片短片｜整體規劃',sub:'新劇本原創短片：先做完整原片，再拆 Reels，不靠三部曲重剪。',
+pos:'以不同人物視角的新劇本建立情感與招募力量，讓各國樂團都能代入；國際版不綁台灣敘事，台灣版另做台灣口語旁白。',
+axes:['七大故事軸線：夢想者／引路人／守護者／京都／相遇／倒數與現場／重聚與傳承','跨軸線旗艦：《把你們再找回來》《走出校門的那一天》《校長室的窗》《台下的我》','每支標記情感特寫（眼睛＞手＞物件，停留 1.5–3 秒）'],
+scale:'規劃 43 支原片（七軸線），每支約 70–90 秒，拆 4–6 支 Reels，預估 180–240 支短影音；已完成原片見下方列表狀態。',
+schedule:['2026/12：第一批 4 支＋《把你們再找回來》《走出校門的那一天》','2027/01–07：每月依優先序製作 2 支左右，超前發布排程','2027/08/01–10：抵達、開幕、比賽、頒獎、交換與大合奏現場原片'],
+flow:'STEP 1 日文旁白完整版先給 Balenter 確認 → STEP 2 日文旁白＋各語言字幕上傳 Drive → STEP 3 台灣口語旁白＋各語言字幕；單一旁白軌、聲音符合性別年齡、每支必備封面、音樂連續到 Logo。',
+cadence:'原片核准後拆 Reels 週一／三／五／日 19:30 發布，交 Hermes／發送組。'},
+reels:{icon:'📱',title:'IG Reels｜整體規劃',sub:'直式 9:16 國際社群短影音：前 2 秒 hook、燒錄字幕、深藍＋金品牌。',
+pos:'把原片、主持人節目與京都內容拆成可擴散的短影音，負責觸及、招募轉換與倒數熱度；新 Reels 以新劇本原片拆分為主。',
+axes:['A 夢想故事線、B 京都舞台線、C 專業權威線','D 參賽者共創線、E 倒數與現場線','核心句：從第一個音符，到世界的舞台'],
+scale:'第一、二批共 16 支已核准（每支 15–28 秒，JA／繁中／EN／KO／TH＋母版＋封面）；後續每支原片拆 4–6 支。',
+schedule:['2026/12–2027/02：每週 3 支','2027/03–05：每週 4 支','2027/06–07：每週 5 支','2027/08/01–10：每日 2–3 支現場','2027/08 中–09：回顧每週 3 支'],
+flow:'原片／節目核准後才拆；逐支給 Balenter 審核，核准才進 Drive 已核准資料夾與 manifest；倒數支數依實際發布日重算。',
+cadence:'週一／三／五／日 19:30（台灣時間），第一批先於第二批，交 Hermes／發送組發布，不直接發 IG。'},
+planning:{icon:'📝',title:'劇本規劃企劃｜整體規劃',sub:'尚未開拍的未來影片企劃：只有劇本與規劃、尚無成片，製作完成後移入對應類型。',
+pos:'到 2027 年 8 月的完整劇本庫存：多軸線並行，確保創作持續超前發布排程，而不是臨時想題目。',
+axes:['軸線一 夢想者（5）／軸線二 引路人（4）／軸線三 守護者（4）','軸線四 京都（5）／軸線五 相遇（4）／軸線六 倒數與現場（7）','軸線七 重聚與傳承（11）＋跨軸線《校長室的窗》《台下的我》等'],
+scale:'規劃 43 支原片＋主持人／京都的款待集數企劃；原片規劃片長 70–90 秒，主持人正片 8–12 分鐘。',
+schedule:['2027/01：小提琴手的清晨、鳥居下的音符','2027/02：老師的筆記本、電子證的那一聲','2027/03：大提琴的低語、來自世界各地的聲音','2027/04：大師的一堂課、京都的職人','2027/05：管樂少年的夏天、倒數 100 天','2027/06：鋼琴前的獨白、爸爸的相機','2027/07：第一次出國、幕後的人們、出發前夜','2027/08：抵達、開幕、比賽、頒獎、明年見'],
+flow:'詳細劇本先行（分鏡時間、畫面、台詞、情感特寫標記）→ Balenter 確認 → STEP 1 日文版 → STEP 2 五語字幕 → STEP 3 台灣口語版 → 封面 → 系統與 Drive 狀態同步更新。',
+cadence:'每月約 2 支原片進製作，維持超前量；核准後才交發送組排程。'}
+};
+function planItems(key){return items.filter(i=>key==='kyoto'?(typeNorm(i)==='主持人影集節目'&&axisNorm(i)==='京都的款待'):key==='sokyo'?(typeNorm(i)==='主持人影集節目'&&axisNorm(i)==='奏響京都'):typeNorm(i)===Object.keys(PLAN_OF_TYPE).find(t=>PLAN_OF_TYPE[t]===key))}
+function planTag(key,label){return `<button type="button" class="planTag" data-plan="${key}" onclick="openPlan('${key}')" title="查看此分類的整體規劃" aria-label="查看${label||''}整體規劃">📋 ${label||'整體規劃'}</button>`}
+window.openPlan=key=>{const p=PLANS[key];if(!p)return;const list=planItems(key);
+const n=st=>list.filter(i=>st.includes(i.status)).length;
+const approved=n(['已核准','已發布']),pending=n(['待審核']),making=n(['製作中']),scripting=n(['劇本中','構想']),returned=n(['退回修改']);
+const pct=list.length?Math.round(approved/list.length*100):0;
+const sec=(t,body,wide)=>`<div class="planSec${wide?' wide':''}"><h4>${t}</h4>${body}</div>`;
+const ul=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+modal(`<div class="planCard"><div class="row" style="justify-content:space-between;margin:0"><h3>${p.icon} ${esc(p.title)}</h3><button class="ghost" onclick="closeModal()">✕ 關閉</button></div>
+<div class="planSub">${esc(p.sub)}</div>
+<div class="planGrid">
+${sec('目前狀態（系統即時）',`<div class="planStats"><div class="planStat"><div class="n">${list.length}</div><div class="l">總項數</div></div><div class="planStat"><div class="n">${approved}</div><div class="l">已核准／發布</div></div><div class="planStat"><div class="n">${pending}</div><div class="l">待審核</div></div><div class="planStat"><div class="n">${making}</div><div class="l">製作中</div></div><div class="planStat"><div class="n">${scripting}</div><div class="l">劇本／規劃中</div></div>${returned?`<div class="planStat"><div class="n">${returned}</div><div class="l">退回修改</div></div>`:''}</div><div class="planBar" title="已核准比例 ${pct}%"><i style="width:${pct}%"></i></div><div class="meta" style="margin-top:6px">已核准比例 ${pct}%（依系統目前資料即時計算）</div>`,1)}
+${sec('定位',`<p>${esc(p.pos)}</p>`,1)}
+${sec('軸線／子系列',ul(p.axes),1)}
+${sec('集數／規模',`<p>${esc(p.scale)}</p>`)}
+${sec('發布節奏',`<p>${esc(p.cadence)}</p>`)}
+${sec('時程（到 2027 年 8 月）',ul(p.schedule),1)}
+${sec('製作流程 STEP',`<p>${esc(p.flow)}</p>`,1)}
+</div>
+<div class="row"><button class="act" onclick="closeModal();planGo('${key}')">查看此分類列表</button><button class="ghost" onclick="closeModal()">關閉規劃卡</button></div></div>`)};
+window.planGo=key=>{const f=fstate('劇本庫');f.q='';if(key==='kyoto'||key==='sokyo'){f.type='主持人影集節目';f.axis=key==='kyoto'?'京都的款待':'奏響京都'}else{f.type=Object.keys(PLAN_OF_TYPE).find(t=>PLAN_OF_TYPE[t]===key)||'全部';f.axis='全部'}tab='劇本庫';render()};
+
 function scriptSections(){const list=scriptRows();const f=fstate('劇本庫');
 const th=(k,label)=>`<th onclick="sortScripts('${k}')">${label}${scriptSort===k?(scriptDir>0?' ▲':' ▼'):''}</th>`;
 const types=CONTENT_TYPES.filter(t=>f.type==='全部'||f.type===t.key);
@@ -508,10 +606,10 @@ const pend=items.filter(i=>typeNorm(i)===t.key&&i.status==='待審核').length;
 const tableHtml=r=>`<div class="tblwrap" style="border-top:0;border-radius:0 0 14px 14px"><table class="script"><thead><tr>${th('code','編號')}${th('title',t.name)}${th('axis',t.axis)}${th('status','狀態')}${th('duration','片長')}<th>${t.prog}</th><th>審核結果</th>${th('prob','問題標記')}<th>負責</th>${th('created','創作時間')}${th('updated','更新日期')}<th>操作</th></tr></thead><tbody>${r.length?r.map(scriptRowHtml).join(''):`<tr><td colspan="12" class="note">此子系列目前沒有符合篩選的項目。</td></tr>`}</tbody></table></div>`;
 let bodyHtml=tableHtml(rows);
 if(t.key==='主持人影集節目'){const epNo=x=>{const m=String(x.i.title).match(/EP(\d+)/);return m?+m[1]:999};
-const subs=[['奏響京都','🎙️ 子系列一《奏響京都》EP0–EP27｜主持人棚內＋外景＋來賓＋報名快訊＋款待的人們；EP0試播集已核准，EP1–EP27規劃中'],['京都的款待','🍵 子系列二《京都的款待》EP1–EP12｜慢速穿越京都巷弄、美食、文化與實用指南，最後抵達ROHM舞台；EP1已核准，EP2–EP12規劃中']];
+const subs=[['奏響京都','sokyo','🎙️ 子系列一《奏響京都》EP0–EP27｜主持人棚內＋外景＋來賓＋報名快訊＋款待的人們；EP0試播集已核准，EP1–EP27規劃中'],['京都的款待','kyoto','🍵 子系列二《京都的款待》EP1–EP12｜慢速穿越京都巷弄、美食、文化與實用指南，最後抵達ROHM舞台；EP1已核准，EP2–EP12規劃中']];
 bodyHtml=subs.map(sub=>{const r=rows.filter(x=>axisNorm(x.i)===sub[0]).slice().sort((a,b)=>epNo(a)-epNo(b));const tot=items.filter(i=>typeNorm(i)===t.key&&axisNorm(i)===sub[0]).length;
-return `<div class="typeHead" style="margin-top:14px"><div><h3 style="margin:0">${sub[1]}</h3></div><div class="meta">顯示 <b>${r.length}</b> / ${tot} 集</div></div>`+tableHtml(r)}).join('')}
-return `<section class="typeSection" data-content-type="${t.key}"><div class="typeHead"><div><h2>${t.icon} ${t.key}</h2><div class="meta">${t.desc}</div></div><div class="meta">顯示 <b>${rows.length}</b> / ${total} 項${pend?`｜<b style="color:var(--warn)">待審核 ${pend}</b>`:''}</div></div>${bodyHtml}</section>`}).join('');
+return `<div class="typeHead" style="margin-top:14px"><div><h3 style="margin:0">${sub[2]}${planTag(sub[1])}</h3></div><div class="meta">顯示 <b>${r.length}</b> / ${tot} 集</div></div>`+tableHtml(r)}).join('')}
+return `<section class="typeSection" data-content-type="${t.key}"><div class="typeHead"><div><h2>${t.icon} ${t.key}${planTag(PLAN_OF_TYPE[t.key])}</h2><div class="meta">${t.desc}</div></div><div class="meta">顯示 <b>${rows.length}</b> / ${total} 項${pend?`｜<b style="color:var(--warn)">待審核 ${pend}</b>`:''}</div></div>${bodyHtml}</section>`}).join('');
 return html||'<p class="note">沒有符合篩選的項目。</p>'}
 function scriptTableBody(){return scriptSections()}
 
@@ -629,7 +727,7 @@ ${pend.map(i=>`<tr><td><div class="thumb2" onclick="previewItem('${i.id}')">▶<
 <div class="row"><button class="ghost" onclick="go('影片庫')">影片庫</button><button class="ghost" onclick="go('剪輯室')">剪輯室</button><button class="ghost" onclick="go('排程')">排程規劃</button><a class="btnlink ghost" href="https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1" target="_blank" rel="noopener">Drive 完整專案</a><a class="btnlink ghost" href="https://kyotoartsfestival.com/zh-hant" target="_blank" rel="noopener">官方網站</a></div>
 <h2>核心主張</h2><div class="card"><p class="note">千年古都的舞台，不輕易為誰亮燈。站上京都會館，是被歷史接納的證明。我們準備的不是一場比賽，是一場款待。</p></div>`}
 else if(tab==='劇本庫'){
-app.innerHTML=itemForm()+`<h2 style="margin-bottom:4px">劇本庫｜依內容類型分類</h2><p class="note" style="margin-top:0">先選類型：三部曲電影、原片短片、IG Reels、主持人影集節目、劇本規劃企劃；下方依類型分區列表，每區欄位依該類型調整。</p>`
+app.innerHTML=itemForm()+`<h2 style="margin-bottom:4px">劇本庫｜依內容類型分類</h2><p class="note" style="margin-top:0">先選類型：三部曲電影、原片短片、IG Reels、主持人影集節目、劇本規劃企劃；下方依類型分區列表，每區欄位依該類型調整；點各大欄位標題旁的「📋 整體規劃」標籤，可看該分類的定位、軸線、集數、時程、STEP 流程、發布節奏與即時狀態。</p>`
 +typeTabsHtml()+filterBar('劇本庫',items,scriptRows().length)+`<div class="toolbar"><span class="note">排序</span>
 <select onchange="scriptSort=this.value;render()">${[['code','依編號'],['title','依名稱'],['axis','依軸線'],['status','依狀態'],['prob','問題優先'],['created','依創作時間'],['updated','依更新日期']].map(o=>`<option value="${o[0]}" ${scriptSort===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select>
 <span class="note" id="scriptCount">顯示 ${scriptRows().length} / ${items.length} 列</span>
