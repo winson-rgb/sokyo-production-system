@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-23T11:49:58.966Z",
+  "updatedAt": "2026-12-23T15:31:11.175Z",
   "items": [
     {
       "id": "i1001mxzyibh4",
@@ -629,8 +629,8 @@
         "cover": 1
       },
       "date": "",
-      "note": "STEP1日文版待確認",
-      "driveUrl": "https://drive.google.com/drive/folders/1GdT9jmXWnLvOv7hSzZohdZ-0yjRkOshL",
+      "note": "STEP1日文版待確認（待審核，勿發布）",
+      "driveUrl": "https://drive.google.com/drive/folders/1tLzJnAnonUSyRua6GYUPOcokKL9TxwsJ",
       "previewUrl": "https://drive.google.com/file/d/1QW1278WMQiOdBq_7AxATAiB96xD7HOsk/preview",
       "createdAt": "2026-12-23T15:52:00+08:00",
       "versionsUrl": {
@@ -644,14 +644,15 @@
         "cover": "https://drive.google.com/file/d/1vKXxDqHxtcNYXfDxhHsPvxCuQNY61JTH/preview"
       },
       "updated": "2026-12-23",
-      "durationSec": 71.2
+      "durationSec": 71.2,
+      "pendingReviewReconciledV1": 1
     },
     {
       "id": "i1021mxzyibh4",
       "title": "京都，一座會唱歌的城市",
       "type": "新原片",
       "axis": "京都",
-      "status": "已核准",
+      "status": "待審核",
       "versions": {
         "ja": 1,
         "zh": 1,
@@ -663,8 +664,8 @@
         "cover": 1
       },
       "date": "",
-      "note": "STEP1日文版待確認",
-      "driveUrl": "https://drive.google.com/drive/folders/1GdT9jmXWnLvOv7hSzZohdZ-0yjRkOshL",
+      "note": "STEP1日文版待確認（待審核，勿發布）",
+      "driveUrl": "https://drive.google.com/drive/folders/1FeVWoXgdrazldh1mOY4xrY1zKUjGeJDM",
       "previewUrl": "https://drive.google.com/file/d/1lkWkYj7v_HvQeplwSzzY8LCR2sI8kG0p/preview",
       "createdAt": "2026-12-23T15:53:00+08:00",
       "versionsUrl": {
@@ -678,14 +679,15 @@
         "cover": "https://drive.google.com/file/d/1TVjZ1UZXeSVTnagHJc3K8EmkusVTLPjZ/preview"
       },
       "updated": "2026-12-23",
-      "durationSec": 70.6
+      "durationSec": 70.6,
+      "pendingReviewReconciledV1": 1
     },
     {
       "id": "i1022mxzyibh4",
       "title": "媽媽的行李箱",
       "type": "新原片",
       "axis": "守護者",
-      "status": "已核准",
+      "status": "待審核",
       "versions": {
         "ja": 1,
         "zh": 1,
@@ -697,8 +699,8 @@
         "cover": 1
       },
       "date": "",
-      "note": "STEP1日文版待確認",
-      "driveUrl": "https://drive.google.com/drive/folders/1GdT9jmXWnLvOv7hSzZohdZ-0yjRkOshL",
+      "note": "STEP1日文版待確認（待審核，勿發布）",
+      "driveUrl": "https://drive.google.com/drive/folders/16iM2ffea6NKA8XONSXUoKofoorKVya0C",
       "previewUrl": "https://drive.google.com/file/d/1AT4DAMwW_QYnb6Vp_WRGFKMv09GWQxS-/preview",
       "createdAt": "2026-12-23T15:54:00+08:00",
       "versionsUrl": {
@@ -712,14 +714,15 @@
         "cover": "https://drive.google.com/file/d/1p80TTe8Df7UtiI3MxhZJi_vlZ3RB2HEd/preview"
       },
       "updated": "2026-12-23",
-      "durationSec": 71.2
+      "durationSec": 71.2,
+      "pendingReviewReconciledV1": 1
     },
     {
       "id": "i1023mxzyibh4",
       "title": "指揮棒落下之前",
       "type": "新原片",
       "axis": "引路人",
-      "status": "已核准",
+      "status": "待審核",
       "versions": {
         "ja": 1,
         "zh": 1,
@@ -731,8 +734,8 @@
         "cover": 1
       },
       "date": "",
-      "note": "STEP1日文版待確認",
-      "driveUrl": "https://drive.google.com/drive/folders/1GdT9jmXWnLvOv7hSzZohdZ-0yjRkOshL",
+      "note": "STEP1日文版待確認（待審核，勿發布）",
+      "driveUrl": "https://drive.google.com/drive/folders/1dogJfiw_6nNvRu-yMQmB5Cm8KLujDvb4",
       "previewUrl": "https://drive.google.com/file/d/1jtSwwPlnKLuqzuuMmj0lazqz0zJgj_6z/preview",
       "createdAt": "2026-12-23T15:55:00+08:00",
       "versionsUrl": {
@@ -746,13 +749,14 @@
         "cover": "https://drive.google.com/file/d/1DTkKCuFxLfFjbd1vAss1DrtcrLAOwrHW/preview"
       },
       "updated": "2026-12-23",
-      "durationSec": 71.2
+      "durationSec": 71.2,
+      "pendingReviewReconciledV1": 1
     },
     {
       "id": "i1024mxzyibh4",
-      "title": "試播集 千年古都的舞台",
+      "title": "奏響京都 EP0 試播集《千年古都的舞台，不輕易為誰亮燈》",
       "type": "主持人節目",
-      "axis": "主持人節目",
+      "axis": "奏響京都",
       "status": "已核准",
       "versions": {
         "ja": 1,
@@ -782,7 +786,8 @@
       "pilotReviewMigrated": 1,
       "updated": "2026-12-23",
       "durationSec": 104.8,
-      "pilotApprovedMigrated": 1
+      "pilotApprovedMigrated": 1,
+      "pilotApprovedMigratedV2": 1
     },
     {
       "id": "i1025mxzyibh4",
@@ -981,51 +986,68 @@
       "status": "已核准",
       "versions": {
         "ja": 1,
-        "zh": 0,
-        "en": 0,
-        "ko": 0,
-        "th": 0,
-        "tw": 0,
-        "clean": 0,
-        "cover": 0
+        "zh": 1,
+        "en": 1,
+        "ko": 1,
+        "th": 1,
+        "tw": 1,
+        "clean": 1,
+        "cover": 1
       },
       "date": "",
-      "note": "STEP1 日文完整版 87.3秒待審核；封面待製作",
+      "note": "已核准（2026-12-23台灣口語版核准）：STEP1日文版＋STEP2五語字幕＋STEP3台灣口語版（年長老師聲/成熟成人聲/小女孩童聲）＋封面齊全，87.3秒，已交Hermes排程發布（勿直接發布IG）",
       "driveUrl": "https://drive.google.com/drive/folders/1P4NgAdCvZ2dF4ySXsUPF0VdrSlranSzV",
       "previewUrl": "https://drive.google.com/file/d/1wtMISlj4ATStUeUbPrRwKg79smRtxWOJ/preview",
       "createdAt": "2026-12-23T14:50:00+08:00",
       "versionsUrl": {
-        "ja": "https://drive.google.com/file/d/1wtMISlj4ATStUeUbPrRwKg79smRtxWOJ/preview"
+        "ja": "https://drive.google.com/file/d/1wtMISlj4ATStUeUbPrRwKg79smRtxWOJ/preview",
+        "zh": "https://drive.google.com/file/d/13zws-Iz1WmcH_4MMvq0kgcVHwrDz2Vwk/preview",
+        "en": "https://drive.google.com/file/d/1cSjL3grbfKYavh8I_0c0Uh4V4YvJLLbs/preview",
+        "ko": "https://drive.google.com/file/d/18YkMnPJ1zRNufyeA9X0TKygbF-bZG7Nm/preview",
+        "th": "https://drive.google.com/file/d/1Lv0IuIX1OFUhcxWKXf2cDGACklNPjAeR/preview",
+        "tw": "https://drive.google.com/file/d/18lXpp0Z9nROmCeQkwivktqXF8P9a4rjO/preview",
+        "clean": "https://drive.google.com/file/d/1q0V3M14vfQixasgUHd8L323OM6C3pSMb/preview",
+        "cover": "https://drive.google.com/file/d/1fvVThu41GEv7KI8VgwuEGWLy9Ye6mbJN/preview"
       },
       "updated": "2026-12-23",
-      "durationSec": 87.3
+      "durationSec": 87.3,
+      "reunionSeedMigratedV2": 1,
+      "reunionApprovedMigratedV3": 1
     },
     {
       "id": "i1033mxzyibh4",
       "title": "走出校門的那一天",
-      "type": "劇本規劃",
+      "type": "新原片",
       "axis": "跨軸線",
-      "status": "劇本中",
+      "status": "已核准",
       "versions": {
-        "ja": 0,
-        "zh": 0,
-        "en": 0,
-        "ko": 0,
-        "th": 0,
-        "tw": 0,
-        "clean": 0,
-        "cover": 0
+        "ja": 1,
+        "zh": 1,
+        "en": 1,
+        "ko": 1,
+        "th": 1,
+        "tw": 1,
+        "clean": 1,
+        "cover": 1
       },
       "date": "",
-      "note": "43部規劃原片",
-      "driveUrl": "https://drive.google.com/drive/folders/1P4NgAdCvZ2dF4ySXsUPF0VdrSlranSzV",
-      "previewUrl": "",
+      "note": "已核准（2026-12-23日文版鳥居修正版核准）：STEP1日文版＋STEP2五語字幕＋STEP3台灣口語版（年輕女聲旁白/團長中年男聲）＋封面齊全，90.7秒（ROHM全景＋官方金色Logo片尾修正版），已交Hermes排程發布（勿直接發布IG）",
+      "driveUrl": "https://drive.google.com/drive/folders/1dLGj9ubVZPFdw9kDm5yERUwPgAzscpbl",
+      "previewUrl": "https://drive.google.com/file/d/1fotCsExyaeGsPt-YV-wydUenGR3u4D4P/preview",
       "createdAt": "2026-12-23T14:50:00+08:00",
-      "durationPlanned": {
-        "min": 70,
-        "max": 90,
-        "label": "01:10–01:30"
-      }
+      "durationSec": 90.7,
+      "versionsUrl": {
+        "ja": "https://drive.google.com/file/d/1fotCsExyaeGsPt-YV-wydUenGR3u4D4P/preview",
+        "zh": "https://drive.google.com/file/d/1ewDV4flWfjTxjEtwRcJchXkEmvrUKFLE/preview",
+        "en": "https://drive.google.com/file/d/1N7CAtW1dJEKuEoXgku4F7VWKko-5jV65/preview",
+        "ko": "https://drive.google.com/file/d/14swb6dCK-S93kgHHiFFq8juQQzgMU8_X/preview",
+        "th": "https://drive.google.com/file/d/1FrJk8UZF3WpbiW88RJdHx2gv_szuKzyv/preview",
+        "tw": "https://drive.google.com/file/d/1PBsAf6fSBINw-G258czwAuwj6iXOx29f/preview",
+        "clean": "https://drive.google.com/file/d/1x5-9JTzD2KXT1ew7c-wQ0UoESAjfC4hr/preview",
+        "cover": "https://drive.google.com/file/d/1Zdo1vQIwVpkm2bpcAX6xKJEN1QbEJIrq/preview"
+      },
+      "kyomonApprovedMigrated": 1,
+      "kyomonEndingFixMigratedV2": 1
     },
     {
       "id": "i1034mxzyibh4",
@@ -1080,6 +1102,1106 @@
         "max": 90,
         "label": "01:10–01:30"
       }
+    },
+    {
+      "id": "i1001my08wdmq",
+      "title": "京都的款待 EP1 穿越京都，抵達舞台",
+      "type": "主持人節目",
+      "axis": "京都的款待",
+      "status": "已核准",
+      "versions": {
+        "ja": 1,
+        "zh": 1,
+        "en": 1,
+        "ko": 1,
+        "th": 1,
+        "tw": 1,
+        "clean": 1,
+        "cover": 1
+      },
+      "date": "",
+      "note": "2026-12-23核准：STEP1日文＋STEP2五語字幕＋STEP3台灣口語版＋封面齊全，88.5秒，已交Hermes排程發布",
+      "createdAt": "2026-12-23T21:47:00+08:00",
+      "updated": "2026-12-23",
+      "kyotoEp1Migrated": 1,
+      "versionsUrl": {
+        "ja": "https://drive.google.com/file/d/13eBNI-6tsw2xQVEt5TzQz3TyAQISJdJy/preview",
+        "clean": "https://drive.google.com/file/d/1YaljW3ya4g7Bz_hMtjdY2Q6N_BepACRK/preview",
+        "cover": "https://drive.google.com/file/d/10ZtQ4Ouz8f6Ou3OJ4CkMBv9tfEXg1LR6/preview",
+        "zh": "https://drive.google.com/file/d/1oo9g9eHwVBhdfeg1lF83QzVXO7bjM85I/preview",
+        "en": "https://drive.google.com/file/d/1irFbkLBp9ukrmdRF3XOvw_eT9uQL6vlM/preview",
+        "ko": "https://drive.google.com/file/d/1ua28IAdrfqed627Oj0bd13ugx5jl_8_Y/preview",
+        "th": "https://drive.google.com/file/d/1Q16AuWDJzIzQBVLvBM-jql-vPSWkgZJ0/preview",
+        "tw": "https://drive.google.com/file/d/1dBzt5hpxvIAmEDUYJwQM4KQMGYjxVHAA/preview"
+      },
+      "previewUrl": "https://drive.google.com/file/d/13eBNI-6tsw2xQVEt5TzQz3TyAQISJdJy/preview",
+      "driveUrl": "https://drive.google.com/drive/folders/1NT9lgCPVCWGj3ofdsKo3AmqHftR4pWFf",
+      "durationSec": 88.5,
+      "kyotoEp1ApprovedV2": 1
+    },
+    {
+      "id": "i1002my08wdmq",
+      "title": "京都的款待 EP2 巷弄裡的新天地",
+      "type": "主持人節目",
+      "axis": "京都的款待",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "",
+      "note": "祇園/先斗町/石塀小路｜規劃片長75-95秒",
+      "createdAt": "2026-12-23T21:47:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 75,
+        "max": 95,
+        "label": "01:15–01:35"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1003my08wdmq",
+      "title": "京都的款待 EP3 京都的餐桌",
+      "type": "主持人節目",
+      "axis": "京都的款待",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "",
+      "note": "錦市場/湯豆腐/抹茶/京料理｜規劃片長75-95秒",
+      "createdAt": "2026-12-23T21:47:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 75,
+        "max": 95,
+        "label": "01:15–01:35"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1004my08wdmq",
+      "title": "京都的款待 EP4 神社與寺院的禮儀",
+      "type": "主持人節目",
+      "axis": "京都的款待",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "",
+      "note": "平安神宮/伏見稻荷/清水寺禮儀｜規劃片長75-95秒",
+      "createdAt": "2026-12-23T21:47:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 75,
+        "max": 95,
+        "label": "01:15–01:35"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1005my08wdmq",
+      "title": "京都的款待 EP5 岡崎，舞台的鄰里",
+      "type": "主持人節目",
+      "axis": "京都的款待",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "",
+      "note": "ROHM周邊岡崎文化區｜規劃片長75-95秒",
+      "createdAt": "2026-12-23T21:47:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 75,
+        "max": 95,
+        "label": "01:15–01:35"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1006my08wdmq",
+      "title": "京都的款待 EP6 京都四季",
+      "type": "主持人節目",
+      "axis": "京都的款待",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "",
+      "note": "櫻綠楓雪｜規劃片長75-95秒",
+      "createdAt": "2026-12-23T21:47:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 75,
+        "max": 95,
+        "label": "01:15–01:35"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1007my08wdmq",
+      "title": "京都的款待 EP7 職人的手",
+      "type": "主持人節目",
+      "axis": "京都的款待",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "",
+      "note": "清水燒/西陣織/和菓子｜規劃片長75-95秒",
+      "createdAt": "2026-12-23T21:47:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 75,
+        "max": 95,
+        "label": "01:15–01:35"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1008my08wdmq",
+      "title": "京都的款待 EP8 家長的京都",
+      "type": "主持人節目",
+      "axis": "京都的款待",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "",
+      "note": "家長行程與觀演｜規劃片長75-95秒",
+      "createdAt": "2026-12-23T21:47:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 75,
+        "max": 95,
+        "label": "01:15–01:35"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1009my08wdmq",
+      "title": "京都的款待 EP9 學生的一天",
+      "type": "主持人節目",
+      "axis": "京都的款待",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "",
+      "note": "文化體驗與安全｜規劃片長75-95秒",
+      "createdAt": "2026-12-23T21:47:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 75,
+        "max": 95,
+        "label": "01:15–01:35"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1010my08wdmq",
+      "title": "京都的款待 EP10 抵達京都實用指南",
+      "type": "主持人節目",
+      "axis": "京都的款待",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "",
+      "note": "交通/飯店/樂器/天氣｜規劃片長75-95秒",
+      "createdAt": "2026-12-23T21:47:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 75,
+        "max": 95,
+        "label": "01:15–01:35"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1011my08wdmq",
+      "title": "京都的款待 EP11 出發前，京都見",
+      "type": "主持人節目",
+      "axis": "京都的款待",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "",
+      "note": "倒數/電子證/款待｜規劃片長75-95秒",
+      "createdAt": "2026-12-23T21:47:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 75,
+        "max": 95,
+        "label": "01:15–01:35"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1012my08wdmq",
+      "title": "京都的款待 EP12 京都，我們來了",
+      "type": "主持人節目",
+      "axis": "京都的款待",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "",
+      "note": "現場抵達開幕｜規劃片長75-95秒",
+      "createdAt": "2026-12-23T21:47:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 75,
+        "max": 95,
+        "label": "01:15–01:35"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1001my09dij1",
+      "title": "奏響京都 EP1《什麼是奏響音樂祭》",
+      "type": "主持人節目",
+      "axis": "奏響京都",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "",
+      "note": "第一季 建立與招募｜節目首播：音樂祭介紹＋ROHM場館開箱＋報名現況｜預計2027/01｜規劃片長8-12分鐘｜每集拆3-5支Reels",
+      "createdAt": "2026-12-23T22:57:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 480,
+        "max": 720,
+        "label": "08:00–12:00"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1002my09dij1",
+      "title": "奏響京都 EP2《平安神宮與岡崎》",
+      "type": "主持人節目",
+      "axis": "奏響京都",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "",
+      "note": "第一季 建立與招募｜京都散步：平安神宮與岡崎地區＋專家講堂（審查怎麼看）｜預計2027/01｜規劃片長8-12分鐘｜每集拆3-5支Reels",
+      "createdAt": "2026-12-23T22:57:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 480,
+        "max": 720,
+        "label": "08:00–12:00"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1003my09dij1",
+      "title": "奏響京都 EP3《第一批報名團隊》",
+      "type": "主持人節目",
+      "axis": "奏響京都",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "",
+      "note": "第一季 建立與招募｜團隊面對面：第一批報名團隊故事＋家長Q&A（費用行程）｜預計2027/02｜規劃片長8-12分鐘｜每集拆3-5支Reels",
+      "createdAt": "2026-12-23T22:57:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 480,
+        "max": 720,
+        "label": "08:00–12:00"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1004my09dij1",
+      "title": "奏響京都 EP4《鴨川與祇園》",
+      "type": "主持人節目",
+      "axis": "奏響京都",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "",
+      "note": "第一季 建立與招募｜京都散步：鴨川與祇園＋音樂小教室（京都與音樂）｜預計2027/02｜規劃片長8-12分鐘｜每集拆3-5支Reels",
+      "createdAt": "2026-12-23T22:57:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 480,
+        "max": 720,
+        "label": "08:00–12:00"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1005my09dij1",
+      "title": "奏響京都 EP5《大師班是什麼》",
+      "type": "主持人節目",
+      "axis": "奏響京都",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "",
+      "note": "第一季 建立與招募｜專家講堂：大師班是什麼＋報名快訊（截止提醒）｜預計2027/03｜規劃片長8-12分鐘｜每集拆3-5支Reels",
+      "createdAt": "2026-12-23T22:57:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 480,
+        "max": 720,
+        "label": "08:00–12:00"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1006my09dij1",
+      "title": "奏響京都 EP6《入選前瞻》",
+      "type": "主持人節目",
+      "axis": "奏響京都",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "",
+      "note": "第一季 建立與招募｜季末特輯：入選前瞻＋京都文化體驗預告｜預計2027/03｜規劃片長8-12分鐘｜每集拆3-5支Reels",
+      "createdAt": "2026-12-23T22:57:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 480,
+        "max": 720,
+        "label": "08:00–12:00"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1007my09dij1",
+      "title": "奏響京都 EP7《世界各地的樂團》",
+      "type": "主持人節目",
+      "axis": "奏響京都",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "",
+      "note": "第二季 衝刺與入選｜各國團隊介紹（暫定題）｜預計2027/04｜規劃片長8-12分鐘｜每集拆3-5支Reels",
+      "createdAt": "2026-12-23T22:57:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 480,
+        "max": 720,
+        "label": "08:00–12:00"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1008my09dij1",
+      "title": "奏響京都 EP8《評審席的標準》",
+      "type": "主持人節目",
+      "axis": "奏響京都",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "",
+      "note": "第二季 衝刺與入選｜評審專訪：審查標準與選曲建議（暫定題）｜預計2027/04｜規劃片長8-12分鐘｜每集拆3-5支Reels",
+      "createdAt": "2026-12-23T22:57:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 480,
+        "max": 720,
+        "label": "08:00–12:00"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1009my09dij1",
+      "title": "奏響京都 EP9《大師的一堂課》",
+      "type": "主持人節目",
+      "axis": "奏響京都",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "",
+      "note": "第二季 衝刺與入選｜大師班老師專訪（暫定題）｜預計2027/04｜規劃片長8-12分鐘｜每集拆3-5支Reels",
+      "createdAt": "2026-12-23T22:57:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 480,
+        "max": 720,
+        "label": "08:00–12:00"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1010my09dij1",
+      "title": "奏響京都 EP10《選曲的藝術》",
+      "type": "主持人節目",
+      "axis": "奏響京都",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "",
+      "note": "第二季 衝刺與入選｜選曲專題（暫定題）｜預計2027/04｜規劃片長8-12分鐘｜每集拆3-5支Reels",
+      "createdAt": "2026-12-23T22:57:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 480,
+        "max": 720,
+        "label": "08:00–12:00"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1011my09dij1",
+      "title": "奏響京都 EP11《排練場裡的汗水》",
+      "type": "主持人節目",
+      "axis": "奏響京都",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "",
+      "note": "第二季 衝刺與入選｜排練專題（暫定題）｜預計2027/05｜規劃片長8-12分鐘｜每集拆3-5支Reels",
+      "createdAt": "2026-12-23T22:57:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 480,
+        "max": 720,
+        "label": "08:00–12:00"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1012my09dij1",
+      "title": "奏響京都 EP12《家長的實務課》",
+      "type": "主持人節目",
+      "axis": "奏響京都",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "",
+      "note": "第二季 衝刺與入選｜家長實務：費用、安全、課業、樂器運送（暫定題）｜預計2027/05｜規劃片長8-12分鐘｜每集拆3-5支Reels",
+      "createdAt": "2026-12-23T22:57:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 480,
+        "max": 720,
+        "label": "08:00–12:00"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1013my09dij1",
+      "title": "奏響京都 EP13《京都景點深度走》",
+      "type": "主持人節目",
+      "axis": "奏響京都",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "",
+      "note": "第二季 衝刺與入選｜京都景點深度：文化、餐桌與生活指南（暫定題）｜預計2027/05｜規劃片長8-12分鐘｜每集拆3-5支Reels",
+      "createdAt": "2026-12-23T22:57:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 480,
+        "max": 720,
+        "label": "08:00–12:00"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1014my09dij1",
+      "title": "奏響京都 EP14《款待的人們：接待篇》",
+      "type": "主持人節目",
+      "axis": "奏響京都",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "",
+      "note": "第二季 衝刺與入選｜主持人採訪主委會接待團隊（暫定題）｜預計2027/05｜規劃片長8-12分鐘｜每集拆3-5支Reels",
+      "createdAt": "2026-12-23T22:57:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 480,
+        "max": 720,
+        "label": "08:00–12:00"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1015my09dij1",
+      "title": "奏響京都 EP15《一份禮物的誕生》",
+      "type": "主持人節目",
+      "axis": "奏響京都",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "",
+      "note": "第二季 衝刺與入選｜紀念禮物選品、打樣與包裝（暫定題）｜預計2027/06｜規劃片長8-12分鐘｜每集拆3-5支Reels",
+      "createdAt": "2026-12-23T22:57:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 480,
+        "max": 720,
+        "label": "08:00–12:00"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1016my09dij1",
+      "title": "奏響京都 EP16《報名截止直播》",
+      "type": "主持人節目",
+      "axis": "奏響京都",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "",
+      "note": "第二季 衝刺與入選｜報名截止與倒數直播（暫定題）｜預計2027/06｜規劃片長8-12分鐘｜每集拆3-5支Reels",
+      "createdAt": "2026-12-23T22:57:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 480,
+        "max": 720,
+        "label": "08:00–12:00"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1017my09dij1",
+      "title": "奏響京都 EP17《入選公布特輯》",
+      "type": "主持人節目",
+      "axis": "奏響京都",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "",
+      "note": "第二季 衝刺與入選｜入選公布事件特輯（暫定題）｜預計2027/06｜規劃片長8-12分鐘｜每集拆3-5支Reels",
+      "createdAt": "2026-12-23T22:57:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 480,
+        "max": 720,
+        "label": "08:00–12:00"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1018my09dij1",
+      "title": "奏響京都 EP18《入選團隊面對面》",
+      "type": "主持人節目",
+      "axis": "奏響京都",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "",
+      "note": "第二季 衝刺與入選｜入選團隊、團長、學生與家長訪談（暫定題）｜預計2027/06｜規劃片長8-12分鐘｜每集拆3-5支Reels",
+      "createdAt": "2026-12-23T22:57:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 480,
+        "max": 720,
+        "label": "08:00–12:00"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1019my09dij1",
+      "title": "奏響京都 EP19《出發前行前指南》",
+      "type": "主持人節目",
+      "axis": "奏響京都",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "",
+      "note": "第三季 備戰與倒數｜行前指南與行程確認｜預計2027/07｜規劃片長8-12分鐘｜每集拆3-5支Reels",
+      "createdAt": "2026-12-23T22:57:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 480,
+        "max": 720,
+        "label": "08:00–12:00"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1020my09dij1",
+      "title": "奏響京都 EP20《電子證與報到流程》",
+      "type": "主持人節目",
+      "axis": "奏響京都",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "",
+      "note": "第三季 備戰與倒數｜電子證、報到動線與場館須知｜預計2027/07｜規劃片長8-12分鐘｜每集拆3-5支Reels",
+      "createdAt": "2026-12-23T22:57:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 480,
+        "max": 720,
+        "label": "08:00–12:00"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1021my09dij1",
+      "title": "奏響京都 EP21《京都天氣、行李與樂器》",
+      "type": "主持人節目",
+      "axis": "奏響京都",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "",
+      "note": "第三季 備戰與倒數｜天氣穿著、行李與樂器運送｜預計2027/07｜規劃片長8-12分鐘｜每集拆3-5支Reels",
+      "createdAt": "2026-12-23T22:57:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 480,
+        "max": 720,
+        "label": "08:00–12:00"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1022my09dij1",
+      "title": "奏響京都 EP22《倒數三十天，京都見》",
+      "type": "主持人節目",
+      "axis": "奏響京都",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "",
+      "note": "第三季 備戰與倒數｜倒數30／14／7天＋團隊出發連線｜預計2027/07｜規劃片長8-12分鐘｜每集拆3-5支Reels",
+      "createdAt": "2026-12-23T22:57:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 480,
+        "max": 720,
+        "label": "08:00–12:00"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1023my09dij1",
+      "title": "奏響京都 EP23《抵達與報到》",
+      "type": "主持人節目",
+      "axis": "奏響京都",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "2027-08-07",
+      "note": "現場特輯｜抵達京都、報到與款待接待｜2027/08/07｜規劃片長5-8分鐘｜每集拆3-5支Reels",
+      "createdAt": "2026-12-23T22:57:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 300,
+        "max": 480,
+        "label": "05:00–08:00"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1024my09dij1",
+      "title": "奏響京都 EP24《開幕之夜》",
+      "type": "主持人節目",
+      "axis": "奏響京都",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "2027-08-08",
+      "note": "現場特輯｜開幕與首演精華｜2027/08/08｜規劃片長5-8分鐘｜每集拆3-5支Reels",
+      "createdAt": "2026-12-23T22:57:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 300,
+        "max": 480,
+        "label": "05:00–08:00"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1025my09dij1",
+      "title": "奏響京都 EP25《比賽日與大師班》",
+      "type": "主持人節目",
+      "axis": "奏響京都",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "2027-08-09",
+      "note": "現場特輯｜比賽、大師班與文化體驗｜2027/08/09｜規劃片長5-8分鐘｜每集拆3-5支Reels",
+      "createdAt": "2026-12-23T22:57:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 300,
+        "max": 480,
+        "label": "05:00–08:00"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1026my09dij1",
+      "title": "奏響京都 EP26《大合奏與頒獎》",
+      "type": "主持人節目",
+      "axis": "奏響京都",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "2027-08-10",
+      "note": "現場特輯｜大合奏、頒獎與榮耀時刻｜2027/08/10｜規劃片長5-8分鐘｜每集拆3-5支Reels",
+      "createdAt": "2026-12-23T22:57:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 300,
+        "max": 480,
+        "label": "05:00–08:00"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
+    },
+    {
+      "id": "i1027my09dij1",
+      "title": "奏響京都 EP27《閉幕回顧，明年見》",
+      "type": "主持人節目",
+      "axis": "奏響京都",
+      "status": "劇本中",
+      "versions": {
+        "ja": 0,
+        "zh": 0,
+        "en": 0,
+        "ko": 0,
+        "th": 0,
+        "tw": 0,
+        "clean": 0,
+        "cover": 0
+      },
+      "date": "2027-08-11",
+      "note": "現場特輯｜閉幕回顧、告別與明年見｜2027/08/11｜規劃片長5-8分鐘｜每集拆3-5支Reels",
+      "createdAt": "2026-12-23T22:57:00+08:00",
+      "updated": "2026-12-23",
+      "durationPlanned": {
+        "min": 300,
+        "max": 480,
+        "label": "05:00–08:00"
+      },
+      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
+      "previewUrl": ""
     }
   ],
   "shots": [
@@ -3599,7 +4721,7 @@
     ],
     "i1025mxzyibh4": [
       {
-        "id": "i1106my02llo4",
+        "id": "i1099my0ahytt",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜軸線一 夢想者（5部）",
         "dur": 6,
@@ -3621,7 +4743,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1107my02llo4",
+        "id": "i1100my0ahytt",
         "code": "K002",
         "name": "故事展開｜軸線一 夢想者（5部）",
         "dur": 12,
@@ -3643,7 +4765,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1108my02llo4",
+        "id": "i1101my0ahytt",
         "code": "K003",
         "name": "情感高潮｜軸線一 夢想者（5部）",
         "dur": 12,
@@ -3665,7 +4787,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1109my02llo4",
+        "id": "i1102my0ahytt",
         "code": "K004",
         "name": "京都舞台｜軸線一 夢想者（5部）",
         "dur": 10,
@@ -3687,7 +4809,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1110my02llo4",
+        "id": "i1103my0ahytt",
         "code": "K005",
         "name": "結尾 Logo｜軸線一 夢想者（5部）",
         "dur": 8,
@@ -3711,7 +4833,7 @@
     ],
     "i1026mxzyibh4": [
       {
-        "id": "i1111my02llo4",
+        "id": "i1104my0ahytt",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜軸線二 引路人（4部）",
         "dur": 6,
@@ -3733,7 +4855,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1112my02llo4",
+        "id": "i1105my0ahytt",
         "code": "K002",
         "name": "故事展開｜軸線二 引路人（4部）",
         "dur": 12,
@@ -3755,7 +4877,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1113my02llo4",
+        "id": "i1106my0ahytt",
         "code": "K003",
         "name": "情感高潮｜軸線二 引路人（4部）",
         "dur": 12,
@@ -3777,7 +4899,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1114my02llo4",
+        "id": "i1107my0ahytt",
         "code": "K004",
         "name": "京都舞台｜軸線二 引路人（4部）",
         "dur": 10,
@@ -3799,7 +4921,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1115my02llo4",
+        "id": "i1108my0ahytt",
         "code": "K005",
         "name": "結尾 Logo｜軸線二 引路人（4部）",
         "dur": 8,
@@ -3823,7 +4945,7 @@
     ],
     "i1027mxzyibh4": [
       {
-        "id": "i1116my02llo4",
+        "id": "i1109my0ahytt",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜軸線三 守護者（4部）",
         "dur": 6,
@@ -3845,7 +4967,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1117my02llo4",
+        "id": "i1110my0ahytt",
         "code": "K002",
         "name": "故事展開｜軸線三 守護者（4部）",
         "dur": 12,
@@ -3867,7 +4989,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1118my02llo4",
+        "id": "i1111my0ahytt",
         "code": "K003",
         "name": "情感高潮｜軸線三 守護者（4部）",
         "dur": 12,
@@ -3889,7 +5011,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1119my02llo4",
+        "id": "i1112my0ahytt",
         "code": "K004",
         "name": "京都舞台｜軸線三 守護者（4部）",
         "dur": 10,
@@ -3911,7 +5033,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1120my02llo4",
+        "id": "i1113my0ahytt",
         "code": "K005",
         "name": "結尾 Logo｜軸線三 守護者（4部）",
         "dur": 8,
@@ -3935,7 +5057,7 @@
     ],
     "i1028mxzyibh4": [
       {
-        "id": "i1121my02llo4",
+        "id": "i1114my0ahytt",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜軸線四 京都（5部）",
         "dur": 6,
@@ -3957,7 +5079,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1122my02llo4",
+        "id": "i1115my0ahytt",
         "code": "K002",
         "name": "故事展開｜軸線四 京都（5部）",
         "dur": 12,
@@ -3979,7 +5101,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1123my02llo4",
+        "id": "i1116my0ahytt",
         "code": "K003",
         "name": "情感高潮｜軸線四 京都（5部）",
         "dur": 12,
@@ -4001,7 +5123,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1124my02llo4",
+        "id": "i1117my0ahytt",
         "code": "K004",
         "name": "京都舞台｜軸線四 京都（5部）",
         "dur": 10,
@@ -4023,7 +5145,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1125my02llo4",
+        "id": "i1118my0ahytt",
         "code": "K005",
         "name": "結尾 Logo｜軸線四 京都（5部）",
         "dur": 8,
@@ -4047,7 +5169,7 @@
     ],
     "i1029mxzyibh4": [
       {
-        "id": "i1126my02llo4",
+        "id": "i1119my0ahytt",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜軸線五 相遇（4部）",
         "dur": 6,
@@ -4069,7 +5191,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1127my02llo4",
+        "id": "i1120my0ahytt",
         "code": "K002",
         "name": "故事展開｜軸線五 相遇（4部）",
         "dur": 12,
@@ -4091,7 +5213,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1128my02llo4",
+        "id": "i1121my0ahytt",
         "code": "K003",
         "name": "情感高潮｜軸線五 相遇（4部）",
         "dur": 12,
@@ -4113,7 +5235,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1129my02llo4",
+        "id": "i1122my0ahytt",
         "code": "K004",
         "name": "京都舞台｜軸線五 相遇（4部）",
         "dur": 10,
@@ -4135,7 +5257,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1130my02llo4",
+        "id": "i1123my0ahytt",
         "code": "K005",
         "name": "結尾 Logo｜軸線五 相遇（4部）",
         "dur": 8,
@@ -4159,7 +5281,7 @@
     ],
     "i1030mxzyibh4": [
       {
-        "id": "i1131my02llo4",
+        "id": "i1124my0ahytt",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜軸線六 倒數與現場（7部）",
         "dur": 6,
@@ -4181,7 +5303,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1132my02llo4",
+        "id": "i1125my0ahytt",
         "code": "K002",
         "name": "故事展開｜軸線六 倒數與現場（7部）",
         "dur": 12,
@@ -4203,7 +5325,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1133my02llo4",
+        "id": "i1126my0ahytt",
         "code": "K003",
         "name": "情感高潮｜軸線六 倒數與現場（7部）",
         "dur": 12,
@@ -4225,7 +5347,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1134my02llo4",
+        "id": "i1127my0ahytt",
         "code": "K004",
         "name": "京都舞台｜軸線六 倒數與現場（7部）",
         "dur": 10,
@@ -4247,7 +5369,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1135my02llo4",
+        "id": "i1128my0ahytt",
         "code": "K005",
         "name": "結尾 Logo｜軸線六 倒數與現場（7部）",
         "dur": 8,
@@ -4271,7 +5393,7 @@
     ],
     "i1031mxzyibh4": [
       {
-        "id": "i1136my02llo4",
+        "id": "i1129my0ahytt",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜軸線七 重聚與傳承（11部）",
         "dur": 6,
@@ -4293,7 +5415,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1137my02llo4",
+        "id": "i1130my0ahytt",
         "code": "K002",
         "name": "故事展開｜軸線七 重聚與傳承（11部）",
         "dur": 12,
@@ -4315,7 +5437,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1138my02llo4",
+        "id": "i1131my0ahytt",
         "code": "K003",
         "name": "情感高潮｜軸線七 重聚與傳承（11部）",
         "dur": 12,
@@ -4337,7 +5459,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1139my02llo4",
+        "id": "i1132my0ahytt",
         "code": "K004",
         "name": "京都舞台｜軸線七 重聚與傳承（11部）",
         "dur": 10,
@@ -4359,7 +5481,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1140my02llo4",
+        "id": "i1133my0ahytt",
         "code": "K005",
         "name": "結尾 Logo｜軸線七 重聚與傳承（11部）",
         "dur": 8,
@@ -4469,7 +5591,7 @@
           "ko": "",
           "th": ""
         },
-        "status": "待生成",
+        "status": "已生成",
         "clipUrl": ""
       },
       {
@@ -4491,7 +5613,7 @@
           "ko": "",
           "th": ""
         },
-        "status": "待生成",
+        "status": "已生成",
         "clipUrl": ""
       },
       {
@@ -4513,7 +5635,7 @@
           "ko": "",
           "th": ""
         },
-        "status": "待生成",
+        "status": "已生成",
         "clipUrl": ""
       },
       {
@@ -4535,7 +5657,7 @@
           "ko": "",
           "th": ""
         },
-        "status": "待生成",
+        "status": "已生成",
         "clipUrl": ""
       }
     ],
@@ -4674,7 +5796,4376 @@
         "status": "待生成",
         "clipUrl": ""
       }
+    ],
+    "i1001my08wdmq": [
+      {
+        "id": "i1147my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜京都的款待 EP1 穿越京都，抵達舞台",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1148my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜京都的款待 EP1 穿越京都，抵達舞台",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1149my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜京都的款待 EP1 穿越京都，抵達舞台",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1150my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜京都的款待 EP1 穿越京都，抵達舞台",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1151my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜京都的款待 EP1 穿越京都，抵達舞台",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1002my08wdmq": [
+      {
+        "id": "i1152my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜京都的款待 EP2 巷弄裡的新天地",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1153my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜京都的款待 EP2 巷弄裡的新天地",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1154my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜京都的款待 EP2 巷弄裡的新天地",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1155my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜京都的款待 EP2 巷弄裡的新天地",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1156my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜京都的款待 EP2 巷弄裡的新天地",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1003my08wdmq": [
+      {
+        "id": "i1157my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜京都的款待 EP3 京都的餐桌",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1158my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜京都的款待 EP3 京都的餐桌",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1159my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜京都的款待 EP3 京都的餐桌",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1160my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜京都的款待 EP3 京都的餐桌",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1161my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜京都的款待 EP3 京都的餐桌",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1004my08wdmq": [
+      {
+        "id": "i1162my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜京都的款待 EP4 神社與寺院的禮儀",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1163my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜京都的款待 EP4 神社與寺院的禮儀",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1164my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜京都的款待 EP4 神社與寺院的禮儀",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1165my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜京都的款待 EP4 神社與寺院的禮儀",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1166my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜京都的款待 EP4 神社與寺院的禮儀",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1005my08wdmq": [
+      {
+        "id": "i1167my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜京都的款待 EP5 岡崎，舞台的鄰里",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1168my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜京都的款待 EP5 岡崎，舞台的鄰里",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1169my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜京都的款待 EP5 岡崎，舞台的鄰里",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1170my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜京都的款待 EP5 岡崎，舞台的鄰里",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1171my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜京都的款待 EP5 岡崎，舞台的鄰里",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1006my08wdmq": [
+      {
+        "id": "i1172my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜京都的款待 EP6 京都四季",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1173my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜京都的款待 EP6 京都四季",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1174my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜京都的款待 EP6 京都四季",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1175my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜京都的款待 EP6 京都四季",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1176my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜京都的款待 EP6 京都四季",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1007my08wdmq": [
+      {
+        "id": "i1177my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜京都的款待 EP7 職人的手",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1178my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜京都的款待 EP7 職人的手",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1179my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜京都的款待 EP7 職人的手",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1180my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜京都的款待 EP7 職人的手",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1181my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜京都的款待 EP7 職人的手",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1008my08wdmq": [
+      {
+        "id": "i1182my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜京都的款待 EP8 家長的京都",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1183my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜京都的款待 EP8 家長的京都",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1184my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜京都的款待 EP8 家長的京都",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1185my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜京都的款待 EP8 家長的京都",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1186my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜京都的款待 EP8 家長的京都",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1009my08wdmq": [
+      {
+        "id": "i1187my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜京都的款待 EP9 學生的一天",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1188my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜京都的款待 EP9 學生的一天",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1189my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜京都的款待 EP9 學生的一天",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1190my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜京都的款待 EP9 學生的一天",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1191my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜京都的款待 EP9 學生的一天",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1010my08wdmq": [
+      {
+        "id": "i1192my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜京都的款待 EP10 抵達京都實用指南",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1193my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜京都的款待 EP10 抵達京都實用指南",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1194my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜京都的款待 EP10 抵達京都實用指南",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1195my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜京都的款待 EP10 抵達京都實用指南",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1196my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜京都的款待 EP10 抵達京都實用指南",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1011my08wdmq": [
+      {
+        "id": "i1197my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜京都的款待 EP11 出發前，京都見",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1198my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜京都的款待 EP11 出發前，京都見",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1199my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜京都的款待 EP11 出發前，京都見",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1200my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜京都的款待 EP11 出發前，京都見",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1201my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜京都的款待 EP11 出發前，京都見",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1012my08wdmq": [
+      {
+        "id": "i1202my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜京都的款待 EP12 京都，我們來了",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1203my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜京都的款待 EP12 京都，我們來了",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1204my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜京都的款待 EP12 京都，我們來了",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1205my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜京都的款待 EP12 京都，我們來了",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1206my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜京都的款待 EP12 京都，我們來了",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1001my09dij1": [
+      {
+        "id": "i1207my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP1《什麼是奏響音樂祭》",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1208my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜奏響京都 EP1《什麼是奏響音樂祭》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1209my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜奏響京都 EP1《什麼是奏響音樂祭》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1210my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜奏響京都 EP1《什麼是奏響音樂祭》",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1211my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜奏響京都 EP1《什麼是奏響音樂祭》",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1002my09dij1": [
+      {
+        "id": "i1212my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP2《平安神宮與岡崎》",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1213my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜奏響京都 EP2《平安神宮與岡崎》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1214my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜奏響京都 EP2《平安神宮與岡崎》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1215my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜奏響京都 EP2《平安神宮與岡崎》",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1216my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜奏響京都 EP2《平安神宮與岡崎》",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1003my09dij1": [
+      {
+        "id": "i1217my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP3《第一批報名團隊》",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1218my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜奏響京都 EP3《第一批報名團隊》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1219my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜奏響京都 EP3《第一批報名團隊》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1220my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜奏響京都 EP3《第一批報名團隊》",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1221my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜奏響京都 EP3《第一批報名團隊》",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1004my09dij1": [
+      {
+        "id": "i1222my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP4《鴨川與祇園》",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1223my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜奏響京都 EP4《鴨川與祇園》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1224my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜奏響京都 EP4《鴨川與祇園》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1225my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜奏響京都 EP4《鴨川與祇園》",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1226my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜奏響京都 EP4《鴨川與祇園》",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1005my09dij1": [
+      {
+        "id": "i1227my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP5《大師班是什麼》",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1228my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜奏響京都 EP5《大師班是什麼》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1229my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜奏響京都 EP5《大師班是什麼》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1230my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜奏響京都 EP5《大師班是什麼》",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1231my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜奏響京都 EP5《大師班是什麼》",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1006my09dij1": [
+      {
+        "id": "i1232my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP6《入選前瞻》",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1233my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜奏響京都 EP6《入選前瞻》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1234my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜奏響京都 EP6《入選前瞻》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1235my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜奏響京都 EP6《入選前瞻》",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1236my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜奏響京都 EP6《入選前瞻》",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1007my09dij1": [
+      {
+        "id": "i1237my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP7《世界各地的樂團》",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1238my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜奏響京都 EP7《世界各地的樂團》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1239my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜奏響京都 EP7《世界各地的樂團》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1240my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜奏響京都 EP7《世界各地的樂團》",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1241my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜奏響京都 EP7《世界各地的樂團》",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1008my09dij1": [
+      {
+        "id": "i1242my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP8《評審席的標準》",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1243my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜奏響京都 EP8《評審席的標準》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1244my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜奏響京都 EP8《評審席的標準》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1245my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜奏響京都 EP8《評審席的標準》",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1246my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜奏響京都 EP8《評審席的標準》",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1009my09dij1": [
+      {
+        "id": "i1247my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP9《大師的一堂課》",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1248my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜奏響京都 EP9《大師的一堂課》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1249my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜奏響京都 EP9《大師的一堂課》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1250my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜奏響京都 EP9《大師的一堂課》",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1251my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜奏響京都 EP9《大師的一堂課》",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1010my09dij1": [
+      {
+        "id": "i1252my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP10《選曲的藝術》",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1253my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜奏響京都 EP10《選曲的藝術》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1254my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜奏響京都 EP10《選曲的藝術》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1255my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜奏響京都 EP10《選曲的藝術》",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1256my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜奏響京都 EP10《選曲的藝術》",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1011my09dij1": [
+      {
+        "id": "i1257my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP11《排練場裡的汗水》",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1258my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜奏響京都 EP11《排練場裡的汗水》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1259my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜奏響京都 EP11《排練場裡的汗水》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1260my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜奏響京都 EP11《排練場裡的汗水》",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1261my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜奏響京都 EP11《排練場裡的汗水》",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1012my09dij1": [
+      {
+        "id": "i1262my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP12《家長的實務課》",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1263my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜奏響京都 EP12《家長的實務課》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1264my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜奏響京都 EP12《家長的實務課》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1265my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜奏響京都 EP12《家長的實務課》",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1266my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜奏響京都 EP12《家長的實務課》",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1013my09dij1": [
+      {
+        "id": "i1267my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP13《京都景點深度走》",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1268my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜奏響京都 EP13《京都景點深度走》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1269my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜奏響京都 EP13《京都景點深度走》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1270my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜奏響京都 EP13《京都景點深度走》",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1271my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜奏響京都 EP13《京都景點深度走》",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1014my09dij1": [
+      {
+        "id": "i1272my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP14《款待的人們：接待篇》",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1273my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜奏響京都 EP14《款待的人們：接待篇》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1274my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜奏響京都 EP14《款待的人們：接待篇》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1275my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜奏響京都 EP14《款待的人們：接待篇》",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1276my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜奏響京都 EP14《款待的人們：接待篇》",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1015my09dij1": [
+      {
+        "id": "i1277my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP15《一份禮物的誕生》",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1278my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜奏響京都 EP15《一份禮物的誕生》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1279my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜奏響京都 EP15《一份禮物的誕生》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1280my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜奏響京都 EP15《一份禮物的誕生》",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1281my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜奏響京都 EP15《一份禮物的誕生》",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1016my09dij1": [
+      {
+        "id": "i1282my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP16《報名截止直播》",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1283my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜奏響京都 EP16《報名截止直播》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1284my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜奏響京都 EP16《報名截止直播》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1285my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜奏響京都 EP16《報名截止直播》",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1286my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜奏響京都 EP16《報名截止直播》",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1017my09dij1": [
+      {
+        "id": "i1287my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP17《入選公布特輯》",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1288my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜奏響京都 EP17《入選公布特輯》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1289my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜奏響京都 EP17《入選公布特輯》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1290my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜奏響京都 EP17《入選公布特輯》",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1291my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜奏響京都 EP17《入選公布特輯》",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1018my09dij1": [
+      {
+        "id": "i1292my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP18《入選團隊面對面》",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1293my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜奏響京都 EP18《入選團隊面對面》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1294my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜奏響京都 EP18《入選團隊面對面》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1295my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜奏響京都 EP18《入選團隊面對面》",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1296my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜奏響京都 EP18《入選團隊面對面》",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1019my09dij1": [
+      {
+        "id": "i1297my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP19《出發前行前指南》",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1298my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜奏響京都 EP19《出發前行前指南》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1299my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜奏響京都 EP19《出發前行前指南》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1300my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜奏響京都 EP19《出發前行前指南》",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1301my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜奏響京都 EP19《出發前行前指南》",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1020my09dij1": [
+      {
+        "id": "i1302my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP20《電子證與報到流程》",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1303my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜奏響京都 EP20《電子證與報到流程》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1304my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜奏響京都 EP20《電子證與報到流程》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1305my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜奏響京都 EP20《電子證與報到流程》",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1306my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜奏響京都 EP20《電子證與報到流程》",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1021my09dij1": [
+      {
+        "id": "i1307my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP21《京都天氣、行李與樂器》",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1308my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜奏響京都 EP21《京都天氣、行李與樂器》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1309my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜奏響京都 EP21《京都天氣、行李與樂器》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1310my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜奏響京都 EP21《京都天氣、行李與樂器》",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1311my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜奏響京都 EP21《京都天氣、行李與樂器》",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1022my09dij1": [
+      {
+        "id": "i1312my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP22《倒數三十天，京都見》",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1313my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜奏響京都 EP22《倒數三十天，京都見》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1314my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜奏響京都 EP22《倒數三十天，京都見》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1315my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜奏響京都 EP22《倒數三十天，京都見》",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1316my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜奏響京都 EP22《倒數三十天，京都見》",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1023my09dij1": [
+      {
+        "id": "i1317my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP23《抵達與報到》",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1318my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜奏響京都 EP23《抵達與報到》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1319my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜奏響京都 EP23《抵達與報到》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1320my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜奏響京都 EP23《抵達與報到》",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1321my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜奏響京都 EP23《抵達與報到》",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1024my09dij1": [
+      {
+        "id": "i1322my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP24《開幕之夜》",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1323my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜奏響京都 EP24《開幕之夜》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1324my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜奏響京都 EP24《開幕之夜》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1325my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜奏響京都 EP24《開幕之夜》",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1326my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜奏響京都 EP24《開幕之夜》",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1025my09dij1": [
+      {
+        "id": "i1327my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP25《比賽日與大師班》",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1328my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜奏響京都 EP25《比賽日與大師班》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1329my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜奏響京都 EP25《比賽日與大師班》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1330my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜奏響京都 EP25《比賽日與大師班》",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1331my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜奏響京都 EP25《比賽日與大師班》",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1026my09dij1": [
+      {
+        "id": "i1332my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP26《大合奏與頒獎》",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1333my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜奏響京都 EP26《大合奏與頒獎》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1334my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜奏響京都 EP26《大合奏與頒獎》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1335my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜奏響京都 EP26《大合奏與頒獎》",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1336my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜奏響京都 EP26《大合奏與頒獎》",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ],
+    "i1027my09dij1": [
+      {
+        "id": "i1337my0ahytt",
+        "code": "K001",
+        "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP27《閉幕回顧，明年見》",
+        "dur": 6,
+        "dialogue": "最初の音から、世界の舞台へ。",
+        "cap": "最初の音から、世界の舞台へ。",
+        "closeup": "特寫：眼睛／樂器",
+        "note": "特寫：眼睛／樂器",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "最初の音から、世界の舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1338my0ahytt",
+        "code": "K002",
+        "name": "故事展開｜奏響京都 EP27《閉幕回顧，明年見》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：手部演奏",
+        "note": "特寫：手部演奏",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1339my0ahytt",
+        "code": "K003",
+        "name": "情感高潮｜奏響京都 EP27《閉幕回顧，明年見》",
+        "dur": 12,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "特寫：臉部情緒停留2秒",
+        "note": "特寫：臉部情緒停留2秒",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1340my0ahytt",
+        "code": "K004",
+        "name": "京都舞台｜奏響京都 EP27《閉幕回顧，明年見》",
+        "dur": 10,
+        "dialogue": "",
+        "cap": "",
+        "closeup": "ROHM Theatre Kyoto 真實場域",
+        "note": "ROHM Theatre Kyoto 真實場域",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1341my0ahytt",
+        "code": "K005",
+        "name": "結尾 Logo｜奏響京都 EP27《閉幕回顧，明年見》",
+        "dur": 8,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "金色Logo，音樂延續淡出",
+        "note": "金色Logo，音樂延續淡出",
+        "cam": "緩慢推近，電影感構圖",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
     ]
   },
-  "currentProjectId": "i1024mxzyibh4"
+  "currentProjectId": "i1024mxzyibh4",
+  "savedViews": []
 }
