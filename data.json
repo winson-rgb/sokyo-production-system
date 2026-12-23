@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-23T15:31:11.175Z",
+  "updatedAt": "2026-12-23T15:52:51.751Z",
   "items": [
     {
       "id": "i1001mxzyibh4",
@@ -629,7 +629,7 @@
         "cover": 1
       },
       "date": "",
-      "note": "STEP1日文版待確認（待審核，勿發布）",
+      "note": "已核准（2026-12-23 Balenter 確認四支均已審核核准）：日文旁白五語字幕＋台灣版＋無字幕母版＋封面齊全，已交Hermes排程發布（勿直接發布IG）",
       "driveUrl": "https://drive.google.com/drive/folders/1tLzJnAnonUSyRua6GYUPOcokKL9TxwsJ",
       "previewUrl": "https://drive.google.com/file/d/1QW1278WMQiOdBq_7AxATAiB96xD7HOsk/preview",
       "createdAt": "2026-12-23T15:52:00+08:00",
@@ -645,14 +645,15 @@
       },
       "updated": "2026-12-23",
       "durationSec": 71.2,
-      "pendingReviewReconciledV1": 1
+      "pendingReviewReconciledV1": 1,
+      "sourceFilmsApproved20261223V1": 1
     },
     {
       "id": "i1021mxzyibh4",
       "title": "京都，一座會唱歌的城市",
       "type": "新原片",
       "axis": "京都",
-      "status": "待審核",
+      "status": "已核准",
       "versions": {
         "ja": 1,
         "zh": 1,
@@ -664,7 +665,7 @@
         "cover": 1
       },
       "date": "",
-      "note": "STEP1日文版待確認（待審核，勿發布）",
+      "note": "已核准（2026-12-23 Balenter 確認四支均已審核核准）：日文旁白五語字幕＋台灣版＋無字幕母版＋封面齊全，已交Hermes排程發布（勿直接發布IG）",
       "driveUrl": "https://drive.google.com/drive/folders/1FeVWoXgdrazldh1mOY4xrY1zKUjGeJDM",
       "previewUrl": "https://drive.google.com/file/d/1lkWkYj7v_HvQeplwSzzY8LCR2sI8kG0p/preview",
       "createdAt": "2026-12-23T15:53:00+08:00",
@@ -680,14 +681,15 @@
       },
       "updated": "2026-12-23",
       "durationSec": 70.6,
-      "pendingReviewReconciledV1": 1
+      "pendingReviewReconciledV1": 1,
+      "sourceFilmsApproved20261223V1": 1
     },
     {
       "id": "i1022mxzyibh4",
       "title": "媽媽的行李箱",
       "type": "新原片",
       "axis": "守護者",
-      "status": "待審核",
+      "status": "已核准",
       "versions": {
         "ja": 1,
         "zh": 1,
@@ -699,7 +701,7 @@
         "cover": 1
       },
       "date": "",
-      "note": "STEP1日文版待確認（待審核，勿發布）",
+      "note": "已核准（2026-12-23 Balenter 確認四支均已審核核准）：日文旁白五語字幕＋台灣版＋無字幕母版＋封面齊全，已交Hermes排程發布（勿直接發布IG）",
       "driveUrl": "https://drive.google.com/drive/folders/16iM2ffea6NKA8XONSXUoKofoorKVya0C",
       "previewUrl": "https://drive.google.com/file/d/1AT4DAMwW_QYnb6Vp_WRGFKMv09GWQxS-/preview",
       "createdAt": "2026-12-23T15:54:00+08:00",
@@ -715,14 +717,15 @@
       },
       "updated": "2026-12-23",
       "durationSec": 71.2,
-      "pendingReviewReconciledV1": 1
+      "pendingReviewReconciledV1": 1,
+      "sourceFilmsApproved20261223V1": 1
     },
     {
       "id": "i1023mxzyibh4",
       "title": "指揮棒落下之前",
       "type": "新原片",
       "axis": "引路人",
-      "status": "待審核",
+      "status": "已核准",
       "versions": {
         "ja": 1,
         "zh": 1,
@@ -734,7 +737,7 @@
         "cover": 1
       },
       "date": "",
-      "note": "STEP1日文版待確認（待審核，勿發布）",
+      "note": "已核准（2026-12-23 Balenter 確認四支均已審核核准）：日文旁白五語字幕＋台灣版＋無字幕母版＋封面齊全，已交Hermes排程發布（勿直接發布IG）",
       "driveUrl": "https://drive.google.com/drive/folders/1dogJfiw_6nNvRu-yMQmB5Cm8KLujDvb4",
       "previewUrl": "https://drive.google.com/file/d/1jtSwwPlnKLuqzuuMmj0lazqz0zJgj_6z/preview",
       "createdAt": "2026-12-23T15:55:00+08:00",
@@ -750,7 +753,8 @@
       },
       "updated": "2026-12-23",
       "durationSec": 71.2,
-      "pendingReviewReconciledV1": 1
+      "pendingReviewReconciledV1": 1,
+      "sourceFilmsApproved20261223V1": 1
     },
     {
       "id": "i1024mxzyibh4",
@@ -1144,28 +1148,30 @@
       "title": "京都的款待 EP2 巷弄裡的新天地",
       "type": "主持人節目",
       "axis": "京都的款待",
-      "status": "劇本中",
+      "status": "已核准",
       "versions": {
-        "ja": 0,
+        "ja": 1,
         "zh": 0,
         "en": 0,
         "ko": 0,
         "th": 0,
         "tw": 0,
-        "clean": 0,
-        "cover": 0
+        "clean": 1,
+        "cover": 1
       },
       "date": "",
-      "note": "祇園/先斗町/石塀小路｜規劃片長75-95秒",
+      "note": "STEP1日文旁白+日文字幕+無字幕母版+封面完成，85.5秒，待Balenter審核；核准後STEP2五語字幕、STEP3台灣版",
       "createdAt": "2026-12-23T21:47:00+08:00",
       "updated": "2026-12-23",
-      "durationPlanned": {
-        "min": 75,
-        "max": 95,
-        "label": "01:15–01:35"
+      "driveUrl": "https://drive.google.com/drive/folders/138r42XL3xMWzUpamAATiT2JHgwXkLQ69",
+      "previewUrl": "https://drive.google.com/file/d/1GjwhgII4zdZV0P2qUUgbKuu4Icv3Tklr/preview",
+      "kyotoEp2Step1V1": 1,
+      "versionsUrl": {
+        "ja": "https://drive.google.com/file/d/1GjwhgII4zdZV0P2qUUgbKuu4Icv3Tklr/preview",
+        "clean": "https://drive.google.com/file/d/12St1i_4OkVkhAWTakW-fHg2QGFVvy37S/preview",
+        "cover": "https://drive.google.com/file/d/1U5e8yIcgUzh8kpU_BY7A--lBYY4tlMgh/preview"
       },
-      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
-      "previewUrl": ""
+      "durationSec": 85.5
     },
     {
       "id": "i1003my08wdmq",
@@ -1452,7 +1458,7 @@
       "title": "奏響京都 EP1《什麼是奏響音樂祭》",
       "type": "主持人節目",
       "axis": "奏響京都",
-      "status": "劇本中",
+      "status": "劇本待確認",
       "versions": {
         "ja": 0,
         "zh": 0,
@@ -1464,7 +1470,7 @@
         "cover": 0
       },
       "date": "",
-      "note": "第一季 建立與招募｜節目首播：音樂祭介紹＋ROHM場館開箱＋報名現況｜預計2027/01｜規劃片長8-12分鐘｜每集拆3-5支Reels",
+      "note": "第一季 建立與招募｜完整劇本10分鐘（8-12分鐘）已完成待確認：逐段時間/畫面/主持詞JA+台灣版/專家訪談/數據圖表（數字待官方）/情感特寫/Reels拆分｜劇本確認與主持人定裝前不製作影片｜預計2027/01",
       "createdAt": "2026-12-23T22:57:00+08:00",
       "updated": "2026-12-23",
       "durationPlanned": {
@@ -1472,8 +1478,9 @@
         "max": 720,
         "label": "08:00–12:00"
       },
-      "driveUrl": "https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1",
-      "previewUrl": ""
+      "driveUrl": "https://docs.google.com/document/d/1xIrvrK1daHM0Wdjtagkpfur-CJ6YcGJJ/edit?usp=drivesdk",
+      "previewUrl": "",
+      "ep1ScriptPendingV1": 1
     },
     {
       "id": "i1002my09dij1",
@@ -4721,7 +4728,7 @@
     ],
     "i1025mxzyibh4": [
       {
-        "id": "i1099my0ahytt",
+        "id": "i1099my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜軸線一 夢想者（5部）",
         "dur": 6,
@@ -4743,7 +4750,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1100my0ahytt",
+        "id": "i1100my0ba9j8",
         "code": "K002",
         "name": "故事展開｜軸線一 夢想者（5部）",
         "dur": 12,
@@ -4765,7 +4772,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1101my0ahytt",
+        "id": "i1101my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜軸線一 夢想者（5部）",
         "dur": 12,
@@ -4787,7 +4794,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1102my0ahytt",
+        "id": "i1102my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜軸線一 夢想者（5部）",
         "dur": 10,
@@ -4809,7 +4816,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1103my0ahytt",
+        "id": "i1103my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜軸線一 夢想者（5部）",
         "dur": 8,
@@ -4833,7 +4840,7 @@
     ],
     "i1026mxzyibh4": [
       {
-        "id": "i1104my0ahytt",
+        "id": "i1104my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜軸線二 引路人（4部）",
         "dur": 6,
@@ -4855,7 +4862,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1105my0ahytt",
+        "id": "i1105my0ba9j8",
         "code": "K002",
         "name": "故事展開｜軸線二 引路人（4部）",
         "dur": 12,
@@ -4877,7 +4884,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1106my0ahytt",
+        "id": "i1106my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜軸線二 引路人（4部）",
         "dur": 12,
@@ -4899,7 +4906,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1107my0ahytt",
+        "id": "i1107my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜軸線二 引路人（4部）",
         "dur": 10,
@@ -4921,7 +4928,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1108my0ahytt",
+        "id": "i1108my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜軸線二 引路人（4部）",
         "dur": 8,
@@ -4945,7 +4952,7 @@
     ],
     "i1027mxzyibh4": [
       {
-        "id": "i1109my0ahytt",
+        "id": "i1109my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜軸線三 守護者（4部）",
         "dur": 6,
@@ -4967,7 +4974,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1110my0ahytt",
+        "id": "i1110my0ba9j8",
         "code": "K002",
         "name": "故事展開｜軸線三 守護者（4部）",
         "dur": 12,
@@ -4989,7 +4996,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1111my0ahytt",
+        "id": "i1111my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜軸線三 守護者（4部）",
         "dur": 12,
@@ -5011,7 +5018,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1112my0ahytt",
+        "id": "i1112my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜軸線三 守護者（4部）",
         "dur": 10,
@@ -5033,7 +5040,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1113my0ahytt",
+        "id": "i1113my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜軸線三 守護者（4部）",
         "dur": 8,
@@ -5057,7 +5064,7 @@
     ],
     "i1028mxzyibh4": [
       {
-        "id": "i1114my0ahytt",
+        "id": "i1114my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜軸線四 京都（5部）",
         "dur": 6,
@@ -5079,7 +5086,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1115my0ahytt",
+        "id": "i1115my0ba9j8",
         "code": "K002",
         "name": "故事展開｜軸線四 京都（5部）",
         "dur": 12,
@@ -5101,7 +5108,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1116my0ahytt",
+        "id": "i1116my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜軸線四 京都（5部）",
         "dur": 12,
@@ -5123,7 +5130,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1117my0ahytt",
+        "id": "i1117my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜軸線四 京都（5部）",
         "dur": 10,
@@ -5145,7 +5152,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1118my0ahytt",
+        "id": "i1118my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜軸線四 京都（5部）",
         "dur": 8,
@@ -5169,7 +5176,7 @@
     ],
     "i1029mxzyibh4": [
       {
-        "id": "i1119my0ahytt",
+        "id": "i1119my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜軸線五 相遇（4部）",
         "dur": 6,
@@ -5191,7 +5198,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1120my0ahytt",
+        "id": "i1120my0ba9j8",
         "code": "K002",
         "name": "故事展開｜軸線五 相遇（4部）",
         "dur": 12,
@@ -5213,7 +5220,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1121my0ahytt",
+        "id": "i1121my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜軸線五 相遇（4部）",
         "dur": 12,
@@ -5235,7 +5242,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1122my0ahytt",
+        "id": "i1122my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜軸線五 相遇（4部）",
         "dur": 10,
@@ -5257,7 +5264,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1123my0ahytt",
+        "id": "i1123my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜軸線五 相遇（4部）",
         "dur": 8,
@@ -5281,7 +5288,7 @@
     ],
     "i1030mxzyibh4": [
       {
-        "id": "i1124my0ahytt",
+        "id": "i1124my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜軸線六 倒數與現場（7部）",
         "dur": 6,
@@ -5303,7 +5310,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1125my0ahytt",
+        "id": "i1125my0ba9j8",
         "code": "K002",
         "name": "故事展開｜軸線六 倒數與現場（7部）",
         "dur": 12,
@@ -5325,7 +5332,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1126my0ahytt",
+        "id": "i1126my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜軸線六 倒數與現場（7部）",
         "dur": 12,
@@ -5347,7 +5354,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1127my0ahytt",
+        "id": "i1127my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜軸線六 倒數與現場（7部）",
         "dur": 10,
@@ -5369,7 +5376,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1128my0ahytt",
+        "id": "i1128my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜軸線六 倒數與現場（7部）",
         "dur": 8,
@@ -5393,7 +5400,7 @@
     ],
     "i1031mxzyibh4": [
       {
-        "id": "i1129my0ahytt",
+        "id": "i1129my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜軸線七 重聚與傳承（11部）",
         "dur": 6,
@@ -5415,7 +5422,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1130my0ahytt",
+        "id": "i1130my0ba9j8",
         "code": "K002",
         "name": "故事展開｜軸線七 重聚與傳承（11部）",
         "dur": 12,
@@ -5437,7 +5444,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1131my0ahytt",
+        "id": "i1131my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜軸線七 重聚與傳承（11部）",
         "dur": 12,
@@ -5459,7 +5466,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1132my0ahytt",
+        "id": "i1132my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜軸線七 重聚與傳承（11部）",
         "dur": 10,
@@ -5481,7 +5488,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1133my0ahytt",
+        "id": "i1133my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜軸線七 重聚與傳承（11部）",
         "dur": 8,
@@ -5799,7 +5806,7 @@
     ],
     "i1001my08wdmq": [
       {
-        "id": "i1147my0ahytt",
+        "id": "i1147my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜京都的款待 EP1 穿越京都，抵達舞台",
         "dur": 6,
@@ -5821,7 +5828,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1148my0ahytt",
+        "id": "i1148my0ba9j8",
         "code": "K002",
         "name": "故事展開｜京都的款待 EP1 穿越京都，抵達舞台",
         "dur": 12,
@@ -5843,7 +5850,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1149my0ahytt",
+        "id": "i1149my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜京都的款待 EP1 穿越京都，抵達舞台",
         "dur": 12,
@@ -5865,7 +5872,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1150my0ahytt",
+        "id": "i1150my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜京都的款待 EP1 穿越京都，抵達舞台",
         "dur": 10,
@@ -5887,7 +5894,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1151my0ahytt",
+        "id": "i1151my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜京都的款待 EP1 穿越京都，抵達舞台",
         "dur": 8,
@@ -5911,7 +5918,7 @@
     ],
     "i1002my08wdmq": [
       {
-        "id": "i1152my0ahytt",
+        "id": "i1152my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜京都的款待 EP2 巷弄裡的新天地",
         "dur": 6,
@@ -5933,7 +5940,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1153my0ahytt",
+        "id": "i1153my0ba9j8",
         "code": "K002",
         "name": "故事展開｜京都的款待 EP2 巷弄裡的新天地",
         "dur": 12,
@@ -5955,7 +5962,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1154my0ahytt",
+        "id": "i1154my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜京都的款待 EP2 巷弄裡的新天地",
         "dur": 12,
@@ -5977,7 +5984,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1155my0ahytt",
+        "id": "i1155my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜京都的款待 EP2 巷弄裡的新天地",
         "dur": 10,
@@ -5999,7 +6006,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1156my0ahytt",
+        "id": "i1156my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜京都的款待 EP2 巷弄裡的新天地",
         "dur": 8,
@@ -6023,7 +6030,7 @@
     ],
     "i1003my08wdmq": [
       {
-        "id": "i1157my0ahytt",
+        "id": "i1157my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜京都的款待 EP3 京都的餐桌",
         "dur": 6,
@@ -6045,7 +6052,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1158my0ahytt",
+        "id": "i1158my0ba9j8",
         "code": "K002",
         "name": "故事展開｜京都的款待 EP3 京都的餐桌",
         "dur": 12,
@@ -6067,7 +6074,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1159my0ahytt",
+        "id": "i1159my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜京都的款待 EP3 京都的餐桌",
         "dur": 12,
@@ -6089,7 +6096,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1160my0ahytt",
+        "id": "i1160my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜京都的款待 EP3 京都的餐桌",
         "dur": 10,
@@ -6111,7 +6118,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1161my0ahytt",
+        "id": "i1161my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜京都的款待 EP3 京都的餐桌",
         "dur": 8,
@@ -6135,7 +6142,7 @@
     ],
     "i1004my08wdmq": [
       {
-        "id": "i1162my0ahytt",
+        "id": "i1162my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜京都的款待 EP4 神社與寺院的禮儀",
         "dur": 6,
@@ -6157,7 +6164,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1163my0ahytt",
+        "id": "i1163my0ba9j8",
         "code": "K002",
         "name": "故事展開｜京都的款待 EP4 神社與寺院的禮儀",
         "dur": 12,
@@ -6179,7 +6186,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1164my0ahytt",
+        "id": "i1164my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜京都的款待 EP4 神社與寺院的禮儀",
         "dur": 12,
@@ -6201,7 +6208,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1165my0ahytt",
+        "id": "i1165my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜京都的款待 EP4 神社與寺院的禮儀",
         "dur": 10,
@@ -6223,7 +6230,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1166my0ahytt",
+        "id": "i1166my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜京都的款待 EP4 神社與寺院的禮儀",
         "dur": 8,
@@ -6247,7 +6254,7 @@
     ],
     "i1005my08wdmq": [
       {
-        "id": "i1167my0ahytt",
+        "id": "i1167my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜京都的款待 EP5 岡崎，舞台的鄰里",
         "dur": 6,
@@ -6269,7 +6276,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1168my0ahytt",
+        "id": "i1168my0ba9j8",
         "code": "K002",
         "name": "故事展開｜京都的款待 EP5 岡崎，舞台的鄰里",
         "dur": 12,
@@ -6291,7 +6298,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1169my0ahytt",
+        "id": "i1169my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜京都的款待 EP5 岡崎，舞台的鄰里",
         "dur": 12,
@@ -6313,7 +6320,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1170my0ahytt",
+        "id": "i1170my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜京都的款待 EP5 岡崎，舞台的鄰里",
         "dur": 10,
@@ -6335,7 +6342,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1171my0ahytt",
+        "id": "i1171my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜京都的款待 EP5 岡崎，舞台的鄰里",
         "dur": 8,
@@ -6359,7 +6366,7 @@
     ],
     "i1006my08wdmq": [
       {
-        "id": "i1172my0ahytt",
+        "id": "i1172my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜京都的款待 EP6 京都四季",
         "dur": 6,
@@ -6381,7 +6388,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1173my0ahytt",
+        "id": "i1173my0ba9j8",
         "code": "K002",
         "name": "故事展開｜京都的款待 EP6 京都四季",
         "dur": 12,
@@ -6403,7 +6410,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1174my0ahytt",
+        "id": "i1174my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜京都的款待 EP6 京都四季",
         "dur": 12,
@@ -6425,7 +6432,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1175my0ahytt",
+        "id": "i1175my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜京都的款待 EP6 京都四季",
         "dur": 10,
@@ -6447,7 +6454,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1176my0ahytt",
+        "id": "i1176my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜京都的款待 EP6 京都四季",
         "dur": 8,
@@ -6471,7 +6478,7 @@
     ],
     "i1007my08wdmq": [
       {
-        "id": "i1177my0ahytt",
+        "id": "i1177my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜京都的款待 EP7 職人的手",
         "dur": 6,
@@ -6493,7 +6500,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1178my0ahytt",
+        "id": "i1178my0ba9j8",
         "code": "K002",
         "name": "故事展開｜京都的款待 EP7 職人的手",
         "dur": 12,
@@ -6515,7 +6522,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1179my0ahytt",
+        "id": "i1179my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜京都的款待 EP7 職人的手",
         "dur": 12,
@@ -6537,7 +6544,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1180my0ahytt",
+        "id": "i1180my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜京都的款待 EP7 職人的手",
         "dur": 10,
@@ -6559,7 +6566,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1181my0ahytt",
+        "id": "i1181my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜京都的款待 EP7 職人的手",
         "dur": 8,
@@ -6583,7 +6590,7 @@
     ],
     "i1008my08wdmq": [
       {
-        "id": "i1182my0ahytt",
+        "id": "i1182my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜京都的款待 EP8 家長的京都",
         "dur": 6,
@@ -6605,7 +6612,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1183my0ahytt",
+        "id": "i1183my0ba9j8",
         "code": "K002",
         "name": "故事展開｜京都的款待 EP8 家長的京都",
         "dur": 12,
@@ -6627,7 +6634,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1184my0ahytt",
+        "id": "i1184my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜京都的款待 EP8 家長的京都",
         "dur": 12,
@@ -6649,7 +6656,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1185my0ahytt",
+        "id": "i1185my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜京都的款待 EP8 家長的京都",
         "dur": 10,
@@ -6671,7 +6678,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1186my0ahytt",
+        "id": "i1186my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜京都的款待 EP8 家長的京都",
         "dur": 8,
@@ -6695,7 +6702,7 @@
     ],
     "i1009my08wdmq": [
       {
-        "id": "i1187my0ahytt",
+        "id": "i1187my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜京都的款待 EP9 學生的一天",
         "dur": 6,
@@ -6717,7 +6724,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1188my0ahytt",
+        "id": "i1188my0ba9j8",
         "code": "K002",
         "name": "故事展開｜京都的款待 EP9 學生的一天",
         "dur": 12,
@@ -6739,7 +6746,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1189my0ahytt",
+        "id": "i1189my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜京都的款待 EP9 學生的一天",
         "dur": 12,
@@ -6761,7 +6768,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1190my0ahytt",
+        "id": "i1190my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜京都的款待 EP9 學生的一天",
         "dur": 10,
@@ -6783,7 +6790,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1191my0ahytt",
+        "id": "i1191my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜京都的款待 EP9 學生的一天",
         "dur": 8,
@@ -6807,7 +6814,7 @@
     ],
     "i1010my08wdmq": [
       {
-        "id": "i1192my0ahytt",
+        "id": "i1192my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜京都的款待 EP10 抵達京都實用指南",
         "dur": 6,
@@ -6829,7 +6836,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1193my0ahytt",
+        "id": "i1193my0ba9j8",
         "code": "K002",
         "name": "故事展開｜京都的款待 EP10 抵達京都實用指南",
         "dur": 12,
@@ -6851,7 +6858,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1194my0ahytt",
+        "id": "i1194my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜京都的款待 EP10 抵達京都實用指南",
         "dur": 12,
@@ -6873,7 +6880,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1195my0ahytt",
+        "id": "i1195my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜京都的款待 EP10 抵達京都實用指南",
         "dur": 10,
@@ -6895,7 +6902,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1196my0ahytt",
+        "id": "i1196my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜京都的款待 EP10 抵達京都實用指南",
         "dur": 8,
@@ -6919,7 +6926,7 @@
     ],
     "i1011my08wdmq": [
       {
-        "id": "i1197my0ahytt",
+        "id": "i1197my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜京都的款待 EP11 出發前，京都見",
         "dur": 6,
@@ -6941,7 +6948,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1198my0ahytt",
+        "id": "i1198my0ba9j8",
         "code": "K002",
         "name": "故事展開｜京都的款待 EP11 出發前，京都見",
         "dur": 12,
@@ -6963,7 +6970,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1199my0ahytt",
+        "id": "i1199my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜京都的款待 EP11 出發前，京都見",
         "dur": 12,
@@ -6985,7 +6992,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1200my0ahytt",
+        "id": "i1200my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜京都的款待 EP11 出發前，京都見",
         "dur": 10,
@@ -7007,7 +7014,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1201my0ahytt",
+        "id": "i1201my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜京都的款待 EP11 出發前，京都見",
         "dur": 8,
@@ -7031,7 +7038,7 @@
     ],
     "i1012my08wdmq": [
       {
-        "id": "i1202my0ahytt",
+        "id": "i1202my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜京都的款待 EP12 京都，我們來了",
         "dur": 6,
@@ -7053,7 +7060,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1203my0ahytt",
+        "id": "i1203my0ba9j8",
         "code": "K002",
         "name": "故事展開｜京都的款待 EP12 京都，我們來了",
         "dur": 12,
@@ -7075,7 +7082,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1204my0ahytt",
+        "id": "i1204my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜京都的款待 EP12 京都，我們來了",
         "dur": 12,
@@ -7097,7 +7104,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1205my0ahytt",
+        "id": "i1205my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜京都的款待 EP12 京都，我們來了",
         "dur": 10,
@@ -7119,7 +7126,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1206my0ahytt",
+        "id": "i1206my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜京都的款待 EP12 京都，我們來了",
         "dur": 8,
@@ -7143,7 +7150,7 @@
     ],
     "i1001my09dij1": [
       {
-        "id": "i1207my0ahytt",
+        "id": "i1207my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP1《什麼是奏響音樂祭》",
         "dur": 6,
@@ -7165,7 +7172,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1208my0ahytt",
+        "id": "i1208my0ba9j8",
         "code": "K002",
         "name": "故事展開｜奏響京都 EP1《什麼是奏響音樂祭》",
         "dur": 12,
@@ -7187,7 +7194,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1209my0ahytt",
+        "id": "i1209my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜奏響京都 EP1《什麼是奏響音樂祭》",
         "dur": 12,
@@ -7209,7 +7216,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1210my0ahytt",
+        "id": "i1210my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜奏響京都 EP1《什麼是奏響音樂祭》",
         "dur": 10,
@@ -7231,7 +7238,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1211my0ahytt",
+        "id": "i1211my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜奏響京都 EP1《什麼是奏響音樂祭》",
         "dur": 8,
@@ -7255,7 +7262,7 @@
     ],
     "i1002my09dij1": [
       {
-        "id": "i1212my0ahytt",
+        "id": "i1212my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP2《平安神宮與岡崎》",
         "dur": 6,
@@ -7277,7 +7284,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1213my0ahytt",
+        "id": "i1213my0ba9j8",
         "code": "K002",
         "name": "故事展開｜奏響京都 EP2《平安神宮與岡崎》",
         "dur": 12,
@@ -7299,7 +7306,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1214my0ahytt",
+        "id": "i1214my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜奏響京都 EP2《平安神宮與岡崎》",
         "dur": 12,
@@ -7321,7 +7328,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1215my0ahytt",
+        "id": "i1215my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜奏響京都 EP2《平安神宮與岡崎》",
         "dur": 10,
@@ -7343,7 +7350,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1216my0ahytt",
+        "id": "i1216my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜奏響京都 EP2《平安神宮與岡崎》",
         "dur": 8,
@@ -7367,7 +7374,7 @@
     ],
     "i1003my09dij1": [
       {
-        "id": "i1217my0ahytt",
+        "id": "i1217my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP3《第一批報名團隊》",
         "dur": 6,
@@ -7389,7 +7396,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1218my0ahytt",
+        "id": "i1218my0ba9j8",
         "code": "K002",
         "name": "故事展開｜奏響京都 EP3《第一批報名團隊》",
         "dur": 12,
@@ -7411,7 +7418,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1219my0ahytt",
+        "id": "i1219my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜奏響京都 EP3《第一批報名團隊》",
         "dur": 12,
@@ -7433,7 +7440,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1220my0ahytt",
+        "id": "i1220my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜奏響京都 EP3《第一批報名團隊》",
         "dur": 10,
@@ -7455,7 +7462,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1221my0ahytt",
+        "id": "i1221my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜奏響京都 EP3《第一批報名團隊》",
         "dur": 8,
@@ -7479,7 +7486,7 @@
     ],
     "i1004my09dij1": [
       {
-        "id": "i1222my0ahytt",
+        "id": "i1222my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP4《鴨川與祇園》",
         "dur": 6,
@@ -7501,7 +7508,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1223my0ahytt",
+        "id": "i1223my0ba9j8",
         "code": "K002",
         "name": "故事展開｜奏響京都 EP4《鴨川與祇園》",
         "dur": 12,
@@ -7523,7 +7530,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1224my0ahytt",
+        "id": "i1224my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜奏響京都 EP4《鴨川與祇園》",
         "dur": 12,
@@ -7545,7 +7552,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1225my0ahytt",
+        "id": "i1225my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜奏響京都 EP4《鴨川與祇園》",
         "dur": 10,
@@ -7567,7 +7574,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1226my0ahytt",
+        "id": "i1226my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜奏響京都 EP4《鴨川與祇園》",
         "dur": 8,
@@ -7591,7 +7598,7 @@
     ],
     "i1005my09dij1": [
       {
-        "id": "i1227my0ahytt",
+        "id": "i1227my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP5《大師班是什麼》",
         "dur": 6,
@@ -7613,7 +7620,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1228my0ahytt",
+        "id": "i1228my0ba9j8",
         "code": "K002",
         "name": "故事展開｜奏響京都 EP5《大師班是什麼》",
         "dur": 12,
@@ -7635,7 +7642,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1229my0ahytt",
+        "id": "i1229my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜奏響京都 EP5《大師班是什麼》",
         "dur": 12,
@@ -7657,7 +7664,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1230my0ahytt",
+        "id": "i1230my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜奏響京都 EP5《大師班是什麼》",
         "dur": 10,
@@ -7679,7 +7686,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1231my0ahytt",
+        "id": "i1231my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜奏響京都 EP5《大師班是什麼》",
         "dur": 8,
@@ -7703,7 +7710,7 @@
     ],
     "i1006my09dij1": [
       {
-        "id": "i1232my0ahytt",
+        "id": "i1232my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP6《入選前瞻》",
         "dur": 6,
@@ -7725,7 +7732,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1233my0ahytt",
+        "id": "i1233my0ba9j8",
         "code": "K002",
         "name": "故事展開｜奏響京都 EP6《入選前瞻》",
         "dur": 12,
@@ -7747,7 +7754,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1234my0ahytt",
+        "id": "i1234my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜奏響京都 EP6《入選前瞻》",
         "dur": 12,
@@ -7769,7 +7776,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1235my0ahytt",
+        "id": "i1235my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜奏響京都 EP6《入選前瞻》",
         "dur": 10,
@@ -7791,7 +7798,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1236my0ahytt",
+        "id": "i1236my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜奏響京都 EP6《入選前瞻》",
         "dur": 8,
@@ -7815,7 +7822,7 @@
     ],
     "i1007my09dij1": [
       {
-        "id": "i1237my0ahytt",
+        "id": "i1237my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP7《世界各地的樂團》",
         "dur": 6,
@@ -7837,7 +7844,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1238my0ahytt",
+        "id": "i1238my0ba9j8",
         "code": "K002",
         "name": "故事展開｜奏響京都 EP7《世界各地的樂團》",
         "dur": 12,
@@ -7859,7 +7866,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1239my0ahytt",
+        "id": "i1239my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜奏響京都 EP7《世界各地的樂團》",
         "dur": 12,
@@ -7881,7 +7888,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1240my0ahytt",
+        "id": "i1240my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜奏響京都 EP7《世界各地的樂團》",
         "dur": 10,
@@ -7903,7 +7910,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1241my0ahytt",
+        "id": "i1241my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜奏響京都 EP7《世界各地的樂團》",
         "dur": 8,
@@ -7927,7 +7934,7 @@
     ],
     "i1008my09dij1": [
       {
-        "id": "i1242my0ahytt",
+        "id": "i1242my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP8《評審席的標準》",
         "dur": 6,
@@ -7949,7 +7956,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1243my0ahytt",
+        "id": "i1243my0ba9j8",
         "code": "K002",
         "name": "故事展開｜奏響京都 EP8《評審席的標準》",
         "dur": 12,
@@ -7971,7 +7978,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1244my0ahytt",
+        "id": "i1244my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜奏響京都 EP8《評審席的標準》",
         "dur": 12,
@@ -7993,7 +8000,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1245my0ahytt",
+        "id": "i1245my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜奏響京都 EP8《評審席的標準》",
         "dur": 10,
@@ -8015,7 +8022,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1246my0ahytt",
+        "id": "i1246my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜奏響京都 EP8《評審席的標準》",
         "dur": 8,
@@ -8039,7 +8046,7 @@
     ],
     "i1009my09dij1": [
       {
-        "id": "i1247my0ahytt",
+        "id": "i1247my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP9《大師的一堂課》",
         "dur": 6,
@@ -8061,7 +8068,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1248my0ahytt",
+        "id": "i1248my0ba9j8",
         "code": "K002",
         "name": "故事展開｜奏響京都 EP9《大師的一堂課》",
         "dur": 12,
@@ -8083,7 +8090,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1249my0ahytt",
+        "id": "i1249my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜奏響京都 EP9《大師的一堂課》",
         "dur": 12,
@@ -8105,7 +8112,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1250my0ahytt",
+        "id": "i1250my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜奏響京都 EP9《大師的一堂課》",
         "dur": 10,
@@ -8127,7 +8134,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1251my0ahytt",
+        "id": "i1251my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜奏響京都 EP9《大師的一堂課》",
         "dur": 8,
@@ -8151,7 +8158,7 @@
     ],
     "i1010my09dij1": [
       {
-        "id": "i1252my0ahytt",
+        "id": "i1252my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP10《選曲的藝術》",
         "dur": 6,
@@ -8173,7 +8180,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1253my0ahytt",
+        "id": "i1253my0ba9j8",
         "code": "K002",
         "name": "故事展開｜奏響京都 EP10《選曲的藝術》",
         "dur": 12,
@@ -8195,7 +8202,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1254my0ahytt",
+        "id": "i1254my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜奏響京都 EP10《選曲的藝術》",
         "dur": 12,
@@ -8217,7 +8224,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1255my0ahytt",
+        "id": "i1255my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜奏響京都 EP10《選曲的藝術》",
         "dur": 10,
@@ -8239,7 +8246,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1256my0ahytt",
+        "id": "i1256my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜奏響京都 EP10《選曲的藝術》",
         "dur": 8,
@@ -8263,7 +8270,7 @@
     ],
     "i1011my09dij1": [
       {
-        "id": "i1257my0ahytt",
+        "id": "i1257my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP11《排練場裡的汗水》",
         "dur": 6,
@@ -8285,7 +8292,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1258my0ahytt",
+        "id": "i1258my0ba9j8",
         "code": "K002",
         "name": "故事展開｜奏響京都 EP11《排練場裡的汗水》",
         "dur": 12,
@@ -8307,7 +8314,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1259my0ahytt",
+        "id": "i1259my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜奏響京都 EP11《排練場裡的汗水》",
         "dur": 12,
@@ -8329,7 +8336,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1260my0ahytt",
+        "id": "i1260my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜奏響京都 EP11《排練場裡的汗水》",
         "dur": 10,
@@ -8351,7 +8358,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1261my0ahytt",
+        "id": "i1261my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜奏響京都 EP11《排練場裡的汗水》",
         "dur": 8,
@@ -8375,7 +8382,7 @@
     ],
     "i1012my09dij1": [
       {
-        "id": "i1262my0ahytt",
+        "id": "i1262my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP12《家長的實務課》",
         "dur": 6,
@@ -8397,7 +8404,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1263my0ahytt",
+        "id": "i1263my0ba9j8",
         "code": "K002",
         "name": "故事展開｜奏響京都 EP12《家長的實務課》",
         "dur": 12,
@@ -8419,7 +8426,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1264my0ahytt",
+        "id": "i1264my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜奏響京都 EP12《家長的實務課》",
         "dur": 12,
@@ -8441,7 +8448,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1265my0ahytt",
+        "id": "i1265my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜奏響京都 EP12《家長的實務課》",
         "dur": 10,
@@ -8463,7 +8470,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1266my0ahytt",
+        "id": "i1266my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜奏響京都 EP12《家長的實務課》",
         "dur": 8,
@@ -8487,7 +8494,7 @@
     ],
     "i1013my09dij1": [
       {
-        "id": "i1267my0ahytt",
+        "id": "i1267my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP13《京都景點深度走》",
         "dur": 6,
@@ -8509,7 +8516,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1268my0ahytt",
+        "id": "i1268my0ba9j8",
         "code": "K002",
         "name": "故事展開｜奏響京都 EP13《京都景點深度走》",
         "dur": 12,
@@ -8531,7 +8538,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1269my0ahytt",
+        "id": "i1269my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜奏響京都 EP13《京都景點深度走》",
         "dur": 12,
@@ -8553,7 +8560,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1270my0ahytt",
+        "id": "i1270my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜奏響京都 EP13《京都景點深度走》",
         "dur": 10,
@@ -8575,7 +8582,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1271my0ahytt",
+        "id": "i1271my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜奏響京都 EP13《京都景點深度走》",
         "dur": 8,
@@ -8599,7 +8606,7 @@
     ],
     "i1014my09dij1": [
       {
-        "id": "i1272my0ahytt",
+        "id": "i1272my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP14《款待的人們：接待篇》",
         "dur": 6,
@@ -8621,7 +8628,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1273my0ahytt",
+        "id": "i1273my0ba9j8",
         "code": "K002",
         "name": "故事展開｜奏響京都 EP14《款待的人們：接待篇》",
         "dur": 12,
@@ -8643,7 +8650,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1274my0ahytt",
+        "id": "i1274my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜奏響京都 EP14《款待的人們：接待篇》",
         "dur": 12,
@@ -8665,7 +8672,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1275my0ahytt",
+        "id": "i1275my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜奏響京都 EP14《款待的人們：接待篇》",
         "dur": 10,
@@ -8687,7 +8694,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1276my0ahytt",
+        "id": "i1276my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜奏響京都 EP14《款待的人們：接待篇》",
         "dur": 8,
@@ -8711,7 +8718,7 @@
     ],
     "i1015my09dij1": [
       {
-        "id": "i1277my0ahytt",
+        "id": "i1277my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP15《一份禮物的誕生》",
         "dur": 6,
@@ -8733,7 +8740,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1278my0ahytt",
+        "id": "i1278my0ba9j8",
         "code": "K002",
         "name": "故事展開｜奏響京都 EP15《一份禮物的誕生》",
         "dur": 12,
@@ -8755,7 +8762,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1279my0ahytt",
+        "id": "i1279my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜奏響京都 EP15《一份禮物的誕生》",
         "dur": 12,
@@ -8777,7 +8784,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1280my0ahytt",
+        "id": "i1280my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜奏響京都 EP15《一份禮物的誕生》",
         "dur": 10,
@@ -8799,7 +8806,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1281my0ahytt",
+        "id": "i1281my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜奏響京都 EP15《一份禮物的誕生》",
         "dur": 8,
@@ -8823,7 +8830,7 @@
     ],
     "i1016my09dij1": [
       {
-        "id": "i1282my0ahytt",
+        "id": "i1282my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP16《報名截止直播》",
         "dur": 6,
@@ -8845,7 +8852,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1283my0ahytt",
+        "id": "i1283my0ba9j8",
         "code": "K002",
         "name": "故事展開｜奏響京都 EP16《報名截止直播》",
         "dur": 12,
@@ -8867,7 +8874,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1284my0ahytt",
+        "id": "i1284my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜奏響京都 EP16《報名截止直播》",
         "dur": 12,
@@ -8889,7 +8896,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1285my0ahytt",
+        "id": "i1285my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜奏響京都 EP16《報名截止直播》",
         "dur": 10,
@@ -8911,7 +8918,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1286my0ahytt",
+        "id": "i1286my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜奏響京都 EP16《報名截止直播》",
         "dur": 8,
@@ -8935,7 +8942,7 @@
     ],
     "i1017my09dij1": [
       {
-        "id": "i1287my0ahytt",
+        "id": "i1287my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP17《入選公布特輯》",
         "dur": 6,
@@ -8957,7 +8964,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1288my0ahytt",
+        "id": "i1288my0ba9j8",
         "code": "K002",
         "name": "故事展開｜奏響京都 EP17《入選公布特輯》",
         "dur": 12,
@@ -8979,7 +8986,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1289my0ahytt",
+        "id": "i1289my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜奏響京都 EP17《入選公布特輯》",
         "dur": 12,
@@ -9001,7 +9008,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1290my0ahytt",
+        "id": "i1290my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜奏響京都 EP17《入選公布特輯》",
         "dur": 10,
@@ -9023,7 +9030,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1291my0ahytt",
+        "id": "i1291my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜奏響京都 EP17《入選公布特輯》",
         "dur": 8,
@@ -9047,7 +9054,7 @@
     ],
     "i1018my09dij1": [
       {
-        "id": "i1292my0ahytt",
+        "id": "i1292my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP18《入選團隊面對面》",
         "dur": 6,
@@ -9069,7 +9076,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1293my0ahytt",
+        "id": "i1293my0ba9j8",
         "code": "K002",
         "name": "故事展開｜奏響京都 EP18《入選團隊面對面》",
         "dur": 12,
@@ -9091,7 +9098,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1294my0ahytt",
+        "id": "i1294my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜奏響京都 EP18《入選團隊面對面》",
         "dur": 12,
@@ -9113,7 +9120,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1295my0ahytt",
+        "id": "i1295my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜奏響京都 EP18《入選團隊面對面》",
         "dur": 10,
@@ -9135,7 +9142,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1296my0ahytt",
+        "id": "i1296my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜奏響京都 EP18《入選團隊面對面》",
         "dur": 8,
@@ -9159,7 +9166,7 @@
     ],
     "i1019my09dij1": [
       {
-        "id": "i1297my0ahytt",
+        "id": "i1297my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP19《出發前行前指南》",
         "dur": 6,
@@ -9181,7 +9188,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1298my0ahytt",
+        "id": "i1298my0ba9j8",
         "code": "K002",
         "name": "故事展開｜奏響京都 EP19《出發前行前指南》",
         "dur": 12,
@@ -9203,7 +9210,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1299my0ahytt",
+        "id": "i1299my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜奏響京都 EP19《出發前行前指南》",
         "dur": 12,
@@ -9225,7 +9232,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1300my0ahytt",
+        "id": "i1300my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜奏響京都 EP19《出發前行前指南》",
         "dur": 10,
@@ -9247,7 +9254,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1301my0ahytt",
+        "id": "i1301my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜奏響京都 EP19《出發前行前指南》",
         "dur": 8,
@@ -9271,7 +9278,7 @@
     ],
     "i1020my09dij1": [
       {
-        "id": "i1302my0ahytt",
+        "id": "i1302my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP20《電子證與報到流程》",
         "dur": 6,
@@ -9293,7 +9300,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1303my0ahytt",
+        "id": "i1303my0ba9j8",
         "code": "K002",
         "name": "故事展開｜奏響京都 EP20《電子證與報到流程》",
         "dur": 12,
@@ -9315,7 +9322,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1304my0ahytt",
+        "id": "i1304my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜奏響京都 EP20《電子證與報到流程》",
         "dur": 12,
@@ -9337,7 +9344,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1305my0ahytt",
+        "id": "i1305my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜奏響京都 EP20《電子證與報到流程》",
         "dur": 10,
@@ -9359,7 +9366,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1306my0ahytt",
+        "id": "i1306my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜奏響京都 EP20《電子證與報到流程》",
         "dur": 8,
@@ -9383,7 +9390,7 @@
     ],
     "i1021my09dij1": [
       {
-        "id": "i1307my0ahytt",
+        "id": "i1307my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP21《京都天氣、行李與樂器》",
         "dur": 6,
@@ -9405,7 +9412,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1308my0ahytt",
+        "id": "i1308my0ba9j8",
         "code": "K002",
         "name": "故事展開｜奏響京都 EP21《京都天氣、行李與樂器》",
         "dur": 12,
@@ -9427,7 +9434,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1309my0ahytt",
+        "id": "i1309my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜奏響京都 EP21《京都天氣、行李與樂器》",
         "dur": 12,
@@ -9449,7 +9456,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1310my0ahytt",
+        "id": "i1310my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜奏響京都 EP21《京都天氣、行李與樂器》",
         "dur": 10,
@@ -9471,7 +9478,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1311my0ahytt",
+        "id": "i1311my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜奏響京都 EP21《京都天氣、行李與樂器》",
         "dur": 8,
@@ -9495,7 +9502,7 @@
     ],
     "i1022my09dij1": [
       {
-        "id": "i1312my0ahytt",
+        "id": "i1312my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP22《倒數三十天，京都見》",
         "dur": 6,
@@ -9517,7 +9524,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1313my0ahytt",
+        "id": "i1313my0ba9j8",
         "code": "K002",
         "name": "故事展開｜奏響京都 EP22《倒數三十天，京都見》",
         "dur": 12,
@@ -9539,7 +9546,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1314my0ahytt",
+        "id": "i1314my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜奏響京都 EP22《倒數三十天，京都見》",
         "dur": 12,
@@ -9561,7 +9568,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1315my0ahytt",
+        "id": "i1315my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜奏響京都 EP22《倒數三十天，京都見》",
         "dur": 10,
@@ -9583,7 +9590,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1316my0ahytt",
+        "id": "i1316my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜奏響京都 EP22《倒數三十天，京都見》",
         "dur": 8,
@@ -9607,7 +9614,7 @@
     ],
     "i1023my09dij1": [
       {
-        "id": "i1317my0ahytt",
+        "id": "i1317my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP23《抵達與報到》",
         "dur": 6,
@@ -9629,7 +9636,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1318my0ahytt",
+        "id": "i1318my0ba9j8",
         "code": "K002",
         "name": "故事展開｜奏響京都 EP23《抵達與報到》",
         "dur": 12,
@@ -9651,7 +9658,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1319my0ahytt",
+        "id": "i1319my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜奏響京都 EP23《抵達與報到》",
         "dur": 12,
@@ -9673,7 +9680,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1320my0ahytt",
+        "id": "i1320my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜奏響京都 EP23《抵達與報到》",
         "dur": 10,
@@ -9695,7 +9702,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1321my0ahytt",
+        "id": "i1321my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜奏響京都 EP23《抵達與報到》",
         "dur": 8,
@@ -9719,7 +9726,7 @@
     ],
     "i1024my09dij1": [
       {
-        "id": "i1322my0ahytt",
+        "id": "i1322my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP24《開幕之夜》",
         "dur": 6,
@@ -9741,7 +9748,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1323my0ahytt",
+        "id": "i1323my0ba9j8",
         "code": "K002",
         "name": "故事展開｜奏響京都 EP24《開幕之夜》",
         "dur": 12,
@@ -9763,7 +9770,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1324my0ahytt",
+        "id": "i1324my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜奏響京都 EP24《開幕之夜》",
         "dur": 12,
@@ -9785,7 +9792,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1325my0ahytt",
+        "id": "i1325my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜奏響京都 EP24《開幕之夜》",
         "dur": 10,
@@ -9807,7 +9814,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1326my0ahytt",
+        "id": "i1326my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜奏響京都 EP24《開幕之夜》",
         "dur": 8,
@@ -9831,7 +9838,7 @@
     ],
     "i1025my09dij1": [
       {
-        "id": "i1327my0ahytt",
+        "id": "i1327my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP25《比賽日與大師班》",
         "dur": 6,
@@ -9853,7 +9860,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1328my0ahytt",
+        "id": "i1328my0ba9j8",
         "code": "K002",
         "name": "故事展開｜奏響京都 EP25《比賽日與大師班》",
         "dur": 12,
@@ -9875,7 +9882,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1329my0ahytt",
+        "id": "i1329my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜奏響京都 EP25《比賽日與大師班》",
         "dur": 12,
@@ -9897,7 +9904,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1330my0ahytt",
+        "id": "i1330my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜奏響京都 EP25《比賽日與大師班》",
         "dur": 10,
@@ -9919,7 +9926,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1331my0ahytt",
+        "id": "i1331my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜奏響京都 EP25《比賽日與大師班》",
         "dur": 8,
@@ -9943,7 +9950,7 @@
     ],
     "i1026my09dij1": [
       {
-        "id": "i1332my0ahytt",
+        "id": "i1332my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP26《大合奏與頒獎》",
         "dur": 6,
@@ -9965,7 +9972,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1333my0ahytt",
+        "id": "i1333my0ba9j8",
         "code": "K002",
         "name": "故事展開｜奏響京都 EP26《大合奏與頒獎》",
         "dur": 12,
@@ -9987,7 +9994,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1334my0ahytt",
+        "id": "i1334my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜奏響京都 EP26《大合奏與頒獎》",
         "dur": 12,
@@ -10009,7 +10016,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1335my0ahytt",
+        "id": "i1335my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜奏響京都 EP26《大合奏與頒獎》",
         "dur": 10,
@@ -10031,7 +10038,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1336my0ahytt",
+        "id": "i1336my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜奏響京都 EP26《大合奏與頒獎》",
         "dur": 8,
@@ -10055,7 +10062,7 @@
     ],
     "i1027my09dij1": [
       {
-        "id": "i1337my0ahytt",
+        "id": "i1337my0ba9j8",
         "code": "K001",
         "name": "尚無成片・開場 Hook（分鏡規劃）｜奏響京都 EP27《閉幕回顧，明年見》",
         "dur": 6,
@@ -10077,7 +10084,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1338my0ahytt",
+        "id": "i1338my0ba9j8",
         "code": "K002",
         "name": "故事展開｜奏響京都 EP27《閉幕回顧，明年見》",
         "dur": 12,
@@ -10099,7 +10106,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1339my0ahytt",
+        "id": "i1339my0ba9j8",
         "code": "K003",
         "name": "情感高潮｜奏響京都 EP27《閉幕回顧，明年見》",
         "dur": 12,
@@ -10121,7 +10128,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1340my0ahytt",
+        "id": "i1340my0ba9j8",
         "code": "K004",
         "name": "京都舞台｜奏響京都 EP27《閉幕回顧，明年見》",
         "dur": 10,
@@ -10143,7 +10150,7 @@
         "clipUrl": ""
       },
       {
-        "id": "i1341my0ahytt",
+        "id": "i1341my0ba9j8",
         "code": "K005",
         "name": "結尾 Logo｜奏響京都 EP27《閉幕回顧，明年見》",
         "dur": 8,
