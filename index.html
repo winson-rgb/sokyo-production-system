@@ -43,6 +43,20 @@ a{color:var(--gold2)}
 .seg{border-radius:6px;padding:7px 4px;font-size:11px;text-align:center;overflow:hidden;white-space:nowrap;cursor:pointer}
 .seg.v{background:#2c4a73}.seg.a{background:#245c40}.seg.s{background:#4b3570}.seg.on{outline:2px solid var(--gold)}
 .flow{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.flow span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--muted)}.flow span.on{border-color:var(--gold);color:var(--gold2)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.toolbar .sp{flex:1}.chip{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:14px}
+.chip.on{background:var(--gold);color:#0a1a2e;font-weight:700;border-color:var(--gold)}
+.chip.bad.on{background:var(--bad);border-color:var(--bad);color:#fff}.chip.ok.on{background:var(--ok);border-color:var(--ok);color:#06240f}
+.tblwrap{overflow:auto;max-height:72vh;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+table.script{min-width:1180px;font-size:13.5px}table.script th{position:sticky;top:0;background:#0a1d33;color:var(--gold2);z-index:2;white-space:nowrap;cursor:pointer;user-select:none}
+table.script td{white-space:nowrap;padding:7px 8px}table.script td.name{white-space:normal;min-width:190px;font-weight:600}
+table.script tr.prob td{background:rgba(224,108,95,.13)}table.script tr.prob td:first-child{box-shadow:inset 4px 0 var(--bad)}
+table.script tr.okrow td{background:rgba(87,201,138,.07)}table.script tr.okrow td:first-child{box-shadow:inset 4px 0 var(--ok)}
+table.script tr.pend td{background:rgba(232,179,75,.08)}table.script tr.pend td:first-child{box-shadow:inset 4px 0 var(--warn)}
+table.script tr:hover td{filter:brightness(1.25)}
+.mini{padding:4px 9px!important;font-size:12.5px;border-radius:7px}
+.prog{font-size:12px;color:var(--muted);line-height:1.6}.prog b{color:var(--ok)}.prog .miss{color:var(--bad)}
+table.script select{padding:4px 6px;font-size:12.5px}
 footer{max-width:1180px;margin:auto;padding:0 16px 40px;color:var(--muted);font-size:13px}
 </style></head><body>
 <header><h1>奏響製作管理系統<small>SŌKYŌ ARTS &amp; MUSIC FESTIVAL KYOTO 2027</small></h1>
@@ -71,11 +85,48 @@ function save(){localStorage.setItem(KEY,JSON.stringify(items))}
 let shots;try{shots=JSON.parse(localStorage.getItem(SKEY))||null}catch(e){shots=null}
 if(!shots||!shots.length){shots=[['開場 榮耀主張',12,'千年古都の舞台は、誰にでも灯らない。','特寫：鳥居晨光'],['岡崎散步',25,'岡崎は京都の文化の心臓です。',''],['場館開箱 電子證',20,'電子証で受付し、舞台へ。','特寫：QR掃描'],['報名快訊',15,'申込受付中。',''],['款待的人們',30,'私たちが準備するのは、もてなしです。','特寫：禮物包裝'],['京都餐桌',18,'京都の味も、もてなしの一部。','特寫：抹茶泡沫'],['結尾 金色Logo',10,'京都で会いましょう。','音樂延續淡出']].map((s,i)=>({id:nid(),code:'K00'+(i+1),name:s[0],dur:s[1],cap:s[2],note:s[3],cam:'緩慢推近',trans:'柔和溶解'}));saveShots()}
 function saveShots(){localStorage.setItem(SKEY,JSON.stringify(shots))}
-let tab='總覽',selShot=shots[0].id,editId=null;
+let tab='總覽',selShot=shots[0].id,editId=null,scriptFilter='全部',scriptQuery='',scriptSort='code',scriptDir=1;
 const TABS=['總覽','劇本庫','影片庫','剪輯室','審核','排程','公司','規範','交接'];
 const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function badge(st){const c=st==='已核准'||st==='已發布'?'ok':st==='待審核'?'warn':st==='退回修改'?'bad':'';return `<span class="badge ${c}">${esc(st)}</span>`}
 function days(){return Math.ceil((new Date('2027-08-08T00:00:00+08:00')-Date.now())/864e5)}
+
+const today=()=>new Date().toISOString().slice(0,10);
+function problemOf(i){if(i.problem)return i.problem;if(i.status==='退回修改')return '有問題';if(i.status==='待審核'||i.status==='製作中')return '待確認';return '沒問題'}
+function reviewOf(i){return i.status==='已核准'||i.status==='已發布'?'核准通過':i.status==='待審核'?'待審核':i.status==='退回修改'?'退回修改':'未送審'}
+function ownerOf(i){return i.owner||(i.status==='已核准'?'Hermes':'布丁')}
+function verProg(i){const v=i.versions||{};const five=['ja','zh','en','ko','th'].filter(k=>v[k]).length;
+const m=x=>x?'<b>✓</b>':'<span class="miss">✗</span>';
+return `<div class="prog">日文版 ${m(v.ja)}｜五語字幕 <b>${five}/5</b><br>台灣版 ${m(v.tw)}｜母版 ${m(v.clean)}</div>`}
+function scriptRows(){const codeMap={};items.forEach((i,n)=>codeMap[i.id]='S'+String(n+1).padStart(3,'0'));
+let list=items.map(i=>({i,code:codeMap[i.id],prob:problemOf(i)}));
+if(scriptFilter==='有問題'||scriptFilter==='沒問題'||scriptFilter==='待確認')list=list.filter(x=>x.prob===scriptFilter);
+else if(scriptFilter==='待審核')list=list.filter(x=>x.i.status==='待審核');
+const q=scriptQuery.trim().toLowerCase();
+if(q)list=list.filter(x=>(x.code+x.i.title+x.i.axis+x.i.type+x.i.status+(x.i.note||'')).toLowerCase().includes(q));
+const key={code:x=>x.code,title:x=>x.i.title,axis:x=>x.i.axis,status:x=>x.i.status,prob:x=>({'有問題':0,'待確認':1,'沒問題':2})[x.prob],updated:x=>x.i.updated||x.i.date||''}[scriptSort]||(x=>x.code);
+list.sort((a,b)=>String(key(a)).localeCompare(String(key(b)),'zh-Hant')*scriptDir);
+return list}
+function scriptTableBody(){const list=scriptRows();
+if(!list.length)return '<tr><td colspan="10" class="note">沒有符合條件的劇本。</td></tr>';
+return list.map(({i,code,prob})=>{const cls=prob==='有問題'?'prob':prob==='沒問題'?'okrow':'pend';
+const pb=prob==='有問題'?'bad':prob==='沒問題'?'ok':'warn';
+return `<tr class="${cls}"><td>${code}</td><td class="name">${esc(i.title)}<div class="meta">${esc(i.type)}${i.note?'｜'+esc(i.note):''}</div></td>
+<td>${esc(i.axis)}</td><td><select onchange="setStatus('${i.id}',this.value)">${STATUSES.map(x=>`<option ${i.status===x?'selected':''}>${x}</option>`).join('')}</select></td>
+<td>${verProg(i)}</td><td>${badge(reviewOf(i))}</td>
+<td><span class="badge ${pb}">${prob}</span><br><select onchange="setProblem('${i.id}',this.value)">${['有問題','沒問題','待確認'].map(x=>`<option ${prob===x?'selected':''}>${x}</option>`).join('')}</select></td>
+<td><select onchange="setOwner('${i.id}',this.value)">${['布丁','Hermes','Balenter','主委會'].map(x=>`<option ${ownerOf(i)===x?'selected':''}>${x}</option>`).join('')}</select></td>
+<td>${esc(i.updated||i.date||'—')}</td>
+<td><button class="ghost mini" onclick="viewItem('${i.id}')">查看</button> <button class="ghost mini" onclick="editItem('${i.id}')">編輯</button> <button class="ghost mini" onclick="setStatus('${i.id}','待審核')">送審</button> <button class="act mini" onclick="setStatus('${i.id}','已核准')">核准</button> <button class="danger mini" onclick="delItem('${i.id}')">刪除</button></td></tr>`}).join('')}
+function scriptCounts(){const c={'全部':items.length,'有問題':0,'沒問題':0,'待確認':0,'待審核':0};
+items.forEach(i=>{c[problemOf(i)]++;if(i.status==='待審核')c['待審核']++});return c}
+window.setProblem=(id,v)=>{const i=items.find(x=>x.id===id);i.problem=v;i.updated=today();save();render()};
+window.setOwner=(id,v)=>{const i=items.find(x=>x.id===id);i.owner=v;i.updated=today();save();render()};
+window.viewItem=id=>{const i=items.find(x=>x.id===id);alert(i.title+'\n類型：'+i.type+'｜軸線：'+i.axis+'\n狀態：'+i.status+'｜審核：'+reviewOf(i)+'｜問題：'+problemOf(i)+'\n負責：'+ownerOf(i)+'｜更新：'+(i.updated||i.date||'—')+'\n備註：'+(i.note||'無'))};
+window.setScriptFilter=f=>{scriptFilter=f;render()};
+window.sortScripts=k=>{if(scriptSort===k)scriptDir*=-1;else{scriptSort=k;scriptDir=1}render()};
+window.scriptSearch=v=>{scriptQuery=v;const tb=document.getElementById('scriptRows');if(tb)tb.innerHTML=scriptTableBody();
+const ct=document.getElementById('scriptCount');if(ct)ct.textContent='顯示 '+scriptRows().length+' / '+items.length+' 列'};
 function renderTabs(){$('#tabs').innerHTML=TABS.map(t=>{const n=t==='審核'?` (${items.filter(i=>i.status==='待審核').length})`:'';return `<button class="${tab===t?'on':''}" onclick="go('${t}')">${t}${n}</button>`}).join('')}
 window.go=t=>{tab=t;render()};
 function itemForm(){const e=items.find(i=>i.id===editId)||{};return `<form class="card" onsubmit="return saveItem(event)"><h3>${editId?'編輯項目':'新增項目'}</h3><div class="cols">
@@ -83,16 +134,17 @@ function itemForm(){const e=items.find(i=>i.id===editId)||{};return `<form class
 <div><label>類型</label><select name="type">${['三部曲','Reels','新原片','主持人節目','劇本規劃'].map(x=>`<option ${e.type===x?'selected':''}>${x}</option>`).join('')}</select></div>
 <div><label>軸線</label><input name="axis" value="${esc(e.axis||'')}" style="width:100%"></div>
 <div><label>狀態</label><select name="status">${STATUSES.map(x=>`<option ${e.status===x?'selected':''}>${x}</option>`).join('')}</select></div>
+<div><label>負責</label><select name="owner">${['布丁','Hermes','Balenter','主委會'].map(x=>`<option ${(e.owner||'布丁')===x?'selected':''}>${x}</option>`).join('')}</select></div>
 <div><label>發布日期</label><input name="date" type="date" value="${esc(e.date||'')}"></div>
 <div><label>備註</label><input name="note" value="${esc(e.note||'')}" style="width:100%"></div></div>
 <div class="row"><button class="act" type="submit">${editId?'儲存修改':'新增'}</button>${editId?'<button class="ghost" type="button" onclick="editId=null;render()">取消</button>':''}</div></form>`}
-window.saveItem=ev=>{ev.preventDefault();const f=new FormData(ev.target);const d={title:f.get('title'),type:f.get('type'),axis:f.get('axis'),status:f.get('status'),date:f.get('date'),note:f.get('note')};
+window.saveItem=ev=>{ev.preventDefault();const f=new FormData(ev.target);const d={title:f.get('title'),type:f.get('type'),axis:f.get('axis'),status:f.get('status'),owner:f.get('owner'),date:f.get('date'),note:f.get('note'),updated:today()};
 if(editId){Object.assign(items.find(i=>i.id===editId),d);editId=null}else items.unshift({id:nid(),versions:{ja:0,zh:0,en:0,ko:0,th:0,tw:0,clean:0,cover:0},...d});
 save();render();return false};
 window.editItem=id=>{editId=id;render();window.scrollTo(0,0)};
 window.delItem=id=>{if(confirm('確定刪除此項目？')){items=items.filter(i=>i.id!==id);save();render()}};
-window.setStatus=(id,st)=>{items.find(i=>i.id===id).status=st;save();render()};
-window.toggleVer=(id,k)=>{const i=items.find(x=>x.id===id);i.versions[k]=i.versions[k]?0:1;save();render()};
+window.setStatus=(id,st)=>{const i=items.find(x=>x.id===id);i.status=st;i.updated=today();save();render()};
+window.toggleVer=(id,k)=>{const i=items.find(x=>x.id===id);i.versions[k]=i.versions[k]?0:1;i.updated=today();save();render()};
 function card(i,actions){return `<div class="card"><h3>${esc(i.title)}</h3><div class="meta">${esc(i.type)}｜${esc(i.axis)}${i.date?'｜'+esc(i.date):''}<br>${esc(i.note)}</div><div class="row">${badge(i.status)}</div>${actions||''}</div>`}
 function render(){renderTabs();const app=$('#app');
 if(tab==='總覽'){const pend=items.filter(i=>i.status==='待審核'),appr=items.filter(i=>i.status==='已核准'||i.status==='已發布');
@@ -103,7 +155,17 @@ app.innerHTML=`<div class="grid">
 <div class="card"><div class="meta">全部項目</div><div class="big">${items.length}</div><div class="meta">7軸線・43部規劃原片</div></div></div>
 <h2>待審核佇列</h2><div class="grid">${pend.map(i=>card(i)).join('')||'<p class="note">目前沒有待審核項目。</p>'}</div>
 <h2>核心主張</h2><div class="card"><p class="note">千年古都的舞台，不輕易為誰亮燈。站上京都會館，是被歷史接納的證明。我們準備的不是一場比賽，是一場款待。</p></div>`}
-else if(tab==='劇本庫'){app.innerHTML=itemForm()+`<div class="grid">${items.map(i=>card(i,`<div class="row"><select onchange="setStatus('${i.id}',this.value)">${STATUSES.map(s=>`<option ${i.status===s?'selected':''}>${s}</option>`).join('')}</select><button class="ghost" onclick="editItem('${i.id}')">編輯</button><button class="danger" onclick="delItem('${i.id}')">刪除</button></div>`)).join('')}</div>`}
+else if(tab==='劇本庫'){const c=scriptCounts();
+const th=(k,label)=>`<th onclick="sortScripts('${k}')">${label}${scriptSort===k?(scriptDir>0?' ▲':' ▼'):''}</th>`;
+app.innerHTML=itemForm()+`<div class="toolbar">
+${['全部','有問題','沒問題','待確認','待審核'].map(f=>`<button class="chip ${f==='有問題'?'bad':f==='沒問題'?'ok':''} ${scriptFilter===f?'on':''}" onclick="setScriptFilter('${f}')">${f} (${c[f]})</button>`).join('')}
+<span class="sp"></span>
+<input placeholder="搜尋編號／名稱／軸線／備註…" value="${esc(scriptQuery)}" oninput="scriptSearch(this.value)" style="min-width:220px">
+<select onchange="scriptSort=this.value;render()">${[['code','依編號'],['title','依名稱'],['axis','依軸線'],['status','依狀態'],['prob','問題優先'],['updated','依更新日期']].map(o=>`<option value="${o[0]}" ${scriptSort===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select>
+<span class="note" id="scriptCount">顯示 ${scriptRows().length} / ${items.length} 列</span></div>
+<div class="tblwrap"><table class="script"><thead><tr>${th('code','編號')}${th('title','劇本名稱')}${th('axis','軸線')}${th('status','狀態')}<th>版本進度</th><th>審核結果</th>${th('prob','問題標記')}<th>負責</th>${th('updated','更新日期')}<th>操作</th></tr></thead>
+<tbody id="scriptRows">${scriptTableBody()}</tbody></table></div>
+<p class="note">紅列＝有問題、綠列＝沒問題、黃列＝待確認；點欄位標題可排序，問題標記與負責可直接在列上更改。</p>`}
 else if(tab==='影片庫'){app.innerHTML=`<p class="note">點按版本格切換完成狀態；缺漏版本請依 STEP1 日文版 → STEP2 各語字幕 → STEP3 台灣版補齊。</p><div class="card" style="overflow-x:auto"><table><tr><th>影片</th><th>狀態</th><th>版本矩陣</th></tr>${items.filter(i=>i.type!=='劇本規劃').map(i=>`<tr><td><b>${esc(i.title)}</b><div class="meta">${esc(i.type)}｜${esc(i.axis)}</div></td><td>${badge(i.status)}</td><td>${VERS.map(v=>`<span class="ver ${i.versions[v[0]]?'on':''}" onclick="toggleVer('${i.id}','${v[0]}')">${v[1]}</span>`).join('')}</td></tr>`).join('')}</table></div>`}
 else if(tab==='剪輯室'){const s=shots.find(x=>x.id===selShot)||shots[0];const total=shots.reduce((a,x)=>a+ +x.dur,0);
 app.innerHTML=`<div class="flow">${['劇本庫開卡','剪輯室製作','版本矩陣','審核','Hermes交接'].map((x,i)=>`<span class="${i===1?'on':''}">${x}</span>`).join('<span>→</span>')}</div>
