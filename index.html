@@ -1,113 +1,213 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>奏響製作管理系統｜KYOTO 2027</title>
+<title>奏響製作管理系統 v2｜KYOTO 2027</title>
 <style>
-:root{--bg:#071426;--panel:#0d2138;--panel2:#122a47;--gold:#d4af5f;--gold2:#f0d48a;--text:#f3ead8;--muted:#a9b7c9;--line:#27466b;--ok:#57c98a;--warn:#e8b34b;--bad:#e06c5f}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#1b3a5f,var(--bg));color:var(--text);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
-header{padding:22px 20px 10px;max-width:1180px;margin:auto}
-h1{margin:0;font-size:30px;letter-spacing:.06em;color:var(--gold2)}h1 small{display:block;font-size:13px;color:var(--muted);letter-spacing:.25em;margin-top:6px}
-.sub{color:var(--muted);margin-top:8px;font-size:14px}
-nav{position:sticky;top:0;z-index:5;background:rgba(7,20,38,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
-nav .wrap{max-width:1180px;margin:auto;display:flex;gap:6px;overflow-x:auto;padding:10px 14px}
-nav button{background:transparent;color:var(--muted);border:1px solid transparent;border-radius:999px;padding:8px 16px;font-size:15px;cursor:pointer;white-space:nowrap}
-nav button.on{color:#0a1a2e;background:linear-gradient(180deg,var(--gold2),var(--gold));font-weight:700}
-main{max-width:1180px;margin:auto;padding:18px 16px 60px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:16px}
-.card h3{margin:0 0 8px;font-size:17px}.meta{color:var(--muted);font-size:13px;line-height:1.7}
-.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;border:1px solid var(--gold);color:var(--gold2)}
-.badge.ok{border-color:var(--ok);color:var(--ok)}.badge.warn{border-color:var(--warn);color:var(--warn)}.badge.bad{border-color:var(--bad);color:var(--bad)}
-.big{font-size:40px;color:var(--gold2);font-weight:800}
-button.act{background:var(--gold);color:#0a1a2e;border:0;border-radius:9px;padding:8px 14px;font-weight:700;cursor:pointer}
-button.ghost{background:transparent;color:var(--gold2);border:1px solid var(--line);border-radius:9px;padding:7px 12px;cursor:pointer}
-button.danger{background:transparent;color:var(--bad);border:1px solid var(--bad);border-radius:9px;padding:7px 12px;cursor:pointer}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
-input,select,textarea{background:#081a30;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:14px}
-label{font-size:13px;color:var(--muted);display:block;margin:10px 0 4px}
-form.card{margin-bottom:16px}form .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.ver{display:inline-block;min-width:52px;text-align:center;padding:4px 6px;margin:2px;border-radius:7px;border:1px solid var(--line);color:var(--muted);cursor:pointer;font-size:12px}
-.ver.on{background:var(--gold);color:#0a1a2e;font-weight:700;border-color:var(--gold)}
-button.ver{background:transparent;font-family:inherit;padding:7px 12px;font-size:13px}button.ver.avail{color:var(--gold2);border-color:var(--gold)}button.ver.active{background:var(--gold);color:#0a1a2e;font-weight:800;box-shadow:0 0 0 2px rgba(212,175,95,.45)}button.ver:disabled{opacity:.45;cursor:not-allowed}
-h2{color:var(--gold2);letter-spacing:.05em}.note{color:var(--muted);font-size:14px;line-height:1.8}
-a{color:var(--gold2)}
-.preview{aspect-ratio:16/9;border-radius:14px;border:1px solid var(--gold);background:linear-gradient(160deg,#2a1e3f,#7a3b4f 45%,#d98a4b);display:flex;flex-direction:column;justify-content:space-between;padding:16px}
-.preview .tc{display:flex;justify-content:space-between;font-size:13px;color:#ffe9bd}
-.preview .cap{text-align:center;font-size:19px;text-shadow:0 2px 8px #000}
+:root{--bg:#050b14;--bg2:#081426;--panel:#0b1c30;--panel2:#10263f;--panel3:#14304f;--gold:#c9a45c;--gold2:#ecd29a;--text:#f2ecdf;--muted:#9db0c4;--faint:#6d8199;--line:#1e3a56;--line2:#2a4c70;--ok:#4cc38a;--warn:#e5a83d;--bad:#e0655a;--radius:14px;--shadow:0 18px 44px rgba(0,0,0,.45)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 520px at 85% -8%,#17365a 0%,transparent 55%),radial-gradient(800px 420px at -10% 110%,#2a1f3d 0%,transparent 50%),var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--gold2);text-decoration:none}a:hover{text-decoration:underline}
+::selection{background:var(--gold);color:#0a1626}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#24425f;border-radius:99px;border:2px solid var(--bg)}::-webkit-scrollbar-track{background:transparent}
+/* ===== Layout: sidebar + main ===== */
+.sidebar{position:fixed;inset:0 auto 0 0;width:252px;z-index:40;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(10,24,42,.97),rgba(6,14,26,.97));border-right:1px solid var(--line);backdrop-filter:blur(10px);overflow-y:auto}
+.brand{padding:22px 20px 14px;border-bottom:1px solid var(--line)}
+.brand .mark{width:46px;height:46px;border:1.5px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:21px;color:var(--gold2);background:radial-gradient(circle at 35% 30%,#1d3c5e,#081426);margin-bottom:12px;box-shadow:0 0 24px rgba(201,164,92,.25)}
+h1{margin:0;font-size:20px;letter-spacing:.14em;color:var(--gold2);font-weight:800}
+h1 small{display:block;font-size:10px;color:var(--faint);letter-spacing:.32em;margin-top:6px;font-weight:600}
+.sub{color:var(--muted);margin-top:10px;font-size:12.5px;line-height:1.7}
+nav{padding:14px 12px}
+nav .wrap{display:flex;flex-direction:column;gap:4px}
+nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;color:var(--muted);border:1px solid transparent;border-radius:10px;padding:11px 14px;font-size:15px;cursor:pointer;font-family:inherit;transition:.15s}
+nav button:hover{color:var(--text);background:rgba(255,255,255,.045)}
+nav button.on{color:#0a1626;background:linear-gradient(180deg,var(--gold2),var(--gold));font-weight:800;box-shadow:0 6px 18px rgba(201,164,92,.28)}
+.sidefoot{margin-top:auto;padding:14px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--faint);line-height:1.8}
+.mainwrap{margin-left:252px;min-height:100vh;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:13px 26px;background:rgba(5,11,20,.88);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.topbar .ptitle{font-size:19px;font-weight:800;letter-spacing:.08em;color:var(--text);white-space:nowrap}
+.topbar .search{flex:1;max-width:460px;position:relative}
+.topbar .search input{width:100%;padding:10px 14px 10px 38px;border-radius:99px;background:rgba(255,255,255,.05)}
+.topbar .search:before{content:"⌕";position:absolute;left:14px;top:50%;transform:translateY(-52%);color:var(--faint);font-size:17px}
+.cdchip{margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid var(--gold);color:var(--gold2);border-radius:99px;padding:7px 15px;font-size:13.5px;font-weight:700;white-space:nowrap;background:rgba(201,164,92,.08)}
+main{flex:1;width:100%;max-width:1440px;margin:0 auto;padding:24px 26px 56px}
+footer{max-width:1440px;width:100%;margin:auto;padding:0 26px 34px;color:var(--faint);font-size:12.5px;line-height:1.9}
+/* ===== Sync bar ===== */
+.syncbar{margin:12px 16px 4px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.035);display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--muted)}
+.syncbar .dot{width:10px;height:10px;border-radius:50%;background:var(--warn);display:inline-block;flex:none}
+.syncbar .dot.ok{background:var(--ok)}.syncbar .dot.bad{background:var(--bad)}.syncbar .dot.busy{background:var(--gold2);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.syncbar .warn-text{color:var(--warn)}
+/* ===== Typography & panels ===== */
+h2{color:var(--gold2);letter-spacing:.1em;font-size:17px;margin:30px 0 13px;display:flex;align-items:center;gap:10px}
+h2:before{content:"";width:22px;height:2px;background:var(--gold);flex:none}
+h3{font-size:15.5px}
+.note{color:var(--muted);font-size:13.5px;line-height:1.8}
+.meta{color:var(--muted);font-size:12.5px;line-height:1.7}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.card h3{margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.grid .card{position:relative;overflow:hidden}
+.grid .card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--gold),transparent)}
+.big{font-size:42px;color:var(--gold2);font-weight:800;line-height:1.15;letter-spacing:.01em}
+.kpilab{font-size:12px;letter-spacing:.22em;color:var(--faint);font-weight:700}
+/* pipeline funnel + calendar */
+.funnel{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.fstage{border:1px solid var(--line);border-radius:12px;padding:14px;background:linear-gradient(180deg,rgba(255,255,255,.04),transparent);cursor:pointer;transition:.15s;text-align:left;color:var(--text);font-family:inherit}
+.fstage:hover{border-color:var(--gold);transform:translateY(-2px)}
+.fstage .n{font-size:30px;font-weight:800;color:var(--gold2)}
+.fstage .l{font-size:13px;color:var(--muted);margin-top:2px}
+.fstage .bar{height:5px;border-radius:99px;background:#12283f;margin-top:10px;overflow:hidden}.fstage .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.calstrip{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px}
+.calday{min-width:118px;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--panel)}
+.calday.today{border-color:var(--gold);background:rgba(201,164,92,.1)}
+.calday .d{font-weight:800;color:var(--gold2);font-size:14px}
+.calday .w{font-size:11.5px;color:var(--faint);letter-spacing:.15em}
+.calday .e{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.55}
+/* ===== Buttons ===== */
+button{font-family:inherit}
+button.act{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#0a1626;border:0;border-radius:10px;padding:9px 16px;font-weight:800;cursor:pointer;transition:.15s}
+button.act:hover{filter:brightness(1.07);transform:translateY(-1px)}
+button.ghost{background:rgba(255,255,255,.03);color:var(--gold2);border:1px solid var(--line2);border-radius:10px;padding:8px 13px;cursor:pointer;transition:.15s}
+button.ghost:hover{border-color:var(--gold)}
+button.danger{background:transparent;color:var(--bad);border:1px solid rgba(224,101,90,.6);border-radius:10px;padding:8px 13px;cursor:pointer}
+button.dl{background:linear-gradient(180deg,#1d4d33,#143d29);color:#b9f0d2;border:1px solid #2e7d54;border-radius:10px;padding:8px 13px;font-weight:800;cursor:pointer;transition:.15s}
+button.dl:hover{filter:brightness(1.15);transform:translateY(-1px)}
+a.btnlink{display:inline-block;text-decoration:none;border-radius:10px;padding:8px 13px;cursor:pointer;font-size:14px}
+a.btnlink.act{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#0a1626;font-weight:800}
+a.btnlink.ghost{background:rgba(255,255,255,.03);color:var(--gold2);border:1px solid var(--line2)}
+a.btnlink.dl{background:linear-gradient(180deg,#1d4d33,#143d29);color:#b9f0d2;border:1px solid #2e7d54;font-weight:800}
+.mini{padding:5px 10px!important;font-size:12.5px;border-radius:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:11px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.toolbar .sp{flex:1}
+.dlbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:13px 15px;border:1px solid #2e7d54;border-radius:12px;background:rgba(46,125,84,.1)}
+.dlbar .lab{font-weight:800;color:#b9f0d2;letter-spacing:.08em}
+/* ===== Forms ===== */
+input,select,textarea{background:#071527;color:var(--text);border:1px solid var(--line2);border-radius:10px;padding:9px 12px;font-size:14px;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,164,92,.18)}
+label{font-size:12.5px;color:var(--muted);display:block;margin:11px 0 4px;font-weight:600}
+form.card{margin-bottom:16px}form .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px}
+textarea{width:100%;min-height:56px;resize:vertical}
+/* ===== Tables ===== */
+.tblwrap{overflow:auto;max-height:74vh;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);box-shadow:0 10px 28px rgba(0,0,0,.28)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:10px 10px;border-bottom:1px solid rgba(30,58,86,.65);text-align:left;vertical-align:top}
+thead th{position:sticky;top:0;z-index:3;background:#0a1d33;color:var(--gold2);font-size:12px;letter-spacing:.12em;white-space:nowrap;border-bottom:1px solid var(--gold)}
+tbody tr{transition:background .12s}
+tbody tr:hover td{background:rgba(255,255,255,.032)}
+table.script{min-width:1340px}
+table.script th{cursor:pointer;user-select:none}
+table.script td{white-space:nowrap}
+table.script td.name{white-space:normal;min-width:200px;font-weight:700}
+table.script tr.prob td{background:rgba(224,101,90,.1)}table.script tr.prob td:first-child{box-shadow:inset 4px 0 var(--bad)}
+table.script tr.okrow td:first-child{box-shadow:inset 4px 0 var(--ok)}
+table.script tr.pend td{background:rgba(229,168,61,.06)}table.script tr.pend td:first-child{box-shadow:inset 4px 0 var(--warn)}
+table.script select{padding:4px 6px;font-size:12.5px}
+table.plan{min-width:920px}
+table.plan tr.now td{background:rgba(201,164,92,.13)}
+table.plan td.num{text-align:center;font-weight:800;color:var(--gold2)}
+tr.grouphead td{background:#122a47;color:var(--gold2);font-weight:800;cursor:pointer;letter-spacing:.06em}
+tr.grouphead:hover td{filter:brightness(1.25)}
+tr.shotrow{cursor:pointer}tr.shotrow.now td{background:rgba(201,164,92,.15)}
+.empty{padding:34px 20px;text-align:center;color:var(--muted);line-height:1.9}
+/* pills & versions */
+.badge{display:inline-block;padding:3px 11px;border-radius:99px;font-size:12px;font-weight:700;border:1px solid var(--gold);color:var(--gold2);background:rgba(201,164,92,.07);white-space:nowrap}
+.badge.ok{border-color:var(--ok);color:var(--ok);background:rgba(76,195,138,.08)}
+.badge.warn{border-color:var(--warn);color:var(--warn);background:rgba(229,168,61,.08)}
+.badge.bad{border-color:var(--bad);color:var(--bad);background:rgba(224,101,90,.08)}
+.ver{display:inline-block;min-width:54px;text-align:center;padding:4px 7px;margin:2px;border-radius:8px;border:1px solid var(--line2);color:var(--faint);cursor:pointer;font-size:12px;transition:.12s}
+.ver:hover{border-color:var(--gold)}
+.ver.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#0a1626;font-weight:800;border-color:var(--gold)}
+button.ver{background:transparent;font-family:inherit;padding:8px 13px;font-size:13px}
+button.ver.avail{color:var(--gold2);border-color:var(--gold)}
+button.ver.active{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#0a1626;font-weight:800;box-shadow:0 0 0 2px rgba(201,164,92,.45)}
+.prog{font-size:12px;color:var(--muted);line-height:1.65}.prog b{color:var(--ok)}.prog .miss{color:var(--bad)}
+.thumb2{width:92px;height:52px;border-radius:9px;background:linear-gradient(140deg,#1d3c5e,#6b4636);display:flex;align-items:center;justify-content:center;font-size:19px;color:#ffe9bd;cursor:pointer;border:1px solid var(--line2);transition:.15s}
+.thumb2:hover{border-color:var(--gold);transform:scale(1.04)}
+/* filters */
+.filterbar{border:1px solid var(--line);border-radius:var(--radius);background:rgba(11,28,48,.75);padding:12px 14px;margin:14px 0}
+.frow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.flab{width:76px;flex:none;color:var(--gold2);font-size:12.5px;font-weight:800;letter-spacing:.1em}
+.chip{border:1px solid var(--line2);background:transparent;color:var(--muted);border-radius:99px;padding:6px 13px;cursor:pointer;font-size:13.5px;font-family:inherit;transition:.13s}
+.chip:hover{color:var(--text);border-color:var(--gold)}
+.chip.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#0a1626;font-weight:800;border-color:var(--gold)}
+.chip.bad.on{background:var(--bad);border-color:var(--bad);color:#fff}
+.chip.ok.on{background:var(--ok);border-color:var(--ok);color:#06240f}
+.chip.small{padding:4px 11px;font-size:12.5px}
+.chip .cnt{opacity:.72;font-size:11.5px}
+/* flow */
+.flow{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:4px 0 16px}
+.flow span{color:var(--faint)}
+.flow button{border:1px solid var(--line2);background:rgba(255,255,255,.03);border-radius:99px;padding:7px 14px;font-size:13px;color:var(--muted);cursor:pointer;font-family:inherit}
+.flow button:hover{border-color:var(--gold);color:var(--text)}
+.flow button.on{border-color:var(--gold);color:#0a1626;background:linear-gradient(180deg,var(--gold2),var(--gold));font-weight:800}
+/* ===== Modal player ===== */
+.modal{position:fixed;inset:0;background:rgba(2,6,13,.9);z-index:80;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px)}
+.modalbox{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--gold);border-radius:18px;max-width:940px;width:100%;max-height:93vh;overflow:auto;padding:20px;box-shadow:var(--shadow)}
+.player{aspect-ratio:16/9;background:#000;border-radius:13px;overflow:hidden;display:flex;align-items:center;justify-content:center;border:1px solid var(--line2)}
+.player video,.player iframe{width:100%;height:100%;border:0}
+.cover{width:100%;height:100%;background:linear-gradient(150deg,#10263f,#4a2742 55%,#b06c34);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:22px}
+/* ===== Editing room ===== */
+.editgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);gap:16px;align-items:start}
+.preview{aspect-ratio:16/9;border-radius:14px;border:1px solid var(--line2);background:linear-gradient(160deg,#241b3d,#6e3549 48%,#c97e42);display:flex;flex-direction:column;justify-content:space-between;padding:16px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.preview video,.preview iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.preview .tc{display:flex;justify-content:space-between;font-size:12.5px;color:#ffe9bd;position:relative;z-index:2}
+.preview .cap{text-align:center;font-size:19px;font-weight:700;text-shadow:0 2px 8px #000;position:relative;z-index:2;background:rgba(0,0,0,.48);border-radius:8px;padding:7px 12px;align-self:center;max-width:92%}
+.preview.has-video{background:#000;padding:0}.preview.has-video iframe,.preview.has-video video{object-fit:contain;background:#000}
+.preview .vbadge{position:absolute;top:11px;left:11px;z-index:3;pointer-events:none;background:rgba(5,11,20,.85);border:1px solid var(--gold);color:var(--gold2);border-radius:99px;padding:5px 12px;font-size:12.5px;font-weight:800}
+.preview.no-video .noFilm{align-self:center;text-align:center;background:rgba(5,11,20,.75);border:1px solid var(--gold);border-radius:13px;padding:14px 20px}
+.shotInfo{margin-top:11px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:13px 15px;line-height:1.75}
+.shotInfo .range{color:var(--gold2);font-weight:800}.shotInfo .sub{font-size:17px;font-weight:700}
+.progbar{height:10px;background:#071527;border:1px solid var(--line2);border-radius:99px;overflow:hidden;cursor:pointer;margin:11px 0}
+.progbar>i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0}
 .shots{display:flex;gap:10px;overflow-x:auto;padding:6px 2px}
 .shot{min-width:150px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer}
 .shot.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
-.shot .thumb{height:64px;border-radius:8px;background:linear-gradient(140deg,#33415e,#8a5a44);display:flex;align-items:flex-end;padding:6px;font-size:12px}
-.track{display:flex;gap:3px;margin:6px 0;align-items:stretch}
-.track .lab{width:44px;color:var(--muted);font-size:12px;padding-top:8px}
-.seg{border-radius:6px;padding:7px 4px;font-size:11px;text-align:center;overflow:hidden;white-space:nowrap;cursor:pointer}
-.seg.v{background:#2c4a73}.seg.a{background:#245c40}.seg.s{background:#4b3570}.seg.on{outline:2px solid var(--gold)}
-.flow{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.flow span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--muted)}.flow span.on{border-color:var(--gold);color:var(--gold2)}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
-.toolbar .sp{flex:1}.chip{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:14px}
-.chip.on{background:var(--gold);color:#0a1a2e;font-weight:700;border-color:var(--gold)}
-.chip.bad.on{background:var(--bad);border-color:var(--bad);color:#fff}.chip.ok.on{background:var(--ok);border-color:var(--ok);color:#06240f}
-.tblwrap{overflow:auto;max-height:72vh;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
-table.script{min-width:1320px;font-size:13.5px}table.script th{position:sticky;top:0;background:#0a1d33;color:var(--gold2);z-index:2;white-space:nowrap;cursor:pointer;user-select:none}
-table.script td{white-space:nowrap;padding:7px 8px}table.script td.name{white-space:normal;min-width:190px;font-weight:600}
-table.script tr.prob td{background:rgba(224,108,95,.13)}table.script tr.prob td:first-child{box-shadow:inset 4px 0 var(--bad)}
-table.script tr.okrow td{background:rgba(87,201,138,.07)}table.script tr.okrow td:first-child{box-shadow:inset 4px 0 var(--ok)}
-table.script tr.pend td{background:rgba(232,179,75,.08)}table.script tr.pend td:first-child{box-shadow:inset 4px 0 var(--warn)}
-table.script tr:hover td{filter:brightness(1.25)}
-.mini{padding:4px 9px!important;font-size:12.5px;border-radius:7px}
-.prog{font-size:12px;color:var(--muted);line-height:1.6}.prog b{color:var(--ok)}.prog .miss{color:var(--bad)}
-table.script select{padding:4px 6px;font-size:12.5px}
-table.plan{min-width:900px}table.plan th{background:#0a1d33;color:var(--gold2);white-space:nowrap}table.plan tr:hover td{filter:brightness(1.2)}table.plan tr.now td{background:rgba(212,175,55,.14)}table.plan td.num{text-align:center;font-weight:700;color:var(--gold2)}
-.modal{position:fixed;inset:0;background:rgba(2,8,18,.86);z-index:50;display:flex;align-items:center;justify-content:center;padding:18px}
-.modalbox{background:var(--panel);border:1px solid var(--gold);border-radius:16px;max-width:860px;width:100%;max-height:92vh;overflow:auto;padding:18px}
-.player{aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.player video,.player iframe{width:100%;height:100%;border:0}
-.cover{width:100%;height:100%;background:linear-gradient(150deg,#122a47,#5b2d4a 55%,#c47b3a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px}
-.thumb2{width:86px;height:50px;border-radius:8px;background:linear-gradient(140deg,#2c4a73,#8a5a44);display:flex;align-items:center;justify-content:center;font-size:20px;color:#ffe9bd;cursor:pointer;border:1px solid var(--line)}
-.thumb2:hover{border-color:var(--gold)}
-.syncbar{max-width:1180px;margin:10px auto 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(13,33,56,.85);display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px}
-.syncbar .dot{width:11px;height:11px;border-radius:50%;background:var(--warn);display:inline-block}
-.syncbar .dot.ok{background:var(--ok)}.syncbar .dot.bad{background:var(--bad)}.syncbar .dot.busy{background:var(--gold2);animation:pulse 1s infinite}
-@keyframes pulse{50%{opacity:.35}}
-.syncbar .warn-text{color:var(--warn)}
-a.btnlink{display:inline-block;text-decoration:none;border-radius:9px;padding:7px 12px;cursor:pointer;font-size:14px}
-a.btnlink.act{background:var(--gold);color:#0a1a2e;font-weight:700}
-a.btnlink.ghost{background:transparent;color:var(--gold2);border:1px solid var(--line)}
-a.btnlink.mini{padding:4px 9px;font-size:12.5px;border-radius:7px}
-.flow button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 12px;font-size:13px;color:var(--muted);cursor:pointer}
-.flow button.on{border-color:var(--gold);color:var(--gold2)}
-.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);z-index:99;background:#0d2138;color:var(--text);border:1px solid var(--gold);border-radius:12px;padding:13px 20px;font-size:15px;font-weight:700;box-shadow:0 12px 36px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}.toast.show{opacity:1;transform:translateX(-50%)}.toast.bad{border-color:var(--bad);color:#ffd9d4}.toast.ok{border-color:var(--ok)}
-footer{max-width:1180px;margin:auto;padding:0 16px 40px;color:var(--muted);font-size:13px}
-
-.progbar{height:10px;background:#081a30;border:1px solid var(--line);border-radius:999px;overflow:hidden;cursor:pointer;margin:10px 0}
-.progbar>i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0}
-.preview{position:relative;overflow:hidden}
-.preview video,.preview iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
-.preview .tc,.preview .cap{position:relative;z-index:2}
-.preview .cap{background:rgba(0,0,0,.45);border-radius:8px;padding:6px 10px;align-self:center;max-width:92%}
-.preview.has-video{background:#000;padding:0}.preview.has-video iframe,.preview.has-video video{object-fit:contain;background:#000}
-.preview .vbadge{position:absolute;top:10px;left:10px;z-index:3;pointer-events:none;background:rgba(7,20,38,.82);border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:700}
-.preview.no-video .noFilm{align-self:center;text-align:center;background:rgba(7,20,38,.72);border:1px solid var(--gold);border-radius:12px;padding:12px 18px}
-.shotInfo{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px 14px;line-height:1.75}
-.shotInfo .range{color:var(--gold2);font-weight:800}.shotInfo .sub{font-size:17px;font-weight:700}
-tr.shotrow{cursor:pointer}tr.shotrow.now td{background:rgba(212,175,55,.16)}
-.st-待生成{color:var(--muted)}.st-生成中{color:var(--warn);font-weight:700}.st-已生成{color:var(--ok);font-weight:700}.st-待審核{color:var(--gold2);font-weight:700}
-textarea{width:100%;min-height:56px}
-.filterbar{border:1px solid var(--line);border-radius:14px;background:rgba(13,33,56,.72);padding:10px 12px;margin:14px 0}
-.frow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
-.flab{width:74px;flex:none;color:var(--gold2);font-size:13px;font-weight:700}
-.chip.small{padding:4px 11px;font-size:13px}
-.chip .cnt{opacity:.75;font-size:12px}
-tr.grouphead td{background:#122a47;color:var(--gold2);font-weight:800;cursor:pointer;letter-spacing:.04em}
-tr.grouphead:hover td{filter:brightness(1.3)}
+.shot .thumb{height:64px;border-radius:8px;background:linear-gradient(140deg,#2b3d5c,#7d5138);display:flex;align-items:flex-end;padding:6px;font-size:12px}
+.timeline{border:1px solid var(--line);border-radius:var(--radius);background:#071527;padding:14px 15px}
+.track{display:flex;gap:3px;margin:7px 0;align-items:stretch}
+.track .lab{width:46px;flex:none;color:var(--muted);font-size:12px;padding-top:8px;font-weight:700}
+.seg{border-radius:6px;padding:8px 5px;font-size:11px;text-align:center;overflow:hidden;white-space:nowrap;cursor:pointer;min-width:0}
+.seg.v{background:#2a4c73}.seg.a{background:#1f5c3d}.seg.s{background:#46336e}
+.seg:hover{filter:brightness(1.25)}.seg.on{outline:2px solid var(--gold)}
+.st-待生成{color:var(--muted)}.st-生成中{color:var(--warn);font-weight:800}.st-已生成{color:var(--ok);font-weight:800}.st-待審核{color:var(--gold2);font-weight:800}
+pre{font-family:inherit}
+/* toast */
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(18px);z-index:120;background:#0d2138;color:var(--text);border:1px solid var(--gold);border-radius:13px;padding:14px 22px;font-size:15px;font-weight:700;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.toast.bad{border-color:var(--bad);color:#ffd9d4}.toast.ok{border-color:var(--ok)}
+/* ===== Responsive ===== */
+@media(max-width:1020px){.editgrid{grid-template-columns:1fr}}
+@media(max-width:900px){
+.sidebar{position:sticky;top:0;width:auto;inset:auto;border-right:0;border-bottom:1px solid var(--line)}
+.brand{padding:14px 16px 8px;display:flex;align-items:center;gap:13px}
+.brand .mark{margin:0;width:40px;height:40px;flex:none}
+.sub{display:none}.sidefoot{display:none}
+.syncbar{margin:8px 14px}
+nav{padding:8px 10px}nav .wrap{flex-direction:row;overflow-x:auto;padding-bottom:4px}
+nav button{width:auto;white-space:nowrap;padding:8px 14px}
+.mainwrap{margin-left:0}
+.topbar{padding:11px 15px}.topbar .ptitle{display:none}
+main{padding:17px 14px 48px}footer{padding:0 14px 30px}
+.big{font-size:34px}.cdchip{font-size:12.5px;padding:6px 11px}
+.modal{padding:10px}.modalbox{padding:14px}
+}
 </style></head><body>
-<header><h1>奏響製作管理系統<small>SŌKYŌ ARTS &amp; MUSIC FESTIVAL KYOTO 2027</small></h1>
-<div class="sub">影視公司級製作管理：劇本開發 → 剪輯製作 → 版本管理 → 逐支審核 → 發布交接。資料透過 GitHub 雲端同步（data.json），電腦與手機共用同一份。</div>
-<div class="syncbar" id="syncbar"></div></header><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<aside class="sidebar">
+<div class="brand"><div class="mark">奏</div><div><h1>奏響製作管理系統<small>SŌKYŌ ARTS &amp; MUSIC FESTIVAL · KYOTO 2027</small></h1>
+<div class="sub">影視公司級製作管理：劇本開發 → 剪輯製作 → 版本管理 → 逐支審核 → 下載交接。資料透過 GitHub 雲端同步，電腦與手機共用同一份。</div></div></div>
+<div class="syncbar" id="syncbar"></div>
 <nav><div class="wrap" id="tabs"></div></nav>
+<div class="sidefoot">2027.08.08–10<br>ROHM Theatre Kyoto<br><a href="https://kyotoartsfestival.com/zh-hant" target="_blank" rel="noopener">kyotoartsfestival.com</a></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="mainwrap">
+<div class="topbar"><div class="ptitle" id="pageTitle">總覽</div>
+<div class="search"><input id="globalQ" placeholder="搜尋劇本、影片、軸線…" oninput="globalSearch(this.value)"></div>
+<div class="cdchip">🎼 距開幕 <span id="cdDays">—</span> 天</div></div>
 <main id="app"></main>
-<footer>官方網站 <a href="https://kyotoartsfestival.com/zh-hant" target="_blank" rel="noopener">kyotoartsfestival.com</a>｜2027.08.08–10 ROHM Theatre Kyoto｜雲端倉庫 <a href="https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1" target="_blank" rel="noopener">奏響國際藝術音樂祭_KYOTO2027_完整專案</a></footer>
+<footer>官方網站 <a href="https://kyotoartsfestival.com/zh-hant" target="_blank" rel="noopener">kyotoartsfestival.com</a>｜2027.08.08–10 ROHM Theatre Kyoto｜雲端倉庫 <a href="https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1" target="_blank" rel="noopener">奏響國際藝術音樂祭_KYOTO2027_完整專案</a>｜編輯工作流：需要時下載成片／製作包／字幕，於本機剪輯後回傳審核。</footer>
+</div>
 <script>
 const KEY='sokyoSystemV1',SKEY='sokyoShotsV1';
 let toastTimer=null;window.versionClick=(id,k,label,has)=>{if(has)previewItem(id,k);else showToast(label+'尚未製作，無法播放','bad')};
@@ -276,7 +376,7 @@ return `<tr class="${cls}"><td>${code}</td><td class="name">${esc(i.title)}<div 
 <td><span class="badge ${pb}">${prob}</span><br><select onchange="setProblem('${i.id}',this.value)">${['有問題','沒問題','待確認'].map(x=>`<option ${prob===x?'selected':''}>${x}</option>`).join('')}</select></td>
 <td><select onchange="setOwner('${i.id}',this.value)">${['布丁','Hermes','Balenter','主委會'].map(x=>`<option ${ownerOf(i)===x?'selected':''}>${x}</option>`).join('')}</select></td>
 <td>${fmtCreated(i)}</td><td>${esc(i.updated||i.date||'—')}</td>
-<td><button class="act mini" onclick="previewItem('${i.id}')">▶ 預覽</button> <button class="ghost mini" onclick="viewItem('${i.id}')">查看</button> <button class="ghost mini" onclick="editItem('${i.id}')">編輯</button> <button class="ghost mini" onclick="setStatus('${i.id}','待審核')">送審</button> <button class="act mini" onclick="setStatus('${i.id}','已核准')">核准</button> <button class="danger mini" onclick="delItem('${i.id}')">刪除</button></td></tr>`},11,x=>x.i)}
+<td><button class="act mini" onclick="previewItem('${i.id}')">▶ 預覽</button> <button class="dl mini" onclick="downloadItemFilm('${i.id}')">⬇ 成片</button> <button class="dl mini" onclick="downloadItemPackage('${i.id}')">⬇ 製作包</button> <button class="dl mini" onclick="downloadItemSRT('${i.id}')">⬇ SRT</button> <button class="ghost mini" onclick="viewItem('${i.id}')">查看</button> <button class="ghost mini" onclick="editItem('${i.id}')">編輯</button> <button class="ghost mini" onclick="setStatus('${i.id}','待審核')">送審</button> <button class="act mini" onclick="setStatus('${i.id}','已核准')">核准</button> <button class="danger mini" onclick="delItem('${i.id}')">刪除</button></td></tr>`},11,x=>x.i)}
 function scriptCounts(){const c={'全部':items.length,'有問題':0,'沒問題':0,'待確認':0,'待審核':0};
 items.forEach(i=>{c[problemOf(i)]++;if(i.status==='待審核')c['待審核']++});return c}
 window.setProblem=(id,v)=>{const i=items.find(x=>x.id===id);i.problem=v;i.updated=today();save();render()};
@@ -297,6 +397,7 @@ modal(`<div class="row" style="justify-content:space-between;margin:0 0 10px"><h
 <div class="meta" style="margin-top:10px">${esc(i.type)}｜${esc(i.axis)}｜${esc(i.status)}｜審核：${reviewOf(i)}｜問題：${problemOf(i)}｜創作時間：${fmtCreated(i)}<br>${esc(i.note||'')}</div>
 <div class="meta" style="margin-top:10px">點版本切換播放：</div>
 <div style="margin-top:4px">${VERS.map(v=>{const has=!!vu[v[0]];return `<button class="ver ${has?'avail':''} ${active===v[0]?'active':''}" onclick="versionClick('${i.id}','${v[0]}','${v[1]}',${has?1:0})" title="${has?'播放'+v[1]:'未製作'}">${v[1]}${has?(active===v[0]?' ▶':' ✓'):' 未製作'}</button>`}).join('')}</div>
+<div class="dlbar"><span class="lab">⬇ 下載編輯</span><button class="dl" onclick="downloadItemFilm('${i.id}')">下載成片</button><button class="dl" onclick="downloadItemPackage('${i.id}')">下載製作包</button><button class="dl" onclick="downloadItemSRT('${i.id}')">下載字幕 SRT</button></div>
 <div class="row"><a class="btnlink act" href="${esc(driveFor(i))}" target="_blank" rel="noopener">開啟 Drive 資料夾</a><button class="ghost" onclick="closeModal();editItem('${i.id}');go('劇本庫')">編輯／設定預覽網址</button>${i.status==='待審核'?`<button class="act" onclick="setStatus('${i.id}','已核准');closeModal()">核准</button><button class="danger" onclick="setStatus('${i.id}','退回修改');closeModal()">退回</button>`:''}</div>`)};
 window.viewItem=id=>previewItem(id);
 window.setScriptFilter=f=>{scriptFilter=f;render()};
@@ -331,7 +432,7 @@ window.setSchedType=v=>{schedType=v;render()};
 function weekTodos(){const now=new Date(),end=new Date(now.getTime()+7*864e5);
 return items.filter(i=>{const d=i.date?new Date(i.date+'T00:00:00'):null;
 return (d&&d>=new Date(now.toDateString())&&d<=end)||i.status==='待審核'||i.status==='製作中'||(i.status==='已核准'&&!i.date)})}
-function renderTabs(){$('#tabs').innerHTML=TABS.map(t=>{const n=t==='審核'?` (${items.filter(i=>i.status==='待審核').length})`:'';return `<button class="${tab===t?'on':''}" onclick="go('${t}')">${t}${n}</button>`}).join('')}
+function renderTabs(){const pt=document.getElementById('pageTitle');if(pt)pt.textContent=tab;const cd=document.getElementById('cdDays');if(cd)cd.textContent=days();$('#tabs').innerHTML=TABS.map(t=>{const n=t==='審核'?` (${items.filter(i=>i.status==='待審核').length})`:'';return `<button class="${tab===t?'on':''}" onclick="go('${t}')">${t}${n}</button>`}).join('')}
 window.go=t=>{tab=t;render()};
 function itemForm(){const e=items.find(i=>i.id===editId)||{};return `<form class="card" onsubmit="return saveItem(event)"><h3>${editId?'編輯項目':'新增項目'}</h3><div class="cols">
 <div><label>標題</label><input name="title" required value="${esc(e.title||'')}" style="width:100%"></div>
@@ -350,7 +451,7 @@ window.delItem=id=>{if(confirm('確定刪除此項目？')){items=items.filter(i
 window.setStatus=(id,st)=>{const i=items.find(x=>x.id===id);i.status=st;i.updated=today();save();render()};
 window.toggleVer=(id,k)=>{const i=items.find(x=>x.id===id);i.versions[k]=i.versions[k]?0:1;i.updated=today();save();render()};
 function card(i,actions){return `<div class="card"><h3>${esc(i.title)}</h3><div class="meta">${esc(i.type)}｜${esc(i.axis)}${i.date?'｜'+esc(i.date):''}<br>${esc(i.note)}</div><div class="row">${badge(i.status)}</div>${actions||''}</div>`}
-function ops(i,extra){return `<button class="act mini" onclick="previewItem('${i.id}')">▶ 預覽</button> <button class="ghost mini" onclick="viewItem('${i.id}')">查看</button> <button class="ghost mini" onclick="editItem('${i.id}');go('劇本庫')">編輯</button> ${extra||''}`}
+function ops(i,extra){return `<button class="act mini" onclick="previewItem('${i.id}')">▶ 預覽</button> <button class="dl mini" onclick="downloadItemFilm('${i.id}')" title="下載成片檔案">⬇ 成片</button> <button class="dl mini" onclick="downloadItemPackage('${i.id}')" title="下載製作包 JSON＋劇本簡報">⬇ 製作包</button> <button class="dl mini" onclick="downloadItemSRT('${i.id}')" title="下載字幕 SRT">⬇ SRT</button> <button class="ghost mini" onclick="viewItem('${i.id}')">查看</button> <button class="ghost mini" onclick="editItem('${i.id}');go('劇本庫')">編輯</button> ${extra||''}`}
 let vidFilter='全部',vidQuery='',vidSort='created',vidDir=1;
 let editPrefs={music:'A 窗邊的信・鋼琴與大提琴',sublang:'ja'};let playing=false,playPos=0,playTimer=null;try{Object.assign(editPrefs,JSON.parse(localStorage.getItem('sokyoEditPrefs'))||{})}catch(e){}
 if(!SUB_LANGS.find(x=>x[0]===editPrefs.sublang))editPrefs.sublang='ja';
@@ -379,10 +480,12 @@ window.vidSearch=v=>{vidQuery=v;render();const el=document.getElementById('vidQ'
 function render(){renderTabs();const app=$('#app');
 if(tab==='總覽'){const pend=items.filter(i=>i.status==='待審核'),appr=items.filter(i=>i.status==='已核准'||i.status==='已發布');
 app.innerHTML=`<div class="grid">
-<div class="card"><div class="meta">距 2027-08-08 開幕</div><div class="big">${days()} 天</div><div class="meta">ROHM Theatre Kyoto</div></div>
-<div class="card"><div class="meta">待審核</div><div class="big">${pend.length}</div><div class="row"><button class="act" onclick="go('審核')">前往審核</button></div></div>
-<div class="card"><div class="meta">已核准／已發布</div><div class="big">${appr.length}</div><div class="meta">三部曲、Reels 16支等</div></div>
-<div class="card"><div class="meta">全部項目</div><div class="big">${items.length}</div><div class="meta">7軸線・43部規劃原片</div></div></div>
+<div class="card"><div class="kpilab">距開幕 COUNTDOWN</div><div class="big">${days()} 天</div><div class="meta">ROHM Theatre Kyoto</div></div>
+<div class="card"><div class="kpilab">待審核 PENDING REVIEW</div><div class="big">${pend.length}</div><div class="row"><button class="act" onclick="go('審核')">前往審核</button></div></div>
+<div class="card"><div class="kpilab">已核准／已發布 APPROVED</div><div class="big">${appr.length}</div><div class="meta">三部曲、Reels 16支等</div></div>
+<div class="card"><div class="kpilab">全部項目 TOTAL</div><div class="big">${items.length}</div><div class="meta">7軸線・43部規劃原片</div></div></div>
+<h2>製作管線</h2><div class="funnel">${[['劇本規劃',items.filter(i=>productionStage(i)==='劇本規劃').length,'劇本庫'],['剪輯中',items.filter(i=>productionStage(i)==='剪輯中').length,'剪輯室'],['生成中',items.filter(i=>productionStage(i)==='生成中').length,'剪輯室'],['待審核',pend.length,'審核'],['已核准',items.filter(i=>i.status==='已核准').length,'交接'],['已發布',items.filter(i=>i.status==='已發布').length,'排程']].map(x=>`<button class="fstage" onclick="go('${x[2]}')"><div class="n">${x[1]}</div><div class="l">${x[0]}</div><div class="bar"><i style="width:${items.length?Math.round(x[1]/items.length*100):0}%"></i></div></button>`).join('')}</div>
+<h2>未來 14 天</h2><div class="calstrip">${Array.from({length:14},(_,k)=>{const d=new Date();d.setDate(d.getDate()+k);const iso=d.toISOString().slice(0,10);const ev=items.filter(i=>i.date===iso);const wk=['週日','週一','週二','週三','週四','週五','週六'][d.getDay()];const pub=[1,3,5,0].includes(d.getDay())?'Reels 19:30':'';return `<div class="calday ${k===0?'today':''}"><div class="w">${wk}${k===0?' · 今天':''}</div><div class="d">${d.getMonth()+1}/${d.getDate()}</div><div class="e">${ev.length?ev.map(i=>esc(i.title)).join('<br>'):pub||'—'}</div></div>`}).join('')}</div>
 <h2>待審核佇列</h2><div class="tblwrap"><table class="plan"><thead><tr><th>預覽</th><th>項目</th><th>類型/軸線</th><th>狀態</th><th>問題</th><th>創作時間</th><th>操作</th></tr></thead><tbody>
 ${pend.map(i=>`<tr><td><div class="thumb2" onclick="previewItem('${i.id}')">▶</div></td><td><b>${esc(i.title)}</b><div class="meta">${esc(i.note||'')}</div></td><td>${esc(i.type)}｜${esc(i.axis)}</td><td>${badge(i.status)}</td><td>${problemOf(i)}</td><td>${fmtCreated(i)}</td><td>${ops(i)}</td></tr>`).join('')||'<tr><td colspan="7" class="note">目前沒有待審核項目。</td></tr>'}</tbody></table></div>
 <div class="row"><button class="ghost" onclick="go('影片庫')">影片庫</button><button class="ghost" onclick="go('剪輯室')">剪輯室</button><button class="ghost" onclick="go('排程')">排程規劃</button><a class="btnlink ghost" href="https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1" target="_blank" rel="noopener">Drive 完整專案</a><a class="btnlink ghost" href="https://kyotoartsfestival.com/zh-hant" target="_blank" rel="noopener">官方網站</a></div>
@@ -425,7 +528,8 @@ ${groupedRows('剪輯室',editList,(i)=>`<tr class="${i.id===currentProjectId?'n
 <select onchange="switchProject(this.value)" style="min-width:280px">${items.map(i=>`<option value="${i.id}" ${i.id===currentProjectId?'selected':''}>${esc(i.title)}（${esc(i.type)}｜${esc(i.status)}）</option>`).join('')}</select>
 <span class="note">${shots.length} 鏡｜總長 ${fmtTC(total)}｜已匯入片段 ${done}/${shots.length}｜待生成 ${shots.filter(x=>x.status==='待生成').length}｜生成中 ${shots.filter(x=>x.status==='生成中').length}｜待審核 ${shots.filter(x=>x.status==='待審核').length}</span></div>
 <p class="note">製作流程：編輯分鏡 → 一鍵送出製作任務（下載製作包＋複製任務簡報給布丁後台生成）→ 已有成片的專案上方直接播放真實影片；尚無成片才顯示分鏡預覽。生成完成把片段網址貼回各鏡頭 → 順序播放檢查 → 送審。</p>
-<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))"><div>
+<div class="dlbar"><span class="lab">⬇ 下載編輯</span><button class="dl" onclick="downloadItemFilm(currentProjectId)">下載成片</button><button class="dl" onclick="downloadItemPackage(currentProjectId)">下載製作包（JSON＋劇本簡報）</button><button class="dl" onclick="downloadItemSRT(currentProjectId)">下載字幕 SRT</button><span class="note">需要編輯時下載到本機剪輯，系統負責管理、預覽、審核與排程。</span></div>
+<div class="editgrid"><div>
 <div class="preview ${hasFilm||s.clipUrl?'has-video':'no-video'}" id="shotPreview">${clipHtml}${hasFilm||s.clipUrl?`<div class="vbadge">▶ 成片預覽｜${esc(proj.title)}｜${esc(s.clipUrl?'鏡頭片段':projectVideoVersion(proj))}</div>`:`<div class="tc"><span>${esc(s.code)}　${esc(s.name)}</span><span>分鏡預覽</span></div><div class="noFilm"><b style="font-size:20px;color:var(--gold2)">尚無成片</b><div class="meta">此為劇本規劃分鏡，生成後將在此播放真實影片</div></div><div class="cap">${esc(subText||s.dialogue||'')}</div><div class="tc"><span>${fmtTC(playPos)} / ${fmtTC(total)}</span><span>${esc(s.closeup||s.note||'')}</span></div>`}</div>
 <div class="shotInfo" id="shotInfo"><span class="range" id="playRange">${esc(s.code)}｜${fmtTC(rangeStart)}–${fmtTC(rangeEnd)}</span>　<b id="playTitle">${esc(s.name)}</b>
 <div class="sub" id="playCap">${esc(editPrefs.sublang==='clean'?'（無字幕母版）':(subText||'（此鏡尚無此語言字幕）'))}</div>
@@ -454,8 +558,8 @@ ${[['ja','日文'],['zh','繁中'],['en','EN'],['ko','한국어'],['th','ไท�
 ${shots.map((x,idx)=>{let rs=0;for(let i=0;i<idx;i++)rs+=+shots[i].dur;return `<tr class="shotrow ${x.id===s.id?'now':''}" data-shot-row="${x.id}" onclick="selectShot('${x.id}','preview')"><td><b>${esc(x.code)}</b></td><td class="num">${fmtTC(rs)}–${fmtTC(rs+ +x.dur)}</td><td><b>${esc(x.name)}</b></td><td class="num">${x.dur}秒</td><td>${esc(x.dialogue||'—')}</td><td>${esc(x.closeup||'—')}</td><td>${esc(x.cam)}</td><td>${esc(x.trans)}</td><td>${esc(x.music)}</td>
 <td><select onclick="event.stopPropagation()" onchange="setShotStatus('${x.id}',this.value)">${SHOT_STATUSES.map(st=>`<option ${x.status===st?'selected':''}>${st}</option>`).join('')}</select><div class="st-${x.status}">${x.status}</div></td>
 <td>${x.clipUrl?'<span class="badge ok">有片段</span>':'<span class="badge warn">未匯入</span>'}</td>
-<td style="white-space:nowrap"><button class="act mini" onclick="event.stopPropagation();selectShot('${x.id}','preview')">▶</button> <button class="ghost mini" onclick="event.stopPropagation();selectShot('${x.id}','edit')">編輯</button> <button class="ghost mini" onclick="event.stopPropagation();moveShot('${x.id}',-1)" title="上移">↑</button> <button class="ghost mini" onclick="event.stopPropagation();moveShot('${x.id}',1)" title="下移">↓</button> <button class="ghost mini" onclick="event.stopPropagation();selShot='${x.id}';splitShot()">分割</button> <button class="ghost mini" onclick="event.stopPropagation();selShot='${x.id}';dupShot()">複製</button> <button class="danger mini" onclick="event.stopPropagation();selShot='${x.id}';delShot()">刪除</button></td></tr>`}).join('')}</tbody></table></div>
-<h2>時間軸（點片段跳到該鏡）</h2>${[['畫面','v',x=>x.code+' '+x.name],['原聲','a',x=>'♪ '+x.music],['字幕','s',x=>editPrefs.sublang==='clean'?'（無字幕）':(x.subs[editPrefs.sublang]||x.dialogue||'')]].map(tr=>`<div class="track"><div class="lab">${tr[0]}</div>${shots.map(x=>`<div class="seg ${tr[1]} ${x.id===s.id?'on':''}" data-shot-seg="${x.id}" style="flex:${x.dur}" title="${esc(x.code+' '+x.name)}" onclick="jumpToShot('${x.id}')">${esc(tr[2](x))}</div>`).join('')}</div>`).join('')}`}
+<td style="white-space:nowrap"><button class="act mini" onclick="event.stopPropagation();selectShot('${x.id}','preview')">▶</button> <button class="ghost mini" onclick="event.stopPropagation();selectShot('${x.id}','edit')">編輯</button> <button class="ghost mini" onclick="event.stopPropagation();moveShot('${x.id}',-1)" title="上移">↑</button> <button class="ghost mini" onclick="event.stopPropagation();moveShot('${x.id}',1)" title="下移">↓</button> <button class="ghost mini" onclick="event.stopPropagation();selShot='${x.id}';splitShot()">分割</button> <button class="ghost mini" onclick="event.stopPropagation();selShot='${x.id}';dupShot()">複製</button> <button class="danger mini" onclick="event.stopPropagation();selShot='${x.id}';delShot()">刪除</button> <button class="dl mini" onclick="event.stopPropagation();downloadShotPackage('${x.id}')" title="下載此鏡製作包">⬇ 製作包</button>${x.clipUrl?` <button class="dl mini" onclick="event.stopPropagation();downloadClipUrl('${esc(x.clipUrl)}')" title="下載此鏡片段">⬇ 片段</button>`:''}</td></tr>`}).join('')}</tbody></table></div>
+<h2>時間軸（點片段跳到該鏡）</h2><div class="timeline">${[['畫面','v',x=>x.code+' '+x.name],['原聲','a',x=>'♪ '+x.music],['字幕','s',x=>editPrefs.sublang==='clean'?'（無字幕）':(x.subs[editPrefs.sublang]||x.dialogue||'')]].map(tr=>`<div class="track"><div class="lab">${tr[0]}</div>${shots.map(x=>`<div class="seg ${tr[1]} ${x.id===s.id?'on':''}" data-shot-seg="${x.id}" style="flex:${x.dur}" title="${esc(x.code+' '+x.name)}" onclick="jumpToShot('${x.id}')">${esc(tr[2](x))}</div>`).join('')}</div>`).join('')}</div>`}
 
 else if(tab==='審核'){const pendBase=items.filter(i=>i.status==='待審核');const pend=applyF('審核',pendBase);
 app.innerHTML=`<p class="note">逐支審查：先點預覽觀看，核准後才進 Hermes 交接清單；退回請編輯備註寫明修改意見。</p>${filterBar('審核',pendBase,pend.length)}
@@ -596,6 +700,34 @@ const srt=shots.map((s,i)=>{const a=t;t+=+s.dur;return (i+1)+'\n'+fmt(a)+' --> '
 downloadFile('sokyo-'+lang+'.srt',srt);showToast('SRT 已下載（'+lang+'）','ok')};
 
 render();
+
+
+/* ===== 下載編輯工作流 + 全域搜尋 ===== */
+window.globalSearch=v=>{fstate('劇本庫').q=v;if(tab!=='劇本庫')tab='劇本庫';render();const g=document.getElementById('globalQ');if(g&&document.activeElement!==g)g.focus()};
+function driveFileId(u){const m=String(u||'').match(/drive\.google\.com\/file\/d\/([\w-]+)/);return m?m[1]:''}
+function filmDownloadUrl(i){const vu=i.versionsUrl||{};for(const k of['zh','ja','en','clean','tw','ko','th']){const id=driveFileId(vu[k]);if(id)return 'https://drive.google.com/uc?export=download&id='+id}
+const id=driveFileId(i.previewUrl);if(id)return 'https://drive.google.com/uc?export=download&id='+id;
+if(i.previewUrl&&/\.mp4($|\?)/i.test(i.previewUrl))return i.previewUrl;return ''}
+window.downloadItemFilm=id=>{const i=items.find(x=>x.id===id);if(!i)return;const u=filmDownloadUrl(i);
+if(u){window.open(u,'_blank','noopener');showToast('開始下載成片：'+i.title+'（雲端檔案）','ok')}
+else{window.open(driveFor(i),'_blank','noopener');showToast('此項目尚無成片檔案，已開啟 Drive 資料夾','bad')}};
+window.downloadClipUrl=u=>{const id=driveFileId(u);window.open(id?'https://drive.google.com/uc?export=download&id='+id:u,'_blank','noopener');showToast('開始下載片段','ok')};
+function shotsForItem(i){const sh=editProjects[i.id];return Array.isArray(sh)&&sh.length?sh:templateShots(i)}
+function srtForItem(i,lang){lang=lang||editPrefs.sublang;if(lang==='clean')lang='zh';let t=0;const fmt=sec=>{sec=Math.max(0,sec);const h=String(Math.floor(sec/3600)).padStart(2,'0'),m=String(Math.floor(sec%3600/60)).padStart(2,'0'),x=String(Math.floor(sec%60)).padStart(2,'0');return h+':'+m+':'+x+',000'};
+return shotsForItem(i).map((x,n)=>{const a=t;t+=+x.dur||0;const txt=(x.subs&&x.subs[lang])||x.dialogue||x.cap||x.name;return (n+1)+'\n'+fmt(a)+' --> '+fmt(t)+'\n'+txt+'\n'}).join('\n')}
+window.downloadItemSRT=id=>{const i=items.find(x=>x.id===id);if(!i)return;downloadFile(i.title+'_'+editPrefs.sublang+'.srt',srtForItem(i),'text/plain;charset=utf-8');showToast('字幕 SRT 已下載：'+i.title,'ok')};
+function packageForItem(i){let t=0;return{system:'奏響製作管理系統 v2',exportedAt:new Date().toISOString(),project:{title:i.title,type:i.type,axis:i.axis,status:i.status,createdAt:i.createdAt,note:i.note,drive:driveFor(i),filmDownload:filmDownloadUrl(i)||null,versionsUrl:i.versionsUrl||{}},
+spec:{festival:'奏響 国際芸術音楽祭 ARTS & MUSIC FESTIVAL KYOTO',dates:'2027.08.08-10',venue:'ROHM Theatre Kyoto',workflow:'STEP1日文版確認→STEP2日文旁白各語字幕→STEP3台灣國語版；單一旁白；聲音選角對齊；音樂連續進Logo最後2-3秒淡出；情感特寫1.5-3秒；場域真實性優先'},
+shots:shotsForItem(i).map(x=>{const a=t;t+=+x.dur||0;return{code:x.code,name:x.name,start:a,end:t,dur:+x.dur,dialogue:x.dialogue,closeup:x.closeup,cameraPrompt:x.cam,transition:x.trans,music:x.music,status:x.status,clipUrl:x.clipUrl||null,subs:x.subs}}),
+srt:{ja:srtForItem(i,'ja'),zh:srtForItem(i,'zh'),en:srtForItem(i,'en'),ko:srtForItem(i,'ko'),th:srtForItem(i,'th')}}}
+window.downloadItemPackage=id=>{const i=items.find(x=>x.id===id);if(!i)return;const pk=packageForItem(i);
+downloadFile(i.title+'_製作包.json',JSON.stringify(pk,null,2),'application/json;charset=utf-8');
+const brief=i.title+' 製作簡報\n類型：'+i.type+'｜軸線：'+i.axis+'｜狀態：'+i.status+'\n備註：'+(i.note||'')+'\nDrive：'+driveFor(i)+'\n成片下載：'+(filmDownloadUrl(i)||'尚無成片')+'\n\n分鏡：\n'+pk.shots.map(x=>x.code+' '+x.name+'（'+x.dur+'秒）台詞：'+(x.dialogue||'—')+'｜特寫：'+(x.closeup||'—')+'｜運鏡：'+x.cameraPrompt).join('\n')+'\n\n規範：'+pk.spec.workflow;
+setTimeout(()=>downloadFile(i.title+'_劇本簡報.txt',brief,'text/plain;charset=utf-8'),350);
+showToast('製作包已下載：JSON＋劇本簡報（含五語 SRT 內嵌）','ok')};
+window.downloadShotPackage=shotId=>{const proj=currentProject();const x=shots.find(y=>y.id===shotId);if(!x)return;
+downloadFile(proj.title+'_'+x.code+'_製作包.json',JSON.stringify({project:proj.title,shot:x,srt:srtForItem(proj)},null,2),'application/json;charset=utf-8');
+showToast('此鏡製作包已下載：'+x.code+' '+x.name,'ok')};
 
 /* ===== 雲端同步：GitHub data.json =====
    Token 只存在這台裝置的 localStorage，絕不寫進程式碼或 data.json。
