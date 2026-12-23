@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-23T10:47:23.306Z",
+  "updatedAt": "2026-12-23T10:53:52.364Z",
   "items": [
     {
       "id": "i1001mxzyibh4",
@@ -690,7 +690,7 @@
       "title": "指揮棒落下之前",
       "type": "新原片",
       "axis": "引路人",
-      "status": "待審核",
+      "status": "已核准",
       "versions": {
         "ja": 1,
         "zh": 1,
@@ -714,7 +714,8 @@
         "th": "https://drive.google.com/file/d/1vnDtjaWCqAy1TrxZa0t7hXzUMrsW08wX/preview",
         "tw": "https://drive.google.com/file/d/1EiBr6cl50mE82nIh5Z675SRjyf10LQH1/preview",
         "clean": "https://drive.google.com/file/d/1lRf8qPog-7DK8EK4NZdsj3r7OZpo3KL9/preview"
-      }
+      },
+      "updated": "2026-12-23"
     },
     {
       "id": "i1024mxzyibh4",
