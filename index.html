@@ -394,9 +394,9 @@ function modal(html){closeModal();const d=document.createElement('div');d.classN
 function playerHtml(i,urlOverride){const u=(urlOverride||i.previewUrl||'').trim();
 if(/\.mp4(\?|$)/i.test(u))return `<video controls autoplay src="${esc(u)}"></video>`;
 let m=u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]+)/);if(m)return `<iframe allowfullscreen src="https://www.youtube.com/embed/${m[1]}?autoplay=1"></iframe>`;
-m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/);if(m)return `<iframe allowfullscreen allow="autoplay; encrypted-media; picture-in-picture" src="https://drive.google.com/file/d/${m[1]}/preview${ap}"></iframe>`;
-return `<div class="cover"><div style="font-size:44px">▶</div><b style="font-size:20px">${esc(i.title)}</b><span class="meta">尚未設定可直接播放的預覽網址<br>點下方開啟 Drive 資料夾觀看，或編輯此項目貼上 mp4／YouTube／Drive 檔案網址</span></div>`}
-window.previewItem=(id,verKey)=>{const i=items.find(x=>x.id===id);const vu=i.versionsUrl||{};
+m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/);if(m)return `<iframe allowfullscreen allow="autoplay; encrypted-media; picture-in-picture" src="https://drive.google.com/file/d/${m[1]}/preview?autoplay=1"></iframe>`;
+return `<div class="cover"><div style="font-size:44px">▶</div><b style="font-size:20px">${esc(i.title)}</b><span class="meta">尚無成片，尚未設定可直接播放的預覽網址<br>此為劇本規劃項目，生成後將在此播放真實影片；或編輯此項目貼上 mp4／YouTube／Drive 檔案網址</span></div>`}
+window.previewItem=(id,verKey)=>{const i=items.find(x=>x.id===id);if(!i){showToast('找不到此項目，無法預覽','bad');return}const vu=i.versionsUrl||{};
 let active=verKey&&vu[verKey]?verKey:null;
 if(!active){const cur=Object.keys(vu).find(k=>vu[k]===i.previewUrl);active=cur||(vu.zh?'zh':vu.ja?'ja':Object.keys(vu)[0]||null)}
 const activeLabel=active?(VERS.find(v=>v[0]===active)||[])[1]:'';
