@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "updatedAt": "2026-12-23T10:34:26.354Z",
+  "version": 2,
+  "updatedAt": "2026-12-23T10:47:23.306Z",
   "items": [
     {
       "id": "i1001mxzyibh4",
@@ -658,7 +658,7 @@
       "title": "媽媽的行李箱",
       "type": "新原片",
       "axis": "守護者",
-      "status": "待審核",
+      "status": "已核准",
       "versions": {
         "ja": 1,
         "zh": 1,
@@ -682,7 +682,8 @@
         "th": "https://drive.google.com/file/d/13Ce0UE_eP_eX_r4oWsWIjXfq4Kd07kvo/preview",
         "tw": "https://drive.google.com/file/d/1771ZuMnDBpR6z61FXDamYhoQ-GFEphjd/preview",
         "clean": "https://drive.google.com/file/d/19Lfn__H4OFozWVp8EYKOTZ925CkRlBEh/preview"
-      }
+      },
+      "updated": "2026-12-23"
     },
     {
       "id": "i1023mxzyibh4",
@@ -992,70 +993,313 @@
       "code": "K001",
       "name": "開場 榮耀主張",
       "dur": 12,
+      "dialogue": "千年古都の舞台は、誰にでも灯らない。",
       "cap": "千年古都の舞台は、誰にでも灯らない。",
+      "closeup": "特寫：鳥居晨光",
       "note": "特寫：鳥居晨光",
       "cam": "緩慢推近",
-      "trans": "柔和溶解"
+      "trans": "柔和溶解",
+      "music": "連續背景音樂，台詞下輕壓",
+      "subs": {
+        "ja": "千年古都の舞台は、誰にでも灯らない。",
+        "zh": "",
+        "en": "",
+        "ko": "",
+        "th": ""
+      },
+      "status": "待生成",
+      "clipUrl": ""
     },
     {
       "id": "i1037mxzyibh4",
       "code": "K002",
       "name": "岡崎散步",
       "dur": 25,
+      "dialogue": "岡崎は京都の文化の心臓です。",
       "cap": "岡崎は京都の文化の心臓です。",
+      "closeup": "",
       "note": "",
       "cam": "緩慢推近",
-      "trans": "柔和溶解"
+      "trans": "柔和溶解",
+      "music": "連續背景音樂，台詞下輕壓",
+      "subs": {
+        "ja": "岡崎は京都の文化の心臓です。",
+        "zh": "",
+        "en": "",
+        "ko": "",
+        "th": ""
+      },
+      "status": "待生成",
+      "clipUrl": ""
     },
     {
       "id": "i1038mxzyibh4",
       "code": "K003",
       "name": "場館開箱 電子證",
       "dur": 20,
+      "dialogue": "電子証で受付し、舞台へ。",
       "cap": "電子証で受付し、舞台へ。",
+      "closeup": "特寫：QR掃描",
       "note": "特寫：QR掃描",
       "cam": "緩慢推近",
-      "trans": "柔和溶解"
+      "trans": "柔和溶解",
+      "music": "連續背景音樂，台詞下輕壓",
+      "subs": {
+        "ja": "電子証で受付し、舞台へ。",
+        "zh": "",
+        "en": "",
+        "ko": "",
+        "th": ""
+      },
+      "status": "待生成",
+      "clipUrl": ""
     },
     {
       "id": "i1039mxzyibh4",
       "code": "K004",
       "name": "報名快訊",
       "dur": 15,
+      "dialogue": "申込受付中。",
       "cap": "申込受付中。",
+      "closeup": "",
       "note": "",
       "cam": "緩慢推近",
-      "trans": "柔和溶解"
+      "trans": "柔和溶解",
+      "music": "連續背景音樂，台詞下輕壓",
+      "subs": {
+        "ja": "申込受付中。",
+        "zh": "",
+        "en": "",
+        "ko": "",
+        "th": ""
+      },
+      "status": "待生成",
+      "clipUrl": ""
     },
     {
       "id": "i1040mxzyibh4",
       "code": "K005",
       "name": "款待的人們",
       "dur": 30,
+      "dialogue": "私たちが準備するのは、もてなしです。",
       "cap": "私たちが準備するのは、もてなしです。",
+      "closeup": "特寫：禮物包裝",
       "note": "特寫：禮物包裝",
       "cam": "緩慢推近",
-      "trans": "柔和溶解"
+      "trans": "柔和溶解",
+      "music": "連續背景音樂，台詞下輕壓",
+      "subs": {
+        "ja": "私たちが準備するのは、もてなしです。",
+        "zh": "",
+        "en": "",
+        "ko": "",
+        "th": ""
+      },
+      "status": "待生成",
+      "clipUrl": ""
     },
     {
       "id": "i1041mxzyibh4",
       "code": "K006",
       "name": "京都餐桌",
       "dur": 18,
+      "dialogue": "京都の味も、もてなしの一部。",
       "cap": "京都の味も、もてなしの一部。",
+      "closeup": "特寫：抹茶泡沫",
       "note": "特寫：抹茶泡沫",
       "cam": "緩慢推近",
-      "trans": "柔和溶解"
+      "trans": "柔和溶解",
+      "music": "連續背景音樂，台詞下輕壓",
+      "subs": {
+        "ja": "京都の味も、もてなしの一部。",
+        "zh": "",
+        "en": "",
+        "ko": "",
+        "th": ""
+      },
+      "status": "待生成",
+      "clipUrl": ""
     },
     {
       "id": "i1042mxzyibh4",
       "code": "K007",
       "name": "結尾 金色Logo",
       "dur": 10,
+      "dialogue": "京都で会いましょう。",
       "cap": "京都で会いましょう。",
+      "closeup": "音樂延續淡出",
       "note": "音樂延續淡出",
       "cam": "緩慢推近",
-      "trans": "柔和溶解"
+      "trans": "柔和溶解",
+      "music": "連續背景音樂，台詞下輕壓",
+      "subs": {
+        "ja": "京都で会いましょう。",
+        "zh": "",
+        "en": "",
+        "ko": "",
+        "th": ""
+      },
+      "status": "待生成",
+      "clipUrl": ""
     }
-  ]
+  ],
+  "editProjects": {
+    "i1024mxzyibh4": [
+      {
+        "id": "i1036mxzyibh4",
+        "code": "K001",
+        "name": "開場 榮耀主張",
+        "dur": 12,
+        "dialogue": "千年古都の舞台は、誰にでも灯らない。",
+        "cap": "千年古都の舞台は、誰にでも灯らない。",
+        "closeup": "特寫：鳥居晨光",
+        "note": "特寫：鳥居晨光",
+        "cam": "緩慢推近",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "千年古都の舞台は、誰にでも灯らない。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1037mxzyibh4",
+        "code": "K002",
+        "name": "岡崎散步",
+        "dur": 25,
+        "dialogue": "岡崎は京都の文化の心臓です。",
+        "cap": "岡崎は京都の文化の心臓です。",
+        "closeup": "",
+        "note": "",
+        "cam": "緩慢推近",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "岡崎は京都の文化の心臓です。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1038mxzyibh4",
+        "code": "K003",
+        "name": "場館開箱 電子證",
+        "dur": 20,
+        "dialogue": "電子証で受付し、舞台へ。",
+        "cap": "電子証で受付し、舞台へ。",
+        "closeup": "特寫：QR掃描",
+        "note": "特寫：QR掃描",
+        "cam": "緩慢推近",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "電子証で受付し、舞台へ。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1039mxzyibh4",
+        "code": "K004",
+        "name": "報名快訊",
+        "dur": 15,
+        "dialogue": "申込受付中。",
+        "cap": "申込受付中。",
+        "closeup": "",
+        "note": "",
+        "cam": "緩慢推近",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "申込受付中。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1040mxzyibh4",
+        "code": "K005",
+        "name": "款待的人們",
+        "dur": 30,
+        "dialogue": "私たちが準備するのは、もてなしです。",
+        "cap": "私たちが準備するのは、もてなしです。",
+        "closeup": "特寫：禮物包裝",
+        "note": "特寫：禮物包裝",
+        "cam": "緩慢推近",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "私たちが準備するのは、もてなしです。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1041mxzyibh4",
+        "code": "K006",
+        "name": "京都餐桌",
+        "dur": 18,
+        "dialogue": "京都の味も、もてなしの一部。",
+        "cap": "京都の味も、もてなしの一部。",
+        "closeup": "特寫：抹茶泡沫",
+        "note": "特寫：抹茶泡沫",
+        "cam": "緩慢推近",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都の味も、もてなしの一部。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      },
+      {
+        "id": "i1042mxzyibh4",
+        "code": "K007",
+        "name": "結尾 金色Logo",
+        "dur": 10,
+        "dialogue": "京都で会いましょう。",
+        "cap": "京都で会いましょう。",
+        "closeup": "音樂延續淡出",
+        "note": "音樂延續淡出",
+        "cam": "緩慢推近",
+        "trans": "柔和溶解",
+        "music": "連續背景音樂，台詞下輕壓",
+        "subs": {
+          "ja": "京都で会いましょう。",
+          "zh": "",
+          "en": "",
+          "ko": "",
+          "th": ""
+        },
+        "status": "待生成",
+        "clipUrl": ""
+      }
+    ]
+  },
+  "currentProjectId": "i1024mxzyibh4"
 }
