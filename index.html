@@ -422,6 +422,9 @@ const DURATION_SEED={'第一章 主任宣布京都音樂祭':61.9,'第二章 入
 function plannedDurationFor(i){const t=String(i.type||'');
 if(i.axis==='京都的款待'||String(i.title||'').startsWith('京都的款待'))return{min:75,max:95,label:'01:15–01:35'};
 if(/奏響京都 EP2[3-7]/.test(String(i.title||'')))return{min:300,max:480,label:'05:00–08:00'};
+if(i.axis==='京都學校交流')return{min:120,max:240,label:'02:00–04:00'};
+if(i.axis==='國際志工專案')return{min:90,max:150,label:'01:30–02:30'};
+if(i.axis==='執行委員會日常工作')return{min:60,max:90,label:'01:00–01:30'};
 if(t.includes('主持人'))return{min:480,max:720,label:'08:00–12:00'};
 if(t==='Reels'||t.includes('Reels'))return{min:15,max:30,label:'00:15–00:30'};
 return{min:70,max:90,label:'01:10–01:30'}}
@@ -511,7 +514,43 @@ const eps=[["奏響京都 EP1《站上京都的音樂廳，這些孩子準備好
 (list||[]).forEach(i=>{if(i&&String(i.title||'').startsWith('京都的款待 EP')&&(i.axis!=='京都的款待'||i.type!=='主持人節目')){i.axis='京都的款待';i.type='主持人節目';changed=true}});
 return changed}
 function ensureKyotoSeries(list){let changed=false;const eps=[["京都的款待 EP1 穿越京都，抵達舞台", "製作中", "STEP1日文版製作中，慢速穿越京都至ROHM，待審核"], ["京都的款待 EP2 巷弄裡的新天地", "劇本中", "祇園/先斗町/石塀小路"], ["京都的款待 EP3 京都的餐桌", "劇本中", "錦市場/湯豆腐/抹茶/京料理"], ["京都的款待 EP4 神社與寺院的禮儀", "劇本中", "平安神宮/伏見稻荷/清水寺禮儀"], ["京都的款待 EP5 岡崎，舞台的鄰里", "劇本中", "ROHM周邊岡崎文化區"], ["京都的款待 EP6 京都四季", "劇本中", "櫻綠楓雪"], ["京都的款待 EP7 職人的手", "劇本中", "清水燒/西陣織/和菓子"], ["京都的款待 EP8 家長的京都", "劇本中", "家長行程與觀演"], ["京都的款待 EP9 學生的一天", "劇本中", "文化體驗與安全"], ["京都的款待 EP10 抵達京都實用指南", "劇本中", "交通/飯店/樂器/天氣"], ["京都的款待 EP11 出發前，京都見", "劇本中", "倒數/電子證/款待"], ["京都的款待 EP12 京都，我們來了", "劇本中", "現場抵達開幕"]];eps.forEach(e=>{if(!(list||[]).some(x=>x&&x.title===e[0])){list.push({id:nid(),title:e[0],type:'主持人節目',axis:'京都的款待',status:e[1],versions:{ja:0,zh:0,en:0,ko:0,th:0,tw:0,clean:0,cover:0},date:'',note:e[2]+'｜規劃片長75-95秒',createdAt:'2026-12-23T21:47:00+08:00',updated:'2026-12-23',durationPlanned:{min:75,max:95,label:'01:15–01:35'}});changed=true}});return changed}
-const _migPending=ensurePendingSourceFilms(items),_migPilot=migratePilotReview(items),_migContent=migrateContentTypes(items),_migHost=ensureHostSeries(items),_migKyoto=ensureKyotoSeries(items),_migEp1=ensureKyotoEP1(items),_migEp2=ensureKyotoEP2(items),_migHostEp1=ensureHostEP1(items),_migDur=assignDurations(items);if(_migPending||_migPilot||_migContent||_migHost||_migKyoto||_migEp1||_migEp2||_migHostEp1||_migDur){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
+
+function ensureBranchAxes(list){let changed=false;if(!Array.isArray(list))return false;
+const eps=[
+['國際志工 EP1《誰能成為國際志工？》','國際志工專案','2027/01｜招募定位、崗位地圖、志工的一天預覽；條件以官方公告為準｜規劃片長90-150秒'],
+['國際志工 EP2《語言不是牆，是一座橋》','國際志工專案','2027/02｜翻譯志工陪孩子報到、找教室、安心上台｜規劃片長90-150秒'],
+['國際志工 EP3《培訓日：先學會款待》','國際志工專案','2027/03｜禮儀、安全、緊急聯絡、樂器與無障礙協助培訓｜規劃片長90-150秒'],
+['國際志工 EP4《接機的第一張笑臉》','國際志工專案','2027/04｜迎接、行李與樂器、第一句歡迎｜規劃片長90-150秒'],
+['國際志工 EP5《後台守護者》','國際志工專案','2027/05｜舞台邊、調音室、候場區的安靜工作｜規劃片長90-150秒'],
+['國際志工 EP6《陪你走進京都》','國際志工專案','2027/06｜文化體驗引路、神社禮儀、巷弄與美食陪伴｜規劃片長90-150秒'],
+['國際志工 EP7《倒數七天，志工集合》','國際志工專案','2027/07｜現場演練、崗位確認、團隊默契｜規劃片長90-150秒'],
+['國際志工 EP8《謝謝你們，讓京都更溫暖》','國際志工專案','2027/08｜現場精華、團員感謝、志工告別與傳承｜規劃片長90-150秒'],
+['京都學校交流 EP1《第一封信，寄到京都》','京都學校交流','2027/01｜兩校第一次聯繫、學生自我介紹、交換樂譜｜規劃片長2-4分鐘'],
+['京都學校交流 EP2《語言還不熟，音樂先懂了》','京都學校交流','2027/02｜視訊合奏、節奏遊戲、第一次聽見彼此｜規劃片長2-4分鐘'],
+['京都學校交流 EP3《京都學生的音樂課》','京都學校交流','2027/03｜京都學校音樂教室、社團與校園日常｜規劃片長2-4分鐘'],
+['京都學校交流 EP4《兩位指揮，一首曲子》','京都學校交流','2027/04｜指揮交流、選曲與排練方法互相學習｜規劃片長2-4分鐘'],
+['京都學校交流 EP5《午餐桌上的京都》','京都學校交流','2027/05｜學校午餐、飲食禮儀、學生聊天與文化交換｜規劃片長2-4分鐘'],
+['京都學校交流 EP6《我們一起排練》','京都學校交流','2027/06｜共同排練、聲部朋友、困難處互相幫忙｜規劃片長2-4分鐘'],
+['京都學校交流 EP7《出發前，京都朋友來信》','京都學校交流','2027/07｜行前期待、禮物準備、家長與校長祝福｜規劃片長2-4分鐘'],
+['京都學校交流 EP8《京都見，我的朋友》','京都學校交流','2027/08｜現場相遇、互相觀演／共同演出、告別與約定｜規劃片長2-4分鐘'],
+['執行委員會日常 EP1《會議桌上的三百天》','執行委員會日常工作','2027/01｜把三天拆成三百天的工作清單｜規劃片長60-90秒'],
+['執行委員會日常 EP2《走一遍孩子要走的路》','執行委員會日常工作','2027/01｜場館勘查：報到、後台、舞台、觀眾動線｜規劃片長60-90秒'],
+['執行委員會日常 EP3《飯店房間先替你看過》','執行委員會日常工作','2027/02｜住宿、早餐、集合點與家長休息區確認｜規劃片長60-90秒'],
+['執行委員會日常 EP4《一份禮物的誕生》','執行委員會日常工作','2027/02｜紀念禮物選品、打樣、包裝與溫度｜規劃片長60-90秒'],
+['執行委員會日常 EP5《電子證，嗶一聲的安心》','執行委員會日常工作','2027/03｜電子證設計、掃描測試、報到演練｜規劃片長60-90秒'],
+['執行委員會日常 EP6《餐桌上的過敏清單》','執行委員會日常工作','2027/03｜餐飲、素食、過敏與孩子飲食照顧｜規劃片長60-90秒'],
+['執行委員會日常 EP7《巴士時間表排到分鐘》','執行委員會日常工作','2027/04｜交通、樂器運送、集合與雨天備案｜規劃片長60-90秒'],
+['執行委員會日常 EP8《翻譯手冊裡的京都》','執行委員會日常工作','2027/04｜多語手冊、禮儀提醒、緊急聯絡卡｜規劃片長60-90秒'],
+['執行委員會日常 EP9《和廠商把細節對齊》','執行委員會日常工作','2027/05｜飯店、餐飲、交通、禮品與場館協調｜規劃片長60-90秒'],
+['執行委員會日常 EP10《倒數一百天的檢查表》','執行委員會日常工作','2027/05｜風險清單、備案、人力與物資盤點｜規劃片長60-90秒'],
+['執行委員會日常 EP11《演練日：假裝孩子已經到了》','執行委員會日常工作','2027/06｜全流程演練、志工崗位、突發應變｜規劃片長60-90秒'],
+['執行委員會日常 EP12《明天，京都見》','執行委員會日常工作','2027/07｜倒數、指揮中心、最後檢查與迎接｜規劃片長60-90秒']];
+eps.forEach(e=>{let i=list.find(x=>x&&x.title===e[0]);if(!i){i={id:nid(),title:e[0],type:'分支專案',axis:e[1],status:'劇本中',versions:{ja:0,zh:0,en:0,ko:0,th:0,tw:0,clean:0,cover:0},date:'',note:e[2],createdAt:'2026-12-24T10:38:00+08:00',updated:'2026-12-24'};list.push(i);changed=true}
+if(i.type!=='分支專案'||i.axis!==e[1]){i.type='分支專案';i.axis=e[1];changed=true}
+if(!i.branchAxesV1){i.branchAxesV1=1;if(!i.note)i.note=e[2];changed=true}
+if(!( +i.durationSec>0)){const pl=plannedDurationFor(i);if(!i.durationPlanned||i.durationPlanned.label!==pl.label){i.durationPlanned=pl;changed=true}}});
+return changed}
+const _migBranch=ensureBranchAxes(items),_migPending=ensurePendingSourceFilms(items),_migPilot=migratePilotReview(items),_migContent=migrateContentTypes(items),_migHost=ensureHostSeries(items),_migKyoto=ensureKyotoSeries(items),_migEp1=ensureKyotoEP1(items),_migEp2=ensureKyotoEP2(items),_migHostEp1=ensureHostEP1(items),_migDur=assignDurations(items);if(_migBranch||_migPending||_migPilot||_migContent||_migHost||_migKyoto||_migEp1||_migEp2||_migHostEp1||_migDur){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
 
 /* ===== 剪輯室製作模組：多專案分鏡 ===== */
 const PKEY='sokyoEditProjectsV2',CPKEY='sokyoCurrentProject';
@@ -581,14 +620,15 @@ function reviewOf(i){return i.status==='已核准'||i.status==='已發布'?'核�
 function ownerOf(i){return i.owner||(i.status==='已核准'?'Hermes':'布丁')}
 
 /* ===== 精準篩選：分面條件 + Reels 專屬 + 排序 + 儲存檢視 ===== */
-const TYPE_OPTS=['主持人影集節目','三部曲電影','原片短片','IG Reels','劇本規劃企劃'];
+const TYPE_OPTS=['主持人影集節目','分支專案','三部曲電影','原片短片','IG Reels','劇本規劃企劃'];
 const CONTENT_TYPES=[
 {key:'主持人影集節目',icon:'🎙️',desc:'兩大子系列：《奏響京都》EP0–EP27（28集）＋《京都的款待》EP1–EP12（12集）· 逐集審核',name:'集數名稱',axis:'節目單元',prog:'節目版本進度'},
+{key:'分支專案',icon:'🌿',desc:'三大分支同時進行：國際志工專案 EP1–EP8＋京都學校交流 EP1–EP8＋執行委員會日常工作 EP1–EP12，共 28 集',name:'集數名稱',axis:'分支軸線',prog:'分支版本進度'},
 {key:'三部曲電影',icon:'🎬',desc:'品牌主線電影 · 三章完整故事',name:'章節名稱',axis:'故事軸線',prog:'電影版本進度'},
 {key:'原片短片',icon:'🎞️',desc:'新劇本原創短片 · 先日文版審核',name:'短片名稱',axis:'故事軸線',prog:'STEP 版本進度'},
 {key:'IG Reels',icon:'📱',desc:'直式短影音 · 國際社群發布',name:'Reels 名稱',axis:'內容線／批次',prog:'Reels 版本進度'},
 {key:'劇本規劃企劃',icon:'📝',desc:'尚未開拍 · 軸線與企劃開發中',name:'企劃名稱',axis:'規劃軸線',prog:'企劃／製作進度'}];
-const AXIS_OPTS=['奏響京都','京都的款待','夢想者','引路人','守護者','京都','相遇','倒數現場','重聚傳承','跨軸線','三部曲'];
+const AXIS_OPTS=['奏響京都','京都的款待','國際志工專案','京都學校交流','執行委員會日常工作','夢想者','引路人','守護者','京都','相遇','倒數現場','重聚傳承','跨軸線','三部曲'];
 const STAGE_OPTS=['劇本規劃','剪輯中','生成中','待審核','已核准','已發布','退回修改'];
 const REVIEW_OPTS=['待審核','核准通過','退回修改','未送審'];
 const PROBLEM_OPTS=['有問題','待確認','沒問題'];
@@ -614,7 +654,7 @@ const FILTER_PAGES=['劇本庫','影片庫','剪輯室','審核','排程'];
 const FSTATE={},FCOLLAPSED={};
 function blankFilter(pg){return{type:'全部',status:'全部',axis:'全部',stage:'全部',review:'全部',month:'全部',complete:'全部',cover:'全部',problem:'全部',publish:'全部',dateState:'全部',reelsLine:'全部',batch:'全部',source:'全部',scheduleScope:pg==='排程'?'本週待辦':'全部',q:'',group:pg==='剪輯室'?'type':'none',sort:'default',dir:1,view:''}}
 function fstate(pg){if(!FSTATE[pg])FSTATE[pg]=blankFilter(pg);const f=FSTATE[pg];const b=blankFilter(pg);Object.keys(b).forEach(k=>{if(f[k]===undefined)f[k]=b[k]});return f}
-function typeNorm(i){return {'三部曲':'三部曲電影','三部曲電影':'三部曲電影','新原片':'原片短片','原片短片':'原片短片','Reels':'IG Reels','IG Reels':'IG Reels','主持人節目':'主持人影集節目','主持人':'主持人影集節目','主持人影集節目':'主持人影集節目','劇本規劃':'劇本規劃企劃','劇本規劃企劃':'劇本規劃企劃'}[i.type]||i.type}
+function typeNorm(i){return {'三部曲':'三部曲電影','三部曲電影':'三部曲電影','新原片':'原片短片','原片短片':'原片短片','Reels':'IG Reels','IG Reels':'IG Reels','主持人節目':'主持人影集節目','主持人':'主持人影集節目','主持人影集節目':'主持人影集節目','劇本規劃':'劇本規劃企劃','劇本規劃企劃':'劇本規劃企劃','分支專案':'分支專案'}[i.type]||i.type}
 function reelsLineOf(i){if(typeNorm(i)!=='IG Reels')return '非 Reels';const raw=String(i.reelsLine||i.contentLine||'').trim();const m=(raw||String(i.title||'')).match(/^([A-E])(?:\d|\s|線)/);return {'A':'A 夢想故事','B':'B 京都舞台','C':'C 專業權威','D':'D 參賽者共創','E':'E 倒數與現場'}[m?m[1]:'']||'未分類'}
 function batchOf(i){if(typeNorm(i)!=='IG Reels')return '非 Reels';const raw=String(i.batch||i.axis||'');if(/第一|第1|batch\s*1/i.test(raw))return '第一批';if(/第二|第2|batch\s*2/i.test(raw))return '第二批';const m=raw.match(/第\s*(\d+)\s*批/);return m?'第'+m[1]+'批':'未分批'}
 function sourceOf(i){if(typeNorm(i)!=='IG Reels')return '非 Reels';const direct=String(i.sourceFilm||i.sourceTitle||i.source||'').trim();if(direct)return direct;
@@ -743,6 +783,7 @@ return `<div class="typeTabs" role="tablist" aria-label="劇本庫內容類型">
 function scriptAxisCell(i){const t=typeNorm(i);
 if(t==='IG Reels')return `${esc(reelsLineOf(i))}<div class="meta">${esc(batchOf(i))}｜來源：${esc(sourceOf(i))}</div>`;
 if(t==='主持人影集節目')return `${esc(axisNorm(i))}<div class="meta">主持人子系列</div>`;
+if(t==='分支專案')return `${esc(axisNorm(i))}<div class="meta">分支軸線</div>`;
 if(t==='三部曲電影')return `品牌主線<div class="meta">三部曲</div>`;
 return esc(i.axis)}
 function scriptProgCell(i){const t=typeNorm(i);
@@ -761,7 +802,7 @@ return `<tr class="${cls}"><td><input type="checkbox" class="selbox" aria-label=
 <td><button class="act mini" onclick="previewItem('${i.id}')">▶ 預覽</button> <button class="dl mini" onclick="downloadItemFilm('${i.id}')">⬇ 成片</button> <button class="dl mini" onclick="downloadItemPackage('${i.id}')">⬇ 製作包</button> <button class="dl mini" onclick="downloadItemSRT('${i.id}')">⬇ SRT</button> <button class="ghost mini" onclick="viewItem('${i.id}')">查看</button> <button class="ghost mini" onclick="editItem('${i.id}')">編輯</button> <button class="ghost mini" onclick="setStatus('${i.id}','待審核')">送審</button> <button class="act mini" onclick="setStatus('${i.id}','已核准')">核准</button> <button class="danger mini" onclick="delItem('${i.id}')">刪除</button></td></tr>`}
 
 /* ===== 分類規劃標籤：點標籤開規劃卡 ===== */
-const PLAN_OF_TYPE={'主持人影集節目':'host','三部曲電影':'trilogy','原片短片':'source','IG Reels':'reels','劇本規劃企劃':'planning'};
+const PLAN_OF_TYPE={'主持人影集節目':'host','分支專案':'branch','三部曲電影':'trilogy','原片短片':'source','IG Reels':'reels','劇本規劃企劃':'planning'};
 const PLANS={
 host:{icon:'🎙️',title:'主持人影集節目｜整體規劃',sub:'兩大子系列並行：《奏響京都》28 集＋《京都的款待》12 集，共 40 集，置於劇本庫最上方。',
 pos:'像真正的電視節目：主持人帶觀眾認識京都會館周邊、景點文化、報名進度與專家講堂，並以「款待」呈現主委會為每個樂團做的準備。是連結原片、Reels 與招募轉換的節目中樞。',
@@ -787,6 +828,10 @@ schedule:['2026/12：EP1 已核准（日文版＋五語字幕＋台灣口語版�
 flow:'STEP 1 日文旁白版先審核 → STEP 2 日文旁白＋繁中／EN／KO／TH 字幕＋母版 → STEP 3 台灣口語旁白＋各語言字幕；每集必備封面，音樂連續到 Logo、最後 2–3 秒淡出；京都場域先對照真實參考（鳥居雙柱、ROHM 主廳）。',
 cadence:'每月主片節點發布並拆直式 Reels，交 Hermes／發送組依 manifest 順序排程。',
 details:[["旁白／主持定位與風格（城市是主角，聲音是款待主人）", ["本系列不以主持人臉孔為主，而以溫暖旁白帶觀眾穿越京都；旁白身分是款待主人與在地嚮導，不是觀光廣告配音，也不是旅遊網紅口吻。", "聲音：國際版溫暖成年女聲日文旁白單軌；台灣版自然台灣口語、語助詞啊／喔／呢／啦盡量少用。人物出現時，學生、家長、職人聲音性別年齡對齊畫面。", "語氣：慢、留白、具體。少用形容詞堆疊，多用一個真實細節（門簾、蒸氣、手觸鳥居、河水聲）讓觀眾自己感動。", "固定開場與收尾：開場從聲音或特寫進入城市，收尾必回 ROHM 音樂廳與官方金色 Logo；核心句「來京都，不只為了演出；也為了遇見一座城市」全季統一。", "若未來主持人定裝完成，可在 EP10–EP12 實用與現場集數以主持人短暫入鏡串聯，但不改變慢速穿越與特寫的系列語言。"]], ["系列定位、受眾與任務", ["定位：《京都的款待》是城市邀請函——邀請世界樂團在參加音樂活動之外，走進巷弄、發現新天地、品嚐美食、享受京都文化，最後抵達舞台。", "受眾：第一次來京都的學生與家長（要安心與想像）、團長與老師（要行程價值）、國際樂團（要文化尊重）、已入選團隊（要行前期待）、京都文化受眾（要正確呈現）。", "任務分工：主持人影集《奏響京都》講規格、進度與信任；《京都的款待》講城市、情感與想去的理由；原片講人物故事；Reels 負責擴散。四者不互相重剪充數。", "每集一個城市主題與一個情感落點（巷弄的新天地、餐桌的溫度、職人的手），結尾都把情感收回音樂廳，讓京都記憶與奏響品牌綁在一起。"]], ["核心敘事：穿越京都，抵達舞台", ["敘事弧線：抵達城市 → 走進巷弄 → 發現細節 → 被款待 → 前往岡崎 → 站上舞台。每集是這條弧線的一個切面，不做景點清單朗讀。", "榮耀底層：京都超過 1,200 年古都文化、ROHM Theatre Kyoto 的歷史與岡崎文化區意義反覆輕植入；城市之美最後服務於「站上這個舞台是榮耀」。", "款待底層：美食、禮儀、職人、家長行程與實用指南都不是旅遊資訊堆疊，而是主委會替每個團體想過的照顧；金句「每一個細節，都有人為你想過」。", "人物錨點：城市穿梭負責壯觀，人物特寫負責感動——學生背樂器走進巷弄、媽媽嚐抹茶、職人雙手、團員鴨川看夕陽；人物不多，但每集至少一個讓觀眾記住的臉或手。"]], ["單元／路線設計（12 集主題與拍法）", ["EP1 穿越京都，抵達舞台：鴨川→祇園→清水坂→伏見稻荷→美食特寫→平安神宮大鳥居→ROHM，系列總覽與手法定版（已核准）。", "EP2 巷弄裡的新天地：花見小路、先斗町、石塀小路、町家門簾燈籠；慢穿巷弄、推近門簾與石板路，講發現感與禮貌音量。", "EP3 京都的餐桌：錦市場、湯豆腐、抹茶、京料理；蒸氣與職人手特寫，含團員用餐預算、訂位、素食與過敏友善。", "EP4 神社與寺院的禮儀：平安神宮、伏見稻荷、清水寺；參拜、拍照、穿著與安靜禮儀，文化尊重先於打卡。", "EP5 岡崎，舞台的鄰里：ROHM 周邊美術館、疏水、岡崎公園、平安神宮；講場館為什麼在這裡、觀眾與團員動線。", "EP6 京都四季：櫻、綠、楓、雪與音樂；四季畫面必須真實對應季節，不用同一景換色冒充四季。", "EP7 職人的手：清水燒、西陣織、和菓子、樂器工坊；手部特寫為主，講工藝如何成為紀念禮物的溫度。", "EP8 家長的京都：陪同行程、休息、購物、觀演動線與安心資訊；家長眼睛特寫與放手情感。", "EP9 學生的一天：排練空檔文化體驗、自由時間安全、集合與聯絡；年輕但不喧鬧的探索感。", "EP10 抵達京都實用指南：機場交通、飯店、樂器運送、天氣穿著、電子證；實用字卡可截圖收藏。", "EP11 出發前，京都見：倒數、行李、款待準備與主委會幕後；把期待推到最高。", "EP12 京都，我們來了：現場抵達、開幕、城市與舞台相遇；現場素材優先，收官回扣 EP1 路線。"]], ["人物與採訪對象分層", ["A 城市守護者：職人、店家、文化工作者——講手藝與京都生活，拍攝先取得同意，不把店家當免費佈景。", "B 參賽者視角：學生、團長、老師——背樂器走進城市的第一次，聲音年齡對齊，情感特寫停留。", "C 家長視角：陪同、等待、觀演與放手——是轉換與安心感的關鍵人物。", "D 款待團隊：接待、行程、餐飲、禮品同事——在 EP10–EP12 講準備細節，與《款待的人們》互相呼應但不重複訪談。", "E 在地專家：京都文化、禮儀、場館與岡崎社區——校正事實與地理，避免觀光刻板印象。", "人物出現原則：少而準，每集 1–3 個錨點人物；未成年與店家授權先行，路人臉孔避免可辨識特寫。"]], ["每季／階段主軸（2026/12–2027/08）", ["啟動期 2026/12–2027/02（EP1–EP5）：總覽、巷弄、餐桌、禮儀、岡崎——先讓觀眾想去、敢去、知道舞台在哪裡。", "深化期 2027/03–05（EP6–EP9）：四季、職人、家長、學生——把京都從景點變成生活與情感，支援招募與入選後期待。", "行前期 2027/06–07（EP10–EP11）：實用指南與出發倒數——資訊密度提高，字卡與收藏價值優先。", "現場期 2027/08（EP12）：抵達與開幕收官——城市路線與真實現場相遇，為下一屆留下邀請。", "發布節奏配合招募節點：申請期推 EP1–EP4、入選期推 EP8–EP9、行前期推 EP10–EP11、現場推 EP12，不平均用力。"]], ["單集結構分鐘表（75–95 秒）", ["0:00–0:08 聲音開場：河水、市場、茶筅或樂器聲先行，鏡頭慢推進入主題場景，第一句旁白點出本集情感。", "0:08–0:35 慢速穿越：連續推進串聯 2–3 個場景，速度留呼吸；每 10–15 秒一次推近特寫（臉、手、蒸氣、工藝、樂器）。", "0:35–0:55 人物錨點：學生／家長／職人特寫停留 1.5–3 秒，音樂留白；實用資訊在此以字卡輕帶，不打斷情感。", "0:55–1:10 前往岡崎：平安神宮大鳥居或岡崎街區轉場，旁白把城市情感收回舞台榮耀。", "1:10–1:22 ROHM 主廳：全景與演奏／指揮／學生眼睛特寫，講「京都迎接你」。", "1:22–1:35 片尾：ROHM 全景動畫→官方金色 Logo＋日英片尾卡；音樂連續到 Logo，最後 2–3 秒淡出。", "實用集（EP10）可把中段改為三張字卡節奏：交通／飯店樂器／天氣電子證，但開場與片尾語言不變。"]], ["視覺美術與場域真實性", ["手法定版：慢速穿越／飛越＋經常推近特寫＋拉回繼續；禁止高速衝刺、遊戲式運鏡、景點蒙太奇亂切。", "真實錨定：平安神宮大鳥居朱紅雙柱橫跨神宮道（禁止四隻腳）、應天門位置、ROHM 現代混凝土外觀深簷巨柱、主廳紅座椅弧形木質包廂淺木舞台、祇園町家與石板路尺度。", "色彩：京都自然色為主、深藍金只作字卡封面與片尾品牌；不把京都調成過飽和觀光廣告，晨光與黃昏優先。", "特寫清單每集至少 5 處並在劇本標【推近特寫】：眼睛、手、食物蒸氣、職人工藝、樂器、門簾燈籠；特寫後拉回交代空間，不只拍局部不知身在何處。", "封面：每集 1920×1080，城市主視覺＋集名＋核心句；直式 Reels 另裁安全區，人物臉不被字遮。"]], ["音樂與聲音", ["音樂：鋼琴＋弦樂為主、京都感樂器輕點綴；全程連續，穿越段流動、特寫段呼吸、片尾銜接音樂床到 Logo，最後 2–3 秒淡出，禁止斷音。", "環境聲：河水、市場、茶筅、腳步與遠處樂器聲作開場與轉場證據，音量低於旁白，不做吵雜觀光音效。", "旁白單軌：日文版與台灣版分開混音，禁止雙語疊音；交付前靜音檢測與片尾音樂抽查。"]], ["字幕與版本矩陣", ["STEP 1 日文旁白＋日文字幕先審核（場域、特寫、音樂、片尾一次確認）；STEP 2 日文旁白＋繁中／EN／KO／TH 字幕＋無字幕母版；STEP 3 台灣口語旁白＋繁中／EN／JA／KO／TH 字幕。", "台灣版台詞改台灣說法、語助詞盡量少用；國際版不綁台灣敘事，用「你的樂團／世界各地的年輕音樂家」讓各國代入。", "字幕與字卡：地名、店名、禮儀用語統一譯法；泰文字體抽幀無豆腐字；ASS 與成片、封面同步上 Drive，系統標籤與 manifest 一致。"]], ["Reels 拆分", ["每集拆 4–6 支直式 Reels：景點穿越、美食特寫、文化小知識、實用指南、舞台抵達；前 2 秒 hook 用最強特寫或穿越畫面。", "拆分後每支獨立成立：燒錄字幕、封面、文案與官網導流齊全，逐支審核，核准才交發送組。", "EP1 路線型 Reels 可做系列入口，EP3 美食與 EP7 職人主攻收藏分享，EP10 實用主攻截圖收藏，EP12 主攻現場即時。"]], ["製作流程與分工", ["企劃：本集主題、路線、人物錨點、實用資訊來源、特寫清單先寫進系統；景點與店家先查真實參考與拍攝同意。", "詳細劇本：逐鏡時間、穿越路線、推近特寫、旁白、音樂、字卡與片尾，經 Balenter 確認才製作。", "製作：慢速穿越生成／素材、人物特寫、旁白選角、音樂混音、五語字幕、封面；場域錯誤整段重做。", "審核：STEP 1 日文版逐集審核，未核准不做後續版本、不交發送組；核准後 Drive 資料夾改已核准並更新 manifest。", "發布回填：發布連結、數據、留言問題寫回系統，決定下一集路線與特寫比重。"]], ["審核品管清單", ["場域：鳥居雙柱、神宮與音樂廳地理、ROHM 主廳、町家尺度、四季對應是否真實。", "手法：穿越是否夠慢、推近特寫是否至少 5 處且停留足夠、人物錨點是否記得住、片尾是否回音樂廳與 Logo。", "聲音字幕：單一旁白、台灣口語自然語助詞少、音樂連續到 Logo、五語齊全無豆腐字、封面齊全。", "事實權利：店家／職人／未成年授權、交通餐飲資訊來源與日期、過敏與安全提醒是否準確不過度承諾。"]], ["發布與交接", ["主片配合招募與行前節點發布，Reels 週一／三／五／日 19:30 擴散；文案含核心句、集名主題與官網，不只寫景點名。", "Drive 每集一資料夾（編號_片名_狀態），版本、母版、封面、ASS、交接說明齊全；manifest approved 才可排程，待審核禁止發布。", "與主持人影集互相導流：京都集數在《奏響京都》京都散步單元預告，主持人集數引用京都特寫作情感入口，但素材不重複充數。"]], ["KPI 與判讀", ["情感指標：完播、分享、收藏、留言提到想去京都／想站上舞台的比例；城市集數先看收藏分享，不只看觸及。", "轉換指標：官網點擊、申請開始、家長實用集收藏、EP10 字卡截圖型留言；行前期看資訊收藏，啟動期看想去的意願。", "品牌指標：觀眾能否複述核心句與 ROHM 舞台、封面點擊率、系列追看（EP1 到 EP2 的留存）。", "品質指標：場域退回次數、版本齊全率、每集特寫達標率、已核准庫存集數。"]], ["風險與應變", ["觀光刻板印象：只拍名景會變旅遊廣告；應變是巷弄、職人、家長與實用生活佔比拉高，人物錨點每集必備。", "場域錯誤：鳥居四腳、神宮位置、主廳樣貌錯誤傷害信任；應變是真實參考錨定與抽幀退回重做。", "資訊過時：交通、餐飲、禮儀與天氣資訊可能變動；應變是標來源日期、以官方公告為準、行前期再校正 EP10。", "權利與擁擠：店家、職人、路人與未成年授權，熱門景點擁擠與拍攝限制；應變是同意先行、避開可辨識路人特寫、必要時改生成場景但保持地理真實。", "節奏過快：穿越太快會失去京都呼吸；應變是速度定版、特寫停留與音樂留白寫進劇本逐鏡檢查。"]]]},
+branch:{icon:'🌿',title:'分支專案｜整體規劃',sub:'三大分支同時進行，共 28 集：國際志工 EP1–EP8＋京都學校交流 EP1–EP8＋執行委員會日常 EP1–EP12。',pos:'委員會日常建立信任、學校交流建立高度、國際志工建立參與。優先序：執行委員會日常第一（穩定產出與信任）、京都學校交流第二（教育高度與差異化）、國際志工第三（招募條件確定後放大）。',axes:['國際志工專案《京都的守護者們》EP1–EP8：守護、陪伴、學習、傳承','京都學校交流《京都，交一個音樂朋友》EP1–EP8：交流、相遇、互相學習、朋友','執行委員會日常工作《三百天的準備》EP1–EP12：準備、照顧、對齊、演練、守護'],scale:'共 28 集。志工每集 90–150 秒、學校交流 2–4 分鐘、委員會日常 60–90 秒；現場期每日短片。',schedule:['2027/01–03：志工 EP1–EP3、學校 EP1–EP3、委員會 EP1–EP6','2027/04–06：志工 EP4–EP6、學校 EP4–EP6、委員會 EP7–EP11','2027/07：志工 EP7、學校 EP7、委員會 EP12 倒數收官','2027/08：志工 EP8、學校 EP8、委員會每日現場日記'],flow:'詳細劇本確認 → STEP 1 日文版審核 → STEP 2 日文旁白＋各語言字幕 → STEP 3 台灣口語版；未核准不交發送組、不進 manifest。官方 Logo 只用提供原檔／官方動畫合成。',cadence:'委員會每月 2 集、學校每月 1 集、志工每月 1 集；Reels 週一／三／五／日 19:30 拆分發布。',details:[["用語原則（全分支適用）",["不貶低孩子、樂團、志工或學校；門檻講準備、勇氣、團隊合作與榮耀。","京都會館是代表性舞台，站上去是一輩子的紀念，核心問題是「準備好了嗎」。","不虛構合作學校、志工條件、報名數字與未公布名單；數字與條件以官方公告為準。"]],["同時進行的製作節奏",["委員會日常最高頻，先建立信任與真實素材庫。","學校交流跟真實進度與授權走，每月一集做扎實。","志工先做人物與價值，招募條件確定後再衝招募量。"]]]},
+volunteer:{icon:'🤝',title:'分支一《國際志工專案》｜規劃',sub:'《京都的守護者們》EP1–EP8。核心句「你守護的不是流程，是一個孩子一輩子的紀念。」',pos:'邀請世界年輕人成為讓舞台順利亮燈的人：跨文化學習者、接待者與京都的臨時家人，不是免費人力。',axes:['成為志工的理由與崗位地圖','語言與文化橋樑、培訓與安全','接機、後台、文化引路與現場守護','告別與傳承'],scale:'EP1–EP8，每集 90–150 秒，拆 3–4 支 Reels；2027/08/07–11 每日志工日記。',schedule:['2027/01 EP1 誰能成為國際志工','2027/02 EP2 語言不是牆','2027/03 EP3 培訓日','2027/04 EP4 接機笑臉','2027/05 EP5 後台守護者','2027/06 EP6 陪你走進京都','2027/07 EP7 倒數集合','2027/08 EP8 謝謝你們'],flow:'招募條件以官方公告為準，不承諾錄取、住宿、交通、證書或學分；真人志工授權後出現。STEP 1 日文版審核後才做字幕與台灣版。',cadence:'每月 1 集，現場每日短片；互動投票最想擔任的崗位。',details:[["人物與互動",["志工隊長、翻譯志工、後台志工、京都在地志工、國際學生志工；聲音性別年齡對齊。","互動：崗位投票、一句話想守護誰、志工問答、授權 UGC。"]]]},
+school:{icon:'🏫',title:'分支二《京都學校交流》｜規劃',sub:'《京都，交一個音樂朋友》EP1–EP8。核心句「來京都演出，也在京都交一個音樂朋友。」',pos:'參賽樂團與京都學校真正相遇：一起排練、上課、午餐與理解彼此城市；舞台之外，友誼是另一種一輩子的紀念。',axes:['第一次聯繫、寫信、視訊、交換樂譜','音樂先說話與共同排練','校園日常、午餐與文化交換','現場相遇、互相觀演與告別約定'],scale:'EP1–EP8，每集 2–4 分鐘，拆 4–5 支 Reels。',schedule:['2027/01 EP1 第一封信','2027/02 EP2 音樂先懂','2027/03 EP3 音樂課','2027/04 EP4 兩位指揮','2027/05 EP5 午餐桌','2027/06 EP6 一起排練','2027/07 EP7 京都來信','2027/08 EP8 京都見朋友'],flow:'跟真實交流進度與雙方同意走；未確定不虛構合作學校、簽約、互訪與共同演出。未成年須學校與家長授權。',cadence:'每月 1 集；提供學校轉發包，配合學校行事曆。',details:[["人物與互動",["京都與參賽學生、兩校指揮、校長、家長、交流協調員。","互動：最想問京都學生什麼、樂譜交換、文化小測驗。","不比較哪一國學生比較強；差異是學習，不是排名。"]]]},
+committee:{icon:'🗂️',title:'分支三《執行委員會日常工作》｜規劃',sub:'《三百天的準備》EP1–EP12。核心句「你看到的是三天，我們準備了三百天。」',pos:'把款待變成每天看得見的工作：會議、勘查、清單、打樣、演練、協調，建立家長、校長與團長的信任。',axes:['會議桌與場館動線','住宿餐飲交通與過敏照顧','禮物、電子證、翻譯手冊','倒數檢查、演練與現場指揮中心'],scale:'EP1–EP12，每集 60–90 秒觀察式短片，拆 2–3 支 Reels；每月可剪 3–5 分鐘合輯。',schedule:['2027/01 EP1–EP2','2027/02 EP3–EP4','2027/03 EP5–EP6','2027/04 EP7–EP8','2027/05 EP9–EP10','2027/06 EP11 演練日','2027/07 EP12 明天京都見','2027/08 每日現場日記'],flow:'日常觀察短片，與主持節目《款待的人們》訪談分工不重複；不公開個資、合約金額、未公布名單與安全細節。',cadence:'每月 2 集，現場每日；清單收藏與倒數打卡互動。',details:[["人物與互動",["委員會負責人、企劃統籌、接待、場館後台、禮品、翻譯、餐飲交通協調。","互動：家長安心清單、團長行前清單、倒數打卡、感謝留言。","不把同事拍成辛苦賣慘；呈現專業、默契與成就感。"]]]},
 trilogy:{icon:'🎬',title:'三部曲電影｜整體規劃',sub:'品牌主線電影：三章完整故事，台灣國語旁白。',
 pos:'以固定角色（林老師、小晴、宇辰、小晴媽媽、主任）講述台灣青年樂團從發現音樂祭、入選練習到站上京都會館的完整旅程，是整個影視公司的品牌主線。',
 axes:['第一章 主任宣布京都音樂祭：邀請、驚喜與榮耀定調','第二章 入選與練習：選曲、加練與夢想成形','第三章 在京都，奏響世界：抵達、電子證報到、演出、大合奏與頒獎'],
@@ -816,7 +861,8 @@ schedule:['2027/01：小提琴手的清晨、鳥居下的音符','2027/02：老�
 flow:'詳細劇本先行（分鏡時間、畫面、台詞、情感特寫標記）→ Balenter 確認 → STEP 1 日文版 → STEP 2 五語字幕 → STEP 3 台灣口語版 → 封面 → 系統與 Drive 狀態同步更新。',
 cadence:'每月約 2 支原片進製作，維持超前量；核准後才交發送組排程。'}
 };
-function planItems(key){return items.filter(i=>key==='kyoto'?(typeNorm(i)==='主持人影集節目'&&axisNorm(i)==='京都的款待'):key==='sokyo'?(typeNorm(i)==='主持人影集節目'&&axisNorm(i)==='奏響京都'):typeNorm(i)===Object.keys(PLAN_OF_TYPE).find(t=>PLAN_OF_TYPE[t]===key))}
+const PLAN_AXIS={kyoto:['主持人影集節目','京都的款待'],sokyo:['主持人影集節目','奏響京都'],volunteer:['分支專案','國際志工專案'],school:['分支專案','京都學校交流'],committee:['分支專案','執行委員會日常工作']};
+function planItems(key){return items.filter(i=>PLAN_AXIS[key]?(typeNorm(i)===PLAN_AXIS[key][0]&&axisNorm(i)===PLAN_AXIS[key][1]):typeNorm(i)===Object.keys(PLAN_OF_TYPE).find(t=>PLAN_OF_TYPE[t]===key))}
 function planTag(key,label){return `<button type="button" class="planTag" data-plan="${key}" onclick="openPlan('${key}')" title="查看此分類的整體規劃" aria-label="查看${label||''}整體規劃">📋 ${label||'整體規劃'}</button>`}
 window.openPlan=key=>{const p=PLANS[key];if(!p)return;const list=planItems(key);
 const n=st=>list.filter(i=>st.includes(i.status)).length;
@@ -837,11 +883,11 @@ ${sec('製作流程 STEP',`<p>${esc(p.flow)}</p>`,1)}
 ${(p.details||[]).map((d,idx)=>`<details class="planSec wide planDetail" ${idx<2?'open':''}><summary>${esc(d[0])}<span class="meta">（點標題展開／收合）</span></summary>${ul(d[1])}</details>`).join('')}
 </div>
 <div class="row"><button class="act" onclick="closeModal();planGo('${key}')">查看此分類列表</button><button class="ghost" onclick="closeModal()">關閉規劃卡</button></div></div>`)};
-window.planGo=key=>{const f=fstate('劇本庫');f.q='';REELS_DIMS.forEach(d=>f[d]='全部');if(key==='kyoto'||key==='sokyo'){f.type='主持人影集節目';f.axis=key==='kyoto'?'京都的款待':'奏響京都'}else{f.type=Object.keys(PLAN_OF_TYPE).find(t=>PLAN_OF_TYPE[t]===key)||'全部';f.axis='全部'}tab='劇本庫';render()};
+window.planGo=key=>{const f=fstate('劇本庫');f.q='';REELS_DIMS.forEach(d=>f[d]='全部');if(PLAN_AXIS[key]){f.type=PLAN_AXIS[key][0];f.axis=PLAN_AXIS[key][1]}else{f.type=Object.keys(PLAN_OF_TYPE).find(t=>PLAN_OF_TYPE[t]===key)||'全部';f.axis='全部'}tab='劇本庫';render()};
 
 /* ===== Long-list UX state: collapsible sections (remembered) ===== */
 const SEC_KEY='sokyoScriptSectionsV2';
-let secState={host:1,sokyo:1,kyoto:1,trilogy:0,source:0,reels:0,planning:0};
+let secState={host:1,sokyo:1,kyoto:1,branch:1,volunteer:1,school:1,committee:1,trilogy:0,source:0,reels:0,planning:0};
 try{Object.assign(secState,JSON.parse(localStorage.getItem(SEC_KEY))||{})}catch(e){}
 function saveSecState(){try{localStorage.setItem(SEC_KEY,JSON.stringify(secState))}catch(e){}}
 function secOpen(key,force){return force?true:!!secState[key]}
@@ -861,8 +907,8 @@ const total=items.filter(i=>typeNorm(i)===t.key).length;
 const pend=items.filter(i=>typeNorm(i)===t.key&&i.status==='待審核').length;
 const tableHtml=r=>`<div class="tblwrap" style="border-top:0;border-radius:0 0 14px 14px" tabindex="0" aria-label="項目列表，可橫向捲動"><table class="script"><thead><tr><th title="勾選後可批次操作"><span aria-hidden="true">☑</span><span class="meta"> 選取</span></th>${th('code','編號')}${th('title',t.name)}${th('axis',t.axis)}${th('status','狀態')}${th('duration','片長')}<th>${t.prog}</th><th>審核結果</th>${th('prob','問題標記')}<th>負責</th>${th('created','創作時間')}${th('updated','更新日期')}<th>操作</th></tr></thead><tbody>${r.length?r.map(scriptRowHtml).join(''):`<tr><td colspan="13">${emptyStateHtml('此分類沒有符合條件的項目','清除篩選或換一個類型看看；規劃中的集數會顯示在這裡。','劇本庫')}</td></tr>`}</tbody></table></div>`;
 let bodyHtml=tableHtml(rows);
-if(t.key==='主持人影集節目'){const epNo=x=>{const m=String(x.i.title).match(/EP(\d+)/);return m?+m[1]:999};
-const subs=[['奏響京都','sokyo','🎙️ 子系列一《奏響京都》EP0–EP27｜主持人棚內＋外景＋來賓＋報名快訊＋款待的人們；EP0試播集已核准，EP1–EP27規劃中'],['京都的款待','kyoto','🍵 子系列二《京都的款待》EP1–EP12｜慢速穿越京都巷弄、美食、文化與實用指南，最後抵達ROHM舞台；EP1已核准，EP2–EP12規劃中']];
+if(t.key==='主持人影集節目'||t.key==='分支專案'){const epNo=x=>{const m=String(x.i.title).match(/EP(\d+)/);return m?+m[1]:999};
+const subs=t.key==='分支專案'?[['國際志工專案','volunteer','🤝 分支一《國際志工專案》EP1–EP8｜京都的守護者們：招募、培訓、接機、後台、文化引路與傳承'],['京都學校交流','school','🏫 分支二《京都學校交流》EP1–EP8｜京都，交一個音樂朋友：寫信、合奏、校園、共同排練與現場相遇'],['執行委員會日常工作','committee','🗂️ 分支三《執行委員會日常工作》EP1–EP12｜三百天的準備：會議、勘查、清單、打樣、演練與倒數']]:[['奏響京都','sokyo','🎙️ 子系列一《奏響京都》EP0–EP27｜主持人棚內＋外景＋來賓＋報名快訊＋款待的人們；EP0試播集已核准，EP1–EP27規劃中'],['京都的款待','kyoto','🍵 子系列二《京都的款待》EP1–EP12｜慢速穿越京都巷弄、美食、文化與實用指南，最後抵達ROHM舞台；EP1已核准，EP2–EP12規劃中']];
 bodyHtml=subs.map(sub=>{const r=rows.filter(x=>axisNorm(x.i)===sub[0]).slice();if(f.sort==='default')r.sort((a,b)=>epNo(a)-epNo(b));const tot=items.filter(i=>typeNorm(i)===t.key&&axisNorm(i)===sub[0]).length;const subForce=force||f.axis===sub[0]||r.some(x=>x.i.status==='待審核');const subOpen=secOpen(sub[1],subForce);
 return `<div class="subSection${subOpen?'':' collapsed'}" data-subseries="${sub[1]}"><div class="typeHead" style="margin-top:10px" onclick="secHeadClick(event,'${sub[1]}')">${secToggleBtn(sub[1],subOpen,sub[0])}<div style="flex:1;min-width:220px"><h3 style="margin:0">${sub[2]}${planTag(sub[1])}</h3></div>${secCountsHtml(r,tot)}</div><div class="secBody">${tableHtml(r)}</div></div>`}).join('')}
 return `<section class="typeSection${open?'':' collapsed'}" data-content-type="${t.key}" data-sec="${secKey}"><div class="typeHead" onclick="secHeadClick(event,'${secKey}')">${secToggleBtn(secKey,open,t.key)}<div style="flex:1;min-width:240px"><h2>${t.icon} ${t.key}${planTag(secKey)}</h2><div class="meta">${t.desc}${open?'':'｜已收合，點 ▸ 或標題展開'}</div></div>${secCountsHtml(rows,total)}</div><div class="secBody">${bodyHtml}</div></section>`}).join('');
@@ -962,7 +1008,7 @@ window.toggleItemForm=open=>{formOpen=open===undefined?!formOpen:open;if(!formOp
 function itemForm(){const e=items.find(i=>i.id===editId)||{};if(!editId&&!formOpen)return `<div class="card formToggleBar"><div style="flex:1;min-width:220px"><b style="color:var(--gold2)">新增／編輯項目</b><div class="meta">表單預設收合，不佔列表版面；需要新增時再展開，編輯任一列會自動展開。</div></div><button type="button" class="act" onclick="toggleItemForm(true)" aria-expanded="false">＋ 新增項目</button></div>`;
 return `<form class="card" id="itemFormCard" onsubmit="return saveItem(event)"><h3>${editId?'編輯項目':'新增項目'}</h3><div class="cols">
 <div><label>標題</label><input name="title" required value="${esc(e.title||'')}" style="width:100%"></div>
-<div><label>類型</label><select name="type">${[['三部曲','三部曲電影'],['新原片','原片短片'],['Reels','IG Reels'],['主持人節目','主持人影集節目'],['劇本規劃','劇本規劃企劃']].map(x=>`<option value="${x[0]}" ${e.type===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></div>
+<div><label>類型</label><select name="type">${[['三部曲','三部曲電影'],['新原片','原片短片'],['Reels','IG Reels'],['主持人節目','主持人影集節目'],['分支專案','分支專案'],['劇本規劃','劇本規劃企劃']].map(x=>`<option value="${x[0]}" ${e.type===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></div>
 <div><label>軸線</label><input name="axis" value="${esc(e.axis||'')}" style="width:100%"></div>
 <div><label>狀態</label><select name="status">${STATUSES.map(x=>`<option ${e.status===x?'selected':''}>${x}</option>`).join('')}</select></div>
 <div><label>負責</label><select name="owner">${['布丁','Hermes','Balenter','主委會'].map(x=>`<option ${(e.owner||'布丁')===x?'selected':''}>${x}</option>`).join('')}</select></div>
@@ -1019,7 +1065,7 @@ ${pend.map(i=>`<tr><td><div class="thumb2" role="button" tabindex="0" aria-label
 <div class="row"><button class="ghost" onclick="go('影片庫')">影片庫</button><button class="ghost" onclick="go('剪輯室')">剪輯室</button><button class="ghost" onclick="go('排程')">排程規劃</button><a class="btnlink ghost" href="https://drive.google.com/drive/folders/1lxkCioXweoMzVyQFTGx7tdMjiXA3zIY1" target="_blank" rel="noopener">Drive 完整專案</a><a class="btnlink ghost" href="https://kyotoartsfestival.com/zh-hant" target="_blank" rel="noopener">官方網站</a></div>
 <h2>核心主張</h2><div class="card"><p class="note">千年古都的舞台，不輕易為誰亮燈。站上京都會館，是被歷史接納的證明。我們準備的不是一場比賽，是一場款待。</p></div>`}
 else if(tab==='劇本庫'){
-app.innerHTML=itemForm()+`<h2 style="margin-bottom:4px">劇本庫｜依內容類型分類</h2><p class="note" style="margin-top:0">先選類型：三部曲電影、原片短片、IG Reels、主持人影集節目、劇本規劃企劃；下方依類型分區列表，每區欄位依該類型調整；點各大欄位標題旁的「📋 整體規劃」標籤，可看該分類的定位、軸線、集數、時程、STEP 流程、發布節奏與即時狀態。</p>`
+app.innerHTML=itemForm()+`<h2 style="margin-bottom:4px">劇本庫｜依內容類型分類</h2><p class="note" style="margin-top:0">先選類型：主持人影集節目、分支專案、三部曲電影、原片短片、IG Reels、劇本規劃企劃；下方依類型分區列表，每區欄位依該類型調整；點各大欄位標題旁的「📋 整體規劃」標籤，可看該分類的定位、軸線、集數、時程、STEP 流程、發布節奏與即時狀態。</p>`
 +typeTabsHtml()+filterBar('劇本庫',items,scriptRows().length)+`<div class="toolbar"><span class="note">排序</span>
 <span class="note">排序請用上方篩選列（與影片庫／審核／排程一致）</span>
 <span class="note" id="scriptCount">顯示 ${scriptRows().length} / ${items.length} 列</span>
@@ -1046,7 +1092,7 @@ const previewUrl=s.clipUrl||actualUrl;
 const clipHtml=previewUrl?clipEmbed(previewUrl,false):'';
 app.innerHTML=`<div class="flow">${[['劇本庫開卡','劇本庫'],['剪輯室製作','剪輯室'],['版本矩陣','影片庫'],['審核','審核'],['Hermes交接','交接']].map((x,i)=>`<button class="${i===1?'on':''}" onclick="go('${x[1]}')">${x[0]}</button>`).join('<span>→</span>')}</div>
 <h2>全部製作項目清單（共 ${items.length} 項）</h2>
-<p class="note">${typeCounts}。清單包含三部曲電影、原片短片、IG Reels、主持人影集節目與劇本規劃企劃全部項目，不只已完成影片；點「進入剪輯」切換到該專案分鏡。</p>
+<p class="note">${typeCounts}。清單包含主持人影集節目、分支專案、三部曲電影、原片短片、IG Reels 與劇本規劃企劃全部項目，不只已完成影片；點「進入剪輯」切換到該專案分鏡。</p>
 ${filterBar('剪輯室',items,editList.length)}
 <div class="tblwrap"><table class="plan" style="min-width:1080px"><thead><tr><th>#</th><th>項目</th><th>片長</th><th>類型/軸線</th><th>狀態</th><th>製作階段</th><th>鏡頭數</th><th>創作時間</th><th>操作</th></tr></thead><tbody>
 ${groupedRows('剪輯室',editList,(i)=>`<tr class="${i.id===currentProjectId?'now':''}"><td>${items.indexOf(i)+1}</td><td><b>${esc(i.title)}</b><div class="meta">${esc(i.note||'')}</div></td><td>${durationCell(i)}</td><td>${esc(typeNorm(i))}<br>${esc(axisNorm(i))}</td><td>${badge(i.status)}</td><td>${esc(productionStage(i))}</td><td class="num">${shotCountFor(i)}</td><td>${fmtCreated(i)}</td><td style="white-space:nowrap"><button class="act mini" onclick="enterEditing('${i.id}')">進入剪輯</button> <button class="ghost mini" onclick="previewItem('${i.id}')">▶ 預覽</button></td></tr>`,9)}
@@ -1296,7 +1342,7 @@ const j=await r.json();remoteSha=j.sha;
 return JSON.parse(b64decodeUtf8(j.content))}
 let lastRemoteMigrated=false;
 function applyRemote(data){if(!data||!Array.isArray(data.items)||!data.items.length)return false;
-const _rpend=ensurePendingSourceFilms(data.items),_rp=migratePilotReview(data.items),_rc=migrateContentTypes(data.items),_rh=ensureHostSeries(data.items),_rk=ensureKyotoSeries(data.items),_re=ensureKyotoEP1(data.items),_re2=ensureKyotoEP2(data.items),_rhe1=ensureHostEP1(data.items),_rd=assignDurations(data.items);lastRemoteMigrated=_rpend||_rp||_rc||_rh||_rk||_re||_re2||_rhe1||_rd;
+const _rbranch=ensureBranchAxes(data.items),_rpend=ensurePendingSourceFilms(data.items),_rp=migratePilotReview(data.items),_rc=migrateContentTypes(data.items),_rh=ensureHostSeries(data.items),_rk=ensureKyotoSeries(data.items),_re=ensureKyotoEP1(data.items),_re2=ensureKyotoEP2(data.items),_rhe1=ensureHostEP1(data.items),_rd=assignDurations(data.items);lastRemoteMigrated=_rbranch||_rpend||_rp||_rc||_rh||_rk||_re||_re2||_rhe1||_rd;
 items=data.items;if(Array.isArray(data.savedViews)){savedViews=data.savedViews;try{localStorage.setItem(SAVED_VIEWS_KEY,JSON.stringify(savedViews))}catch(e){}}
 if(data.editProjects&&typeof data.editProjects==='object'){editProjects=data.editProjects;
 Object.keys(editProjects).forEach(k=>{if(Array.isArray(editProjects[k]))editProjects[k]=editProjects[k].map(normShot)})}
