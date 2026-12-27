@@ -1449,40 +1449,78 @@ let brandQ='',brandTier='全部',brandSrc='全部';
 window.brandSearch=v=>{brandQ=v;render()};
 window.brandSetTier=v=>{brandTier=v;render()};
 window.brandSetSrc=v=>{brandSrc=v;render()};
+/* ===== 品牌周邊逐項編輯：覆寫資料存 localStorage，並隨 GitHub data.json 雲端同步 ===== */
+const BRAND_EDIT_KEY='sokyoBrandEditsV1';
+let brandEdits={};try{brandEdits=JSON.parse(localStorage.getItem(BRAND_EDIT_KEY))||{}}catch(e){brandEdits={}}
+if(!brandEdits||typeof brandEdits!=='object'||Array.isArray(brandEdits))brandEdits={};
+let brandEditing='';const brandOpen=new Set();
+function persistBrandEdits(){try{localStorage.setItem(BRAND_EDIT_KEY,JSON.stringify(brandEdits))}catch(e){} if(typeof markDirty==='function')markDirty()}
+function brandBase(code){return BRAND_CATALOG.items.find(i=>i.code===code)}
+function brandItem(i){return {...i,...(brandEdits[i.code]||{})}}
+const BRAND_FIELDS=[['name','品名','input'],['category','分類','input'],['source','來源','select',['影片出現','規劃新增']],['tier','分級','select',['必做核心','推薦製作','加值販售']],['status','狀態','input'],['spec','規格','input'],['material','材質（摘要）','input'],['use','用途','input'],['design','質感設計方向','textarea'],['concept','設計概念','textarea'],['front','正面版式','textarea'],['back','背面／內頁／展開面','textarea'],['copy','文案（主／輔）','textarea'],['layout','尺寸・格線・出血・安全區','textarea'],['color','配色比例','textarea'],['typography','字體層級','textarea'],['material_detail','材質・工藝細節','textarea'],['scene','使用場景・擺放','textarea'],['variants','版本・款式・語言','textarea'],['qty','數量估算方式','textarea'],['sample','打樣驗收重點','textarea'],['risk','注意事項','textarea']];
+window.brandToggle=(code,open)=>{if(open)brandOpen.add(code);else if(brandEditing!==code)brandOpen.delete(code)};
+window.brandEdit=code=>{brandEditing=code;brandOpen.add(code);render();setTimeout(()=>{const el=document.getElementById('brandEditForm');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},50)};
+window.brandCancel=()=>{brandEditing='';render()};
+window.brandSave=code=>{const base=brandBase(code);if(!base)return;const diff={};
+ for(const [k] of BRAND_FIELDS){const el=document.getElementById('bf-'+k);if(!el)continue;const v=el.value.trim();if(v!==String(base[k]||''))diff[k]=v}
+ if(Object.keys(diff).length){diff._editedAt=new Date().toISOString();brandEdits[code]=diff}else delete brandEdits[code];
+ persistBrandEdits();brandEditing='';brandOpen.add(code);render();
+ showToast(code+' 已儲存'+(Object.keys(diff).length?'（'+Object.keys(diff).filter(k=>k!=='_editedAt').length+' 欄修改）':'，已回復原始設計')+'；已設定雲端同步時會自動上傳，另一台裝置重新整理即可看到','ok')};
+window.brandReset=code=>{if(!brandEdits[code])return;if(!confirm('確定把 '+code+' 回復成原始設計？此項的修改會被清除並同步。'))return;
+ delete brandEdits[code];persistBrandEdits();brandEditing='';brandOpen.add(code);render();showToast(code+' 已回復原始設計並儲存','ok')};
+window.brandExport=()=>{const all=BRAND_CATALOG.items.map(brandItem);downloadFile('sokyo-brand-catalog-edited.json',JSON.stringify({exportedAt:new Date().toISOString(),items:all},null,2),'application/json;charset=utf-8');showToast('已匯出目前 90 項（含編輯）JSON，可交廠商／Hermes','ok')};
+function brandEditForm(i){
+ const rows=BRAND_FIELDS.map(([k,label,type,opts])=>{
+  const v=esc(i[k]||'');
+  const ctrl=type==='select'?`<select id="bf-${k}" style="width:100%">${opts.map(o=>`<option ${o===i[k]?'selected':''}>${o}</option>`).join('')}</select>`
+   :type==='textarea'?`<textarea id="bf-${k}" rows="3" style="width:100%">${v}</textarea>`
+   :`<input id="bf-${k}" value="${v}" style="width:100%">`;
+  return `<tr><th style="width:170px;text-align:left;vertical-align:top">${label}</th><td>${ctrl}</td></tr>`}).join('');
+ return `<div id="brandEditForm" style="border:2px solid #c9a227;border-radius:10px;padding:12px;margin-top:10px;background:rgba(201,162,39,.06)">
+ <b>✏️ 編輯 ${i.code}｜${esc(i.name)}</b><p class="note">編號 ${i.code} 為固定識別，不可改；其餘欄位都可修改。按「儲存」後存入本機，並隨雲端同步（GitHub data.json）上傳；另一台裝置重新整理即可看到。未設定同步授權碼的裝置只存本機。</p>
+ <div class="tblwrap"><table class="plan"><tbody>${rows}</tbody></table></div>
+ <div class="row" style="margin-top:10px"><button class="act" onclick="brandSave('${i.code}')">💾 儲存此項</button>
+ <button class="ghost" onclick="brandCancel()">取消</button>
+ ${brandEdits[i.code]?`<button class="ghost" onclick="brandReset('${i.code}')">回復原始設計</button>`:''}</div></div>`;
+}
 function brandDetailRows(i){
  const F=[['設計概念',i.concept],['正面版式',i.front],['背面／內頁／展開面',i.back],['文案（主／輔）',i.copy],['尺寸・格線・出血・安全區',i.layout],['配色比例',i.color],['字體層級',i.typography],['材質・工藝細節',i.material_detail||i.material],['使用場景・擺放',i.scene],['版本・款式・語言',i.variants],['數量估算方式',i.qty],['打樣驗收重點',i.sample],['注意事項',i.risk]];
  return F.filter(x=>x[1]).map(x=>`<tr><th style="width:170px;text-align:left;vertical-align:top">${x[0]}</th><td>${esc(x[1])}</td></tr>`).join('');
 }
 function brandHtml(){
- const all=BRAND_CATALOG.items;
+ const all=BRAND_CATALOG.items.map(brandItem);
  const cats=[...new Set(all.map(i=>i.category))];
- const n=all.length, film=all.filter(i=>i.source==='影片出現').length, core=all.filter(i=>i.tier==='必做核心').length;
+ const n=all.length, film=all.filter(i=>i.source==='影片出現').length, core=all.filter(i=>i.tier==='必做核心').length, edited=Object.keys(brandEdits).length;
  const match=i=>(brandTier==='全部'||i.tier===brandTier)&&(brandSrc==='全部'||i.source===brandSrc)&&(!brandQ||JSON.stringify(i).includes(brandQ));
  const shown=all.filter(match).length;
- let h=`<div style="padding:14px"><h2>品牌周邊詳細設計｜90項逐項設計版（不是概要）</h2>
- <p class="note">每一項都有完整設計：概念、正面版式、背面／內頁、實際文案、尺寸格線出血、配色、字體、材質工藝、使用場景、版本、數量估算、打樣驗收。點品項列的「展開詳細設計」看全部。設計原則：深藍 #071836＋金 #C9A227＋象牙白＋細金線；官方Logo/徽記原檔原樣絕不重繪；無卡通鳥居、無滿版紋樣；寫實照片只用海報/易拉展/布幕/手冊封面（鳥居永遠兩柱）；胸章、吊繩、獎牌照影片畫面，簡單不複雜。證件定版 90×140mm 直式正反面。</p>
- <div class="grid"><div class="card"><div class="kpilab">詳細設計品項</div><div class="big">${n}</div><div class="meta">9大類・逐項展開</div></div>
+ let h=`<div style="padding:14px"><h2>品牌周邊詳細設計｜90項逐項可編輯設計版</h2>
+ <p class="note"><b>每一項都可以打開編輯：</b>展開品項 → 按「✏️ 編輯此項」→ 修改品名、分類、來源、分級、狀態、規格、材質、用途與 13 欄詳細設計 → 按「💾 儲存此項」。修改存入本機並隨雲端同步（GitHub data.json）上傳，電腦／手機共用同一份；已編輯品項會標「已編輯」，也可回復原始設計或匯出 JSON 交廠商。</p>
+ <p class="note">設計原則：深藍 #071836＋金 #C9A227＋象牙白＋細金線；官方Logo/徽記原檔原樣絕不重繪；無卡通鳥居、無滿版紋樣；寫實照片只用海報/易拉展/布幕/手冊封面（鳥居永遠兩柱）；胸章、吊繩、獎牌照影片畫面，簡單不複雜。證件定版 90×140mm 直式正反面。</p>
+ <div class="grid"><div class="card"><div class="kpilab">詳細設計品項</div><div class="big">${n}</div><div class="meta">9大類・逐項可編輯</div></div>
  <div class="card"><div class="kpilab">影片已出現</div><div class="big">${film}</div><div class="meta">優先照影片定版</div></div>
  <div class="card"><div class="kpilab">必做核心</div><div class="big">${core}</div><div class="meta">活動一定要有</div></div>
- <div class="card"><div class="kpilab">目前顯示</div><div class="big">${shown}</div><div class="meta">狀態：待Balenter核准</div></div></div>
+ <div class="card"><div class="kpilab">已編輯品項</div><div class="big">${edited}</div><div class="meta">目前顯示 ${shown} 項・修改隨雲端同步</div></div></div>
  <div class="charTools" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
  <input type="search" placeholder="搜尋品項、材質、場景、文案…" value="${esc(brandQ)}" oninput="brandSearch(this.value)" style="flex:1;min-width:220px">
  <select onchange="brandSetTier(this.value)">${['全部','必做核心','推薦製作','加值販售'].map(x=>`<option ${brandTier===x?'selected':''}>${x}</option>`).join('')}</select>
- <select onchange="brandSetSrc(this.value)">${['全部','影片出現','規劃新增'].map(x=>`<option ${brandSrc===x?'selected':''}>${x}</option>`).join('')}</select></div>`;
+ <select onchange="brandSetSrc(this.value)">${['全部','影片出現','規劃新增'].map(x=>`<option ${brandSrc===x?'selected':''}>${x}</option>`).join('')}</select>
+ <button class="ghost" onclick="brandExport()">⬇ 匯出目前設計 JSON</button></div>`;
  for(const c of cats){
    const arr=all.filter(i=>i.category===c&&match(i));
    if(!arr.length) continue;
-   h+=`<details open style="margin:18px 0"><summary style="font-size:18px;font-weight:700;cursor:pointer">${c}（${arr.length}項）</summary>`;
-   if(BRAND_CATALOG.imgs[c[0]])h+=`<img src="${BRAND_CATALOG.imgs[c[0]]}" style="width:100%;border-radius:10px;border:1px solid #c9a24b;margin:8px 0" alt="${c}設計展示">`;
+   h+=`<details open style="margin:18px 0"><summary style="font-size:18px;font-weight:700;cursor:pointer">${esc(c)}（${arr.length}項）</summary>`;
+   if(BRAND_CATALOG.imgs[c[0]])h+=`<img src="${BRAND_CATALOG.imgs[c[0]]}" style="width:100%;border-radius:10px;border:1px solid #c9a24b;margin:8px 0" alt="${esc(c)}設計展示">`;
    for(const i of arr){
-     h+=`<details style="border:1px solid #c9a24b;border-radius:10px;margin:8px 0;padding:10px 12px">
-     <summary style="cursor:pointer;font-size:16px"><b>${i.code}｜${esc(i.name)}</b>　<span class="meta">${esc(i.source)}・${esc(i.tier)}・${esc(i.spec)}・${esc(i.material)}・用途：${esc(i.use)}</span><br><span class="note">${esc(i.concept||i.design||'')}</span>　<b style="color:#8a6d1f">展開詳細設計 ▾</b></summary>
+     const isEd=!!brandEdits[i.code];
+     h+=`<details ${brandOpen.has(i.code)||brandEditing===i.code?'open':''} ontoggle="brandToggle('${i.code}',this.open)" style="border:1px solid #c9a24b;border-radius:10px;margin:8px 0;padding:10px 12px">
+     <summary style="cursor:pointer;font-size:16px"><b>${i.code}｜${esc(i.name)}</b>${isEd?' <span style="color:#8a6d1f;font-weight:700">● 已編輯</span>':''}　<span class="meta">${esc(i.source)}・${esc(i.tier)}・${esc(i.spec)}・${esc(i.material)}・用途：${esc(i.use)}</span><br><span class="note">${esc(i.concept||i.design||'')}</span>　<b style="color:#8a6d1f">展開詳細設計／編輯 ▾</b></summary>
+     ${brandEditing===i.code?brandEditForm(i):`<div class="row" style="margin:10px 0"><button class="act" onclick="brandEdit('${i.code}')">✏️ 編輯此項</button>${isEd?`<button class="ghost" onclick="brandReset('${i.code}')">回復原始設計</button><span class="note">最後編輯：${esc((brandEdits[i.code]._editedAt||'').slice(0,16).replace('T',' '))}</span>`:''}</div>
      <div class="tblwrap" style="margin-top:8px"><table class="plan"><tbody>${brandDetailRows(i)}</tbody></table></div>
-     <p class="note">狀態：${esc(i.status)}｜核准後進打樣，量產前以官方向量Logo/徽記檔同尺寸替換。</p></details>`;
+     <p class="note">狀態：${esc(i.status)}｜核准後進打樣，量產前以官方向量Logo/徽記檔同尺寸替換。</p>`}</details>`;
    }
    h+=`</details>`;
  }
- return h+`<p class="note">待Balenter核准：逐項設計、品項增刪、分級。核准後才產廠商生產規格與打樣；大圖輸出前需官方向量Logo/徽記檔。</p></div>`;
+ return h+`<p class="note">逐項編輯後按儲存即同步；核准後才產廠商生產規格與打樣；大圖輸出前需官方向量Logo/徽記檔。</p></div>`;
 }
 
 function render(){renderTabs();document.title=tab+'｜奏響製作管理系統';const boot=document.getElementById('bootLoading');if(boot)boot.remove();const app=$('#app');
@@ -1780,6 +1818,7 @@ let lastRemoteMigrated=false;
 function applyRemote(data){if(!data||!Array.isArray(data.items)||!data.items.length)return false;
 const _rchristmas=ensureChristmas(data.items),_rbranch=ensureBranchAxes(data.items),_rvol=ensureVolunteerEP1(data.items),_rcommittee=ensureCommitteeEP1(data.items),_rvol2=ensureVolEp2(data.items),_rschool1=ensureSchoolEp1(data.items),_rvol3=ensureVolEp3(data.items),_rvol4=ensureVolEp4(data.items),_rvol4g=ensureVolEp4Group(data.items),_rhonor1=ensureHonorEp1(data.items),_rvol5=ensureVolEp5(data.items),_rvol5g=ensureVolEp5Group(data.items),_rvol6=ensureVolEp6(data.items),_rvol6G=ensureVolEp6G(data.items),_rvol7=ensureVolEp7(data.items),_rvol8=ensureVolEp8(data.items),_rvol9=ensureVolEp9(data.items),_rhonor2=ensureHonorEp2(data.items),_rhonor3=ensureHonorEp3(data.items),_rhonor4=ensureHonorEp4(data.items),_rhonor5=ensureHonorEp5(data.items),_rhonor6=ensureHonorEp6(data.items),_rhonor7=ensureHonorEp7(data.items),_rhonor8=ensureHonorEp8(data.items),_rpend=ensurePendingSourceFilms(data.items),_rp=migratePilotReview(data.items),_rc=migrateContentTypes(data.items),_rh=ensureHostSeries(data.items),_rk=ensureKyotoSeries(data.items),_re=ensureKyotoEP1(data.items),_re2=ensureKyotoEP2(data.items),_re3=ensureKyotoEP3(data.items),_re4=ensureKyotoEP4(data.items),_rschool2=ensureSchoolEp2(data.items),_rcommittee2=ensureCommitteeEp2DoorWidth(data.items),_rcommitteeRenumber=ensureCommitteeRenumber20261227(data.items),_rhe1=ensureHostEP1(data.items),_rd=assignDurations(data.items);lastRemoteMigrated=_rchristmas||_rbranch||_rvol||_rcommittee||_rvol2||_rschool1||_rvol3||_rvol4||_rvol4g||_rhonor1||_rvol5||_rvol5g||_rvol6||_rvol6G||_rvol7||_rvol8||_rvol9||_rhonor2||_rhonor3||_rhonor4||_rhonor5||_rhonor6||_rhonor7||_rhonor8||_rschool2||_rcommittee2||_rcommitteeRenumber||_rpend||_rp||_rc||_rh||_rk||_re||_re2||_re3||_re4||_rhe1||_rd;
 items=data.items;if(Array.isArray(data.savedViews)){savedViews=data.savedViews;try{localStorage.setItem(SAVED_VIEWS_KEY,JSON.stringify(savedViews))}catch(e){}}
+if(data.brandEdits&&typeof data.brandEdits==='object'&&!Array.isArray(data.brandEdits)){brandEdits=data.brandEdits;try{localStorage.setItem(BRAND_EDIT_KEY,JSON.stringify(brandEdits))}catch(e){}}else if(Object.keys(brandEdits).length){lastRemoteMigrated=true}
 if(data.editProjects&&typeof data.editProjects==='object'){editProjects=data.editProjects;
 Object.keys(editProjects).forEach(k=>{if(Array.isArray(editProjects[k]))editProjects[k]=editProjects[k].map(normShot)})}
 if(data.currentProjectId&&items.find(i=>i.id===data.currentProjectId))currentProjectId=data.currentProjectId;
@@ -1805,7 +1844,7 @@ syncReady=true;syncState='ok';updateSyncUI()}
 catch(e){syncState='bad';syncMsg='同步失敗：'+e.message+'。為避免覆蓋雲端資料，已暫停自動上傳，請檢查 token 後按「立即同步」。';updateSyncUI()}}
 async function pushSync(retry){if(!ghToken()||syncBusy)return;syncBusy=true;
 syncState='busy';syncMsg='正在上傳到雲端…';updateSyncUI();
-try{editProjects[currentProjectId]=shots;const payload={version:2,updatedAt:new Date().toISOString(),items,shots,editProjects,currentProjectId,savedViews};
+try{editProjects[currentProjectId]=shots;const payload={version:2,updatedAt:new Date().toISOString(),items,shots,editProjects,currentProjectId,savedViews,brandEdits};
 const body={message:'Sync production system data '+payload.updatedAt,content:b64encodeUtf8(JSON.stringify(payload,null,2)),branch:GH_BRANCH};
 if(remoteSha)body.sha=remoteSha;
 const r=await fetch(ghUrl(),{method:'PUT',headers:{...ghHeaders(),'Content-Type':'application/json'},body:JSON.stringify(body)});
